@@ -13,8 +13,10 @@ Los redacta una IA siguiendo una plantilla fija, y cada post lo dice al final. L
 | [Bucket](https://datanomadlab.substack.com/p/que-es-bucket) | Carpeta en la nube donde se guardan archivos de cualquier tamaño y se pagan por lo que pesan, sin servidor que mantener. | infraestructura | publicado |
 | [Centrifugo](centrifugo.md) | Servidor que mantiene las conexiones con las pantallas y les reparte al instante los mensajes de cada canal. | mensajería | borrador |
 | [Cloud Run](cloud-run.md) | Servicio de Google Cloud que corre tu contenedor sin servidores que administrar y cobra mientras está prendido. | infraestructura | borrador |
+| [dlt](dlt.md) | Librería de Python que copia datos de un origen a un destino y recuerda hasta dónde llegó. | procesamiento | borrador |
 | [Docker](https://datanomadlab.substack.com/p/docker-como-probar-una-base-de-datos) | Empaqueta un programa con todo lo que necesita para correr igual en cualquier máquina. | infraestructura | publicado |
 | [DuckDB](https://datanomadlab.substack.com/p/que-es-duckdb) | Motor SQL para análisis que corre dentro de tu programa y lee archivos directamente, sin servidor. | motor de consulta | publicado |
+| [ELT](elt.md) | Copiar los datos tal como están en el origen y transformarlos después, con SQL, donde llegaron. | procesamiento | borrador |
 | [EMQX](emqx.md) | Servidor que recibe mensajes MQTT y los reparte a quien se suscribió, con reglas para filtrarlos y reenviarlos. | mensajería | borrador |
 | [Apache Flink](flink.md) | Calcula sobre eventos que no dejan de llegar y recuerda sus cuentas aunque se caiga una máquina. | procesamiento | borrador |
 | [Apache Iceberg](https://datanomadlab.substack.com/p/que-es-iceberg) | Formato de tabla abierto que convierte un montón de archivos Parquet en una tabla con versiones, particiones y cambios seguros. | formato | publicado |
@@ -23,6 +25,7 @@ Los redacta una IA siguiendo una plantilla fija, y cada post lo dice al final. L
 | [MQTT](mqtt.md) | Protocolo en que unos programas publican mensajes en un tema y otros los reciben al suscribirse, mediante un broker. | protocolo | borrador |
 | [NATS](nats.md) | Lleva mensajes entre programas y, si se lo pides, los guarda hasta que alguien confirma que los recibió. | mensajería | borrador |
 | [Parquet](https://datanomadlab.substack.com/p/que-es-parquet) | Formato de archivo que guarda las tablas por columnas, comprimidas, para que las consultas lean solo lo que necesitan. | formato | publicado |
+| [PostgreSQL](postgres.md) | Base de datos con servidor donde una aplicación guarda sus registros y muchos escriben a la vez sin perder datos. | base de datos | borrador |
 | [Redis](redis.md) | Servidor que guarda datos en memoria, por clave, con estructuras como listas y streams, y los borra cuando vencen. | base de datos | borrador |
 | [Redpanda](redpanda.md) | Servidor de eventos que entiende a los clientes de Kafka y corre como un solo programa, sin Java. | mensajería | borrador |
 | [Amazon SQS](sqs.md) | Cola de mensajes que opera AWS: un programa deja mensajes y otro los retira, los procesa y los borra. | mensajería | borrador |

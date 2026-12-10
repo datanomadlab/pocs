@@ -36,7 +36,7 @@ DuckDB es un solo ejecutable. Le escribes SQL y le dices dónde está el archivo
 
 ## Cómo lo logra
 
-- **No hay nada corriendo de fondo.** Con Postgres hay que dejar un programa prendido esperando conexiones, que es lo que se llama un servidor. Aquí abres la terminal, o lo importas desde Python, y ya estás consultando.
+- **No hay nada corriendo de fondo.** Con [Postgres](postgres.md) hay que dejar un programa prendido esperando conexiones, que es lo que se llama un servidor. Aquí abres la terminal, o lo importas desde Python, y ya estás consultando.
 - **Lee por columnas.** Si la consulta menciona dos columnas de veinte, lee esas dos. Con archivos [Parquet](parquet.md), que ya vienen ordenados por columna, la diferencia es grande.
 - **Usa todos los núcleos.** Reparte el trabajo entre los procesadores de tu máquina sin que configures nada.
 - **Lee muchos formatos.** CSV, JSON, Parquet y tablas Apache Iceberg, entre otros, locales o remotos.
@@ -86,6 +86,7 @@ No queda nada que limpiar: no se creó ningún archivo.
 ## Dónde lo vas a ver en el Lab
 
 - [Experimento 01 · Lakehouse de bolsillo](../01-lakehouse-de-bolsillo/): DuckDB consulta 9,5 millones de viajes guardados en una tabla [Apache Iceberg](iceberg.md), que es un grupo de archivos Parquet ordenados como tabla. Las cinco consultas del experimento tardan 0,35 segundos en total, usando solo 4 de los procesadores de la máquina para que se parezca a un servidor chico. Ese experimento lo compara con [BigQuery](bigquery.md).
+- [Experimento 03 · Pipeline de USD 5 al mes](../03-pipeline-de-usd-5-al-mes/): sobre los Parquet que deja [dlt](dlt.md), DuckDB se queda con la versión más nueva de cada fila, corre las pruebas de datos y arma los cinco reportes.
 - [duckdbpoc](../duckdbpoc/) y [ragwith](../ragwith/), entre los experimentos antiguos.
 
 ## Errores típicos cuando partes
@@ -121,6 +122,7 @@ No queda nada que limpiar: no se creó ningún archivo.
 - [Parquet](parquet.md): el formato de archivo con el que DuckDB mejor se entiende.
 - [Apache Iceberg](iceberg.md): cómo un grupo de archivos Parquet se convierte en una tabla.
 - [BigQuery](bigquery.md): el warehouse con el que se compara en el experimento 01.
+- [ELT](elt.md): cómo llegan los datos a los archivos que DuckDB consulta, y cómo quedarse con la versión más nueva de cada fila.
 
 ---
 
