@@ -9,6 +9,7 @@ estado: publicado
 generado: 2026-11-17
 probado_con: "DuckDB 1.2.0 (línea de comandos) y 2.0.0 (Python) en macOS"
 relacionados: "parquet, iceberg, bigquery"
+actualizado: 2026-12-12
 substack: "https://datanomadlab.substack.com/p/que-es-duckdb"
 ---
 
@@ -123,6 +124,7 @@ No queda nada que limpiar: no se creó ningún archivo.
 - [Apache Iceberg](iceberg.md): cómo un grupo de archivos Parquet se convierte en una tabla.
 - [BigQuery](bigquery.md): el warehouse con el que se compara en el experimento 01.
 - [ELT](elt.md): cómo llegan los datos a los archivos que DuckDB consulta, y cómo quedarse con la versión más nueva de cada fila.
+- [MCP](mcp.md): cómo un agente de IA consulta una base DuckDB a través de un servidor MCP, sin escribir el código de conexión.
 
 ---
 
