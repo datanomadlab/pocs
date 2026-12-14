@@ -1,0 +1,83 @@
+# Diagrama del experimento. Se dibuja desde la raíz con: make diagrama EXP=04-agente-de-datos-con-mcp
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. La caja "veredicto" va en ámbar.
+numero = "04"
+titulo = "Agente de datos con MCP"
+pregunta = "¿Puede un agente responder preguntas de negocio sobre un warehouse sin inventar cifras?"
+nota = "Mismo modelo local en las tres rutas: solo cambia el servidor MCP. 12 preguntas, más un control que va directo a ask_question."
+
+conectores = [
+  "M320 505H390",
+  "M355 505V345H390",
+  "M355 505V665H390",
+  "M690 345H730V505",
+  "M690 665H730V505",
+  "M690 505H770",
+  "M910 400V450",
+  "M1050 505H1090V345H1130",
+  "M1280 400V530",
+]
+
+[[caja]]
+titulo = "tpc-h"
+detalle = "bodega en duckdb"
+x = 60
+y = 450
+w = 260
+h = 110
+
+[[caja]]
+titulo = "mcp sql directo"
+detalle = "línea base"
+x = 390
+y = 290
+w = 300
+h = 110
+
+[[caja]]
+titulo = "mcp slayer"
+detalle = "capa escrita a mano"
+x = 390
+y = 450
+w = 300
+h = 110
+
+[[caja]]
+titulo = "mcp auto-ontology"
+detalle = "ontología automática"
+x = 390
+y = 610
+w = 300
+h = 110
+
+[[caja]]
+titulo = "12 preguntas"
+detalle = "con su cifra correcta"
+x = 770
+y = 290
+w = 280
+h = 110
+
+[[caja]]
+titulo = "agente"
+detalle = "qwen3.5:9b en el equipo"
+x = 770
+y = 450
+w = 280
+h = 110
+
+[[caja]]
+titulo = "comparación"
+detalle = "correcta, inventada o no puedo"
+x = 1130
+y = 290
+w = 300
+h = 110
+
+[[caja]]
+titulo = "veredicto"
+detalle = "según el costo de equivocarse"
+x = 1130
+y = 530
+w = 300
+h = 110
+veredicto = true

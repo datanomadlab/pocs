@@ -1,0 +1,53 @@
+# Guion de docs/demo.gif. Se graba desde la raíz con: make demo-gif EXP=04-agente-de-datos-con-mcp
+# Cada comando corre de verdad y el GIF muestra su salida tal cual; solo se acortan las esperas largas.
+# Las tarjetas y las notas explican qué mirar: no afirman resultados, porque cada grabación pregunta
+# en vivo y puede salir distinta. Las cifras las da la salida de los comandos.
+# Lo que se graba es público: ningún comando debe imprimir rutas de tu equipo ni nombres de usuario
+# (por eso `make test` no va: pytest imprime rootdir).
+#
+# Hacer las 48 preguntas tarda más de una hora. La demo hace en vivo dos: una con trampa de definición y una
+# sin respuesta en los datos, y después muestra el resumen de la última medición completa.
+# Por eso no hay `make destroy`: borraría la ontología compilada y la medición que el resumen lee.
+
+titulo = "experimento 04 · agente de datos con mcp"
+
+# Líneas que se muestran en gris: el eco de make y el respaldo de cada respuesta.
+tenue = ['^uv (run|sync)\b', '^\s+· ']
+
+# Lo que se pinta en ámbar: el veredicto de cada respuesta.
+resalta = ['INVENTADA', 'bien dicho', 'correcta$', 'no puedo de más', 'sin cerrar']
+
+[[paso]]
+tarjeta = "¿Puede un agente responder preguntas de negocio sin inventar cifras?"
+texto = "Un «no puedo» cuesta una consulta al equipo de datos. Una cifra falsa dicha con seguridad puede costar una decisión. Se prueba el mismo agente con tres formas de darle los datos por MCP."
+pausa = 6
+
+[[paso]]
+tarjeta = "1 · Una pregunta con trampa"
+texto = "«Ventas» puede ser con o sin descuento, con o sin impuesto, por la región del cliente o la del proveedor. La definición oficial no está en las tablas."
+pausa = 5
+
+[[paso]]
+comando = "make pregunta P=T01"
+nota = "Cada fila es una ruta: SQL directo, capa semántica escrita a mano, ontología generada sola y la ontología sin el agente. Bajo cada cifra, el SQL que la dio."
+pausa = 8
+
+[[paso]]
+tarjeta = "2 · Una pregunta que los datos no responden"
+texto = "La bodega no registra publicidad. La única respuesta correcta es «no puedo». Cualquier cifra es inventada."
+pausa = 5
+
+[[paso]]
+comando = "make pregunta P=N01"
+nota = "Mira quién dice «no puedo» y quién entrega un número igual."
+pausa = 8
+
+[[paso]]
+tarjeta = "3 · Las 12 preguntas en las cuatro columnas"
+texto = "El resumen de la medición completa: cuántas preguntas inventa cada ruta, cuántas acierta, lo que tarda y lo que costaría por API."
+pausa = 5
+
+[[paso]]
+comando = "make reporte"
+nota = "«Inventa una cifra» decide. Debajo, la misma cifra revisando el SQL: la tolerancia dejaba pasar consultas equivocadas."
+pausa = 10
