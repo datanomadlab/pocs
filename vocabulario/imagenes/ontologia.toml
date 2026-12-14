@@ -1,0 +1,45 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/ontologia.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "Ontología"
+pregunta = "Un mapa de los conceptos del negocio, sus sinónimos y relaciones, ligado a las tablas."
+nota = "Con ese mapa, un agente traduce las palabras de una pregunta a tablas y uniones sin adivinar."
+
+conectores = [
+  "M685 420V500",
+  "M402 560H520",
+  "M850 560H1000",
+]
+
+[[caja]]
+titulo = "tablas"
+detalle = "customer, orders, nation…"
+x = 520
+y = 300
+w = 330
+h = 120
+
+[[caja]]
+titulo = "palabras"
+detalle = "pedido, comprador, zona"
+x = 72
+y = 500
+w = 330
+h = 120
+
+[[caja]]
+titulo = "ontología"
+detalle = "conceptos y relaciones"
+x = 520
+y = 500
+w = 330
+h = 120
+
+[[caja]]
+titulo = "uniones listas"
+detalle = "4 tablas y 3 JOIN, sin adivinar"
+x = 1000
+y = 500
+w = 420
+h = 120
+resultado = true
