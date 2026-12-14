@@ -1,0 +1,45 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/embeddings.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "Embeddings"
+pregunta = "Un texto convertido en una lista de números, para buscar por parecido de significado y no por palabras."
+nota = "En el ejemplo, el parecido de \"ventas de Europa\" con \"ingresos europeos\" fue 0,809; con \"satisfacción de clientes\", 0,521."
+
+conectores = [
+  "M392 560H440",
+  "M760 560H808",
+  "M1128 560H1176",
+]
+
+[[caja]]
+titulo = "frases"
+detalle = "ventas de Europa, …"
+x = 72
+y = 500
+w = 320
+h = 120
+
+[[caja]]
+titulo = "modelo"
+detalle = "qwen3-embedding:4b"
+x = 440
+y = 500
+w = 320
+h = 120
+
+[[caja]]
+titulo = "vectores"
+detalle = "2.560 números por frase"
+x = 808
+y = 500
+w = 320
+h = 120
+
+[[caja]]
+titulo = "parecido"
+detalle = "europeos 0,81 · clientes 0,52"
+x = 1176
+y = 500
+w = 320
+h = 120
+resultado = true
