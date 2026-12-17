@@ -112,11 +112,32 @@ def test_la_pagina_html_no_lleva_titulo_ni_enlaces_relativos(repo):
     pagina, _ = v.pagina_html("duckdb", fichas)
     articulo = pagina.split('<article id="cuerpo">')[1]
     assert "<h1>" not in articulo and "Subtítulo." not in articulo
-    assert "<img" not in articulo and 'src="../imagenes/duckdb.png"' in pagina
+    assert "<img" not in articulo and 'src="duckdb.png"' in pagina
     assert f'href="{v.NEWSLETTER}/p/que-es-docker"' in articulo
     assert f'href="{v.REPO}/tree/main/01-uno"' in articulo
     assert "<pre><code" in articulo and 'href="docker.md"' not in pagina
     assert "que-es-duckdb" in pagina and "Docker: sin instalar" in pagina
+
+
+def test_exportar_deja_cada_post_en_su_carpeta_con_sus_imagenes(repo):
+    pytest.importorskip("markdown")
+    fichas = repo / "vocabulario"
+    (fichas / "duckdb.md").write_text(FICHA.format(estado="borrador") + "*Sub.*\n\n![Alt](imagenes/duckdb.png)\n\nTexto.\n")
+    (fichas / "imagenes").mkdir(exist_ok=True)
+    (fichas / "imagenes" / "duckdb.png").write_bytes(b"png")
+    salida, _ = v.exportar("duckdb", fichas)
+    assert salida == fichas / "_substack" / "duckdb" / "duckdb.html"
+    assert (salida.parent / "duckdb.png").read_bytes() == b"png"
+    assert 'src="duckdb.png"' in salida.read_text()
+
+
+def test_exportar_sin_la_imagen_falla_y_no_escribe(repo):
+    pytest.importorskip("markdown")
+    fichas = repo / "vocabulario"
+    (fichas / "duckdb.md").write_text(FICHA.format(estado="borrador") + "*Sub.*\n\n![Alt](imagenes/duckdb.png)\n\nTexto.\n")
+    with pytest.raises(ValueError, match="no existen las imágenes"):
+        v.exportar("duckdb", fichas)
+    assert not (fichas / "_substack" / "duckdb").exists()
 
 
 def test_substack_de_un_termino_inexistente_falla(repo):
