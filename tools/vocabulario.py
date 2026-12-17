@@ -5,7 +5,8 @@ estado              por experimento, qué términos de su vocabulario.txt tienen
 indice              reescribe la tabla de vocabulario/README.md a partir del encabezado de cada post.
 substack <termino>  imprime el post en Markdown, sin encabezado y con todos los enlaces absolutos:
                     los que van a otros posts de vocabulario apuntan al newsletter.
-html <termino>      escribe vocabulario/_substack/<termino>.html y lo abre en el navegador. Esa página
+html <termino>      escribe vocabulario/_substack/<termino>/<termino>.html, copia a esa carpeta las
+                    imágenes del post y abre la página en el navegador. Esa página
                     tiene botones para copiar el título, el subtítulo, la dirección y el cuerpo con
                     formato, listos para pegar en el editor de Substack. Necesita la librería markdown:
                     uv run --no-project --with markdown tools/vocabulario.py html docker
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import html as html_lib
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -249,12 +251,28 @@ def pagina_html(termino: str, carpeta: Path = FICHAS) -> tuple[str, list[str]]:
     bloque = "".join(
         f'<p>Imagen (<code>vocabulario/{esc(ruta)}</code>): arrástrala al editor después del primer '
         f'párrafo y úsala también como imagen para redes. Texto alternativo: {esc(alt)}</p>'
-        f'<img src="../{esc(ruta)}" alt="{esc(alt)}">' for alt, ruta in imagenes)
+        f'<img src="{esc(Path(ruta).name)}" alt="{esc(alt)}">' for alt, ruta in imagenes)
     lista = "".join(f'<p class="aviso">Aviso: {esc(a)}</p>' for a in avisos)
     return PAGINA.format(titulo=esc(campos["titulo"]), subtitulo=esc(campos["subtitulo"]),
                          descripcion=esc(campos["descripcion"]), direccion=esc(direccion(termino)),
                          url=esc(url_substack(termino, campos)), imagen=bloque, avisos=lista,
                          cuerpo=cuerpo_html), avisos
+
+
+def exportar(termino: str, carpeta: Path = FICHAS) -> tuple[Path, list[str]]:
+    """Escribe _substack/<termino>/ con la página y una copia de sus imágenes: cada post en su carpeta."""
+    pagina, avisos = pagina_html(termino, carpeta)
+    destino = carpeta / SALIDA_HTML / termino
+    origenes = [carpeta / ruta for _, ruta in IMAGEN.findall((carpeta / f"{termino}.md").read_text(encoding="utf-8"))]
+    faltan = [str(o.relative_to(carpeta)) for o in origenes if not o.is_file()]
+    if faltan:
+        raise ValueError(f"no existen las imágenes {faltan}: dibújalas antes de exportar")
+    destino.mkdir(parents=True, exist_ok=True)
+    for origen in origenes:
+        shutil.copy2(origen, destino / origen.name)
+    salida = destino / f"{termino}.html"
+    salida.write_text(pagina, encoding="utf-8")
+    return salida, avisos
 
 
 def main() -> int:
@@ -269,10 +287,7 @@ def main() -> int:
             actualizar_indice()
             print("vocabulario/README.md actualizado")
         elif orden == "html" and len(sys.argv) == 3:
-            pagina, avisos = pagina_html(sys.argv[2])
-            salida = FICHAS / SALIDA_HTML / f"{sys.argv[2]}.html"
-            salida.parent.mkdir(exist_ok=True)
-            salida.write_text(pagina, encoding="utf-8")
+            salida, avisos = exportar(sys.argv[2])
             print(f"Listo: {salida.relative_to(RAIZ)}")
             for aviso in avisos:
                 print(f"Aviso: {aviso}", file=sys.stderr)
