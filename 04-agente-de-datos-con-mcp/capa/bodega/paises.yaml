@@ -1,0 +1,10 @@
+name: paises
+data_source: bodega
+description: Los 25 países, con su región. Los nombres están en inglés y mayúsculas (GERMANY, JAPAN, BRAZIL).
+sql_table: nation
+fields:
+  - {name: pais, expression: n_nationkey, datatype: Integer, primary_key: true, description: "Número del país"}
+  - {name: nombre, expression: n_name, datatype: String, description: "Nombre del país en inglés"}
+  - {name: region, expression: n_regionkey, datatype: Integer, description: "Región del país"}
+relationships:
+  - {to: regiones, from_columns: [region], to_columns: [region], cardinality: many_to_one}

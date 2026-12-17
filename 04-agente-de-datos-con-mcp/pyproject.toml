@@ -1,0 +1,23 @@
+[project]
+name = "agente-de-datos-con-mcp"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Fija cada versión después de revisar la vigente en su página oficial o en PyPI.
+dependencies = [
+    "duckdb==1.5.6",
+    "mcp==2.3.0",
+    "openai==3.68.0",
+    "httpx>=0.28",
+    "httpx2==2.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--cov=agente --cov-report=term-missing"

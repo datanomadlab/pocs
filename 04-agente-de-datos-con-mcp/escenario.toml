@@ -1,0 +1,25 @@
+# Supuestos del experimento que no salen de medir. Cada precio con su fuente y la fecha en que se revisó.
+
+# Precio de referencia para estimar cuánto costarían por API los tokens que se midieron con el
+# modelo local. El primero es el que usa el reporte.
+[[precio]]
+modelo = "gpt-6-luna"
+entrada_usd_millon = 0.10
+salida_usd_millon = 0.50
+fuente = "https://developers.openai.com/api/docs/pricing"  # Standard, contexto hasta 272K
+revisado = "2026-12-12"
+
+[[precio]]
+modelo = "gemini-3.5-flash-lite"
+entrada_usd_millon = 0.30
+salida_usd_millon = 2.50
+fuente = "https://aistudio.google.com/docs/pricing"  # Paid tier Standard; la salida incluye razonamiento
+revisado = "2026-12-12"
+
+# Horas de una persona para dejar lista cada ruta, sin contar lo que corre solo.
+# sql: instalar el servidor MCP. slayer: escribir y revisar capa/ (7 datasets, 6 métricas).
+# ontologia: instalar y configurar; la compilación corre sola y se mide aparte.
+[horas]
+sql = 0.0
+slayer = 2.0
+ontologia = 0.5

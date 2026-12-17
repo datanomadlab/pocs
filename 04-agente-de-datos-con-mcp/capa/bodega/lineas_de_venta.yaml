@@ -1,0 +1,50 @@
+name: lineas_de_venta
+data_source: bodega
+description: >-
+  Cada producto dentro de un pedido, con sus montos ya calculados. Es la tabla para ventas,
+  margen, unidades, devoluciones y atrasos. La fecha de la venta es la fecha del pedido.
+sql: >-
+  SELECT l.l_orderkey AS pedido, l.l_linenumber AS linea, l.l_partkey AS producto,
+         l.l_suppkey AS proveedor, l.l_quantity AS unidades, l.l_extendedprice AS precio_lista,
+         l.l_discount AS descuento, l.l_tax AS impuesto,
+         l.l_extendedprice * (1 - l.l_discount) AS venta_neta,
+         ps.ps_supplycost * l.l_quantity AS costo_proveedor,
+         CASE WHEN l.l_returnflag = 'R' THEN l.l_extendedprice * (1 - l.l_discount) ELSE 0 END AS venta_devuelta,
+         l.l_receiptdate > l.l_commitdate AS atrasada,
+         o.o_orderdate AS fecha_pedido, l.l_shipdate AS fecha_despacho,
+         l.l_commitdate AS fecha_comprometida, l.l_receiptdate AS fecha_recepcion,
+         l.l_shipmode AS medio_despacho
+  FROM lineitem l
+  JOIN orders o ON o.o_orderkey = l.l_orderkey
+  JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey
+default_time_dimension: fecha_pedido
+fields:
+  - {name: pedido, datatype: Integer, description: "Número del pedido"}
+  - {name: linea, datatype: Integer, description: "Número de línea dentro del pedido"}
+  - {name: producto, datatype: Integer, description: "Producto vendido"}
+  - {name: proveedor, datatype: Integer, description: "Proveedor que lo surtió"}
+  - {name: unidades, datatype: Decimal, description: "Unidades vendidas en la línea"}
+  - {name: precio_lista, datatype: Decimal, description: "Precio de lista de la línea (unidades por precio unitario), antes de descuento e impuesto"}
+  - {name: descuento, datatype: Decimal, description: "Descuento como fracción (0.05 es 5 %)"}
+  - {name: impuesto, datatype: Decimal, description: "Impuesto como fracción. No es parte de la venta"}
+  - {name: venta_neta, datatype: Decimal, description: "Precio de lista menos descuento, sin impuesto. Es la definición oficial de venta"}
+  - {name: costo_proveedor, datatype: Decimal, description: "Costo del proveedor por las unidades de la línea"}
+  - {name: venta_devuelta, datatype: Decimal, description: "Venta neta de la línea si fue devuelta; 0 si no"}
+  - {name: atrasada, datatype: Boolean, description: "La recibió el cliente después de la fecha comprometida"}
+  - {name: fecha_pedido, datatype: Date, description: "Fecha del pedido. Es la fecha de la venta"}
+  - {name: fecha_despacho, datatype: Date, description: "Fecha en que salió la línea"}
+  - {name: fecha_comprometida, datatype: Date, description: "Fecha de entrega prometida al cliente"}
+  - {name: fecha_recepcion, datatype: Date, description: "Fecha en que la recibió el cliente"}
+  - {name: medio_despacho, datatype: String, description: "Medio de despacho: AIR, REG AIR, SHIP, TRUCK, RAIL, MAIL o FOB"}
+metrics:
+  - {name: ventas_netas, expression: "sum(venta_neta)", description: "Ventas: precio de lista menos descuento, sin impuesto, por fecha del pedido. Es la cifra oficial cuando alguien pregunta cuánto vendimos"}
+  - {name: ventas_brutas, expression: "sum(precio_lista)", description: "Precio de lista antes de descuento. No es la cifra oficial de ventas"}
+  - {name: margen, expression: "sum(venta_neta) - sum(costo_proveedor)", description: "Ventas netas menos el costo del proveedor por las unidades vendidas"}
+  - {name: unidades_vendidas, expression: "sum(unidades)", description: "Unidades vendidas"}
+  - {name: ticket_promedio, expression: "sum(venta_neta) / count_distinct(pedido)", description: "Ventas netas divididas por la cantidad de pedidos"}
+  - {name: pct_lineas_atrasadas, expression: "100 * avg(atrasada)", description: "Porcentaje de líneas que llegaron después de la fecha comprometida"}
+  - {name: devoluciones, expression: "sum(venta_devuelta)", description: "Ventas netas de las líneas devueltas"}
+relationships:
+  - {to: pedidos, from_columns: [pedido], to_columns: [pedido], cardinality: many_to_one}
+  - {to: productos, from_columns: [producto], to_columns: [producto], cardinality: many_to_one}
+  - {to: proveedores, from_columns: [proveedor], to_columns: [proveedor], cardinality: many_to_one}

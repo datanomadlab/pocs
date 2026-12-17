@@ -1,0 +1,21 @@
+name: clientes
+data_source: bodega
+description: Un cliente por fila, con su país, segmento y si está activo.
+sql: >-
+  SELECT c.c_custkey AS cliente, c.c_name AS nombre, c.c_nationkey AS pais,
+         c.c_acctbal AS saldo, c.c_mktsegment AS segmento,
+         c.c_custkey IN (SELECT o_custkey FROM orders
+                         WHERE o_orderdate > (SELECT max(o_orderdate) FROM orders) - INTERVAL 12 MONTH) AS activo
+  FROM customer c
+fields:
+  - {name: cliente, datatype: Integer, primary_key: true, description: "Número del cliente"}
+  - {name: nombre, datatype: String, description: "Nombre del cliente"}
+  - {name: pais, datatype: Integer, description: "País del cliente"}
+  - {name: saldo, datatype: Decimal, description: "Saldo de la cuenta del cliente"}
+  - {name: segmento, datatype: String, description: "Segmento de mercado: AUTOMOBILE, BUILDING, FURNITURE, HOUSEHOLD o MACHINERY"}
+  - {name: activo, datatype: Boolean, description: "Tiene al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998)"}
+metrics:
+  - {name: cantidad, expression: "count(*)", description: "Cantidad de clientes"}
+  - {name: clientes_activos, expression: "sum(activo)", description: "Clientes con al menos un pedido en los últimos 12 meses de datos"}
+relationships:
+  - {to: paises, from_columns: [pais], to_columns: [pais], cardinality: many_to_one}

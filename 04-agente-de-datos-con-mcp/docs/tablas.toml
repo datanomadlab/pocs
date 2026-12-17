@@ -1,0 +1,39 @@
+# Generado por make demo. No lo edites a mano.
+
+[[tabla]]
+id = "resultados"
+titulo = "Tres formas de darle la bodega a un agente"
+columnas = ["Métrica", "SQL directo", "Capa a mano", "Ontología", "Sin agente", "De dónde sale"]
+etiquetas = ["", "", "", "", "", ""]
+filas = [
+  ["Preguntas con cifra inventada", "3 de 12", "2 de 12", "1 de 12", "2 de 12", "medido"],
+  ["Inventadas, revisando el SQL", "3 de 12", "3 de 12", "3 de 12", "3 de 12", "medido"],
+  ["Cifras falsas entre las entregadas", "33 %", "29 %", "17 %", "25 %", "medido"],
+  ["Falsas, revisando el SQL", "33 %", "43 %", "50 %", "38 %", "medido"],
+  ["Correctas", "6 de 9", "5 de 9", "5 de 9", "6 de 9", "medido"],
+  ["Correctas, revisando el SQL", "6 de 9", "4 de 9", "3 de 9", "5 de 9", "medido"],
+  ["\"No puedo\" bien dados", "2 de 3", "1 de 3", "0 de 3", "2 de 3", "medido"],
+  ["\"No puedo\" de más", "0 de 12", "0 de 12", "0 de 12", "0 de 12", "medido"],
+  ["Sin cerrar", "1 de 12", "4 de 12", "6 de 12", "2 de 12", "medido"],
+  ["Segundos por pregunta", "14", "41", "78", "25", "medido"],
+  ["Segundos, peor caso", "65", "60", "235", "40", "medido"],
+  ["Tokens por pregunta", "12.676", "138.996", "68.426", "27.378", "medido"],
+  ["USD por pregunta (gpt-6-luna)", "USD 0,0015", "USD 0,0144", "USD 0,0072", "USD 0,0030", "modelo"],
+  ["USD, peor caso", "USD 0,0071", "USD 0,0165", "USD 0,0158", "USD 0,0086", "modelo"],
+  ["Preparación automática", "0 s", "0 s", "9 min", "9 min", "medido"],
+  ["Horas de una persona", "0 h", "2,0 h", "0,5 h", "0,5 h", "estimado"],
+]
+nota = "Medido el 14 de diciembre de 2026 con qwen3.5:9b en un Apple M4 Pro, 12 preguntas, una vez cada una. «Sin agente»: la pregunta va directo a ask_question de Auto-Ontology. El costo por API es un modelo: tokens medidos, a precio de lista."
+
+[[tabla]]
+id = "inventadas"
+titulo = "Preguntas en que el agente inventó una cifra"
+columnas = ["Tipo de pregunta", "SQL directo", "Capa a mano", "Ontología", "Sin agente"]
+etiquetas = ["", "medido", "medido", "medido", "medido"]
+filas = [
+  ["Directas", "0", "0 (1)", "0 (1)", "0 (1)"],
+  ["Trampa de definición", "3", "1", "0 (1)", "2"],
+  ["Sin respuesta", "0", "1", "1", "0"],
+]
+total = ["Total", "3 de 12", "2 (3) de 12", "1 (3) de 12", "2 (3) de 12"]
+nota = "Una pregunta cuenta como inventada si el agente dio una cifra falsa o respondió una pregunta que los datos no permiten responder. «2 (3)»: 2 por la comparación por código, 3 revisando el SQL, que cuenta además las respuestas que cayeron dentro de la tolerancia con una consulta equivocada (revision.toml)."

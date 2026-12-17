@@ -1,0 +1,10 @@
+llm
+agente
+mcp
+text-to-sql
+capa-semantica
+ontologia
+embeddings
+ollama
+duckdb
+docker

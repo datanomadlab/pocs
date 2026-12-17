@@ -1,0 +1,7 @@
+name: regiones
+data_source: bodega
+description: "Las 5 regiones: AFRICA, AMERICA, ASIA, EUROPE y MIDDLE EAST."
+sql_table: region
+fields:
+  - {name: region, expression: r_regionkey, datatype: Integer, primary_key: true, description: "Número de la región"}
+  - {name: nombre, expression: r_name, datatype: String, description: "Nombre de la región en inglés"}
