@@ -1,0 +1,55 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/agente.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "Agente"
+pregunta = "Un programa que ejecuta las herramientas que pide un modelo, en un ciclo, hasta que responde."
+nota = "En el ejemplo, el modelo pidió leer el archivo, después sumar, y respondió en la tercera vuelta. 14 de diciembre de 2026."
+
+conectores = [
+  "M372 380H457",
+  "M787 380H1190",
+  "M600 440V560",
+  "M644 560V440",
+  "M787 620H900",
+]
+
+[[caja]]
+titulo = "pregunta"
+detalle = "¿cuánto vendimos en 1996?"
+x = 72
+y = 320
+w = 300
+h = 120
+
+[[caja]]
+titulo = "modelo"
+detalle = "qwen3.5:9b elige qué pedir"
+x = 457
+y = 320
+w = 330
+h = 120
+
+[[caja]]
+titulo = "agente"
+detalle = "corre lo pedido y lo devuelve"
+x = 457
+y = 560
+w = 330
+h = 120
+
+[[caja]]
+titulo = "herramientas"
+detalle = "leer_archivo y sumar"
+x = 900
+y = 560
+w = 330
+h = 120
+
+[[caja]]
+titulo = "respuesta"
+detalle = "155.75, la cifra correcta"
+x = 1190
+y = 320
+w = 330
+h = 120
+resultado = true

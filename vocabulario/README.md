@@ -9,6 +9,7 @@ Los redacta una IA siguiendo una plantilla fija, y cada post lo dice al final. L
 <!-- indice:inicio -->
 | Término | Qué es | Categoría | Estado |
 |---|---|---|---|
+| [Agente de IA](agente.md) | Programa que ejecuta las herramientas que pide un modelo de lenguaje, en un ciclo, hasta que este responde. | ia | borrador |
 | [BigQuery](https://datanomadlab.substack.com/p/que-es-bigquery) | Warehouse de Google Cloud sin servidores que administrar, donde consultas con SQL y pagas por los datos que lee cada consulta. | base de datos | publicado |
 | [Bucket](https://datanomadlab.substack.com/p/que-es-bucket) | Carpeta en la nube donde se guardan archivos de cualquier tamaño y se pagan por lo que pesan, sin servidor que mantener. | infraestructura | publicado |
 | [Centrifugo](centrifugo.md) | Servidor que mantiene las conexiones con las pantallas y les reparte al instante los mensajes de cada canal. | mensajería | borrador |
