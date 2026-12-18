@@ -24,6 +24,7 @@ Los redacta una IA siguiendo una plantilla fija, y cada post lo dice al final. L
 | [Amazon Kinesis Data Streams](kinesis.md) | Servicio de AWS que guarda eventos en orden y deja que varios programas los lean, cada uno a su ritmo. | mensajería | borrador |
 | [MQTT](mqtt.md) | Protocolo en que unos programas publican mensajes en un tema y otros los reciben al suscribirse, mediante un broker. | protocolo | borrador |
 | [NATS](nats.md) | Lleva mensajes entre programas y, si se lo pides, los guarda hasta que alguien confirma que los recibió. | mensajería | borrador |
+| [Ollama](ollama.md) | Programa que descarga modelos de lenguaje y los corre en tu computador, con una API para tus programas. | ia | borrador |
 | [Parquet](https://datanomadlab.substack.com/p/que-es-parquet) | Formato de archivo que guarda las tablas por columnas, comprimidas, para que las consultas lean solo lo que necesitan. | formato | publicado |
 | [PostgreSQL](postgres.md) | Base de datos con servidor donde una aplicación guarda sus registros y muchos escriben a la vez sin perder datos. | base de datos | borrador |
 | [Redis](redis.md) | Servidor que guarda datos en memoria, por clave, con estructuras como listas y streams, y los borra cuando vencen. | base de datos | borrador |
