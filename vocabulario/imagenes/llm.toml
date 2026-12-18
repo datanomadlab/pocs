@@ -1,0 +1,47 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/llm.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "LLM"
+pregunta = "Un programa que escribe la continuación más probable de un texto. No consulta tus datos."
+nota = "Misma pregunta, mismo modelo, dos respuestas. Con los datos en la pregunta sumó 199,25 y 175,75; era 155,75. 14 de diciembre de 2026."
+
+conectores = [
+  "M402 480H520",
+  "M850 480H925",
+  "M925 390V570",
+  "M925 390H1000",
+  "M925 570H1000",
+]
+
+[[caja]]
+titulo = "tu pregunta"
+detalle = "¿cuánto vendimos en 1996?"
+x = 72
+y = 420
+w = 330
+h = 120
+
+[[caja]]
+titulo = "llm"
+detalle = "qwen3.5:0.8b en tu equipo"
+x = 520
+y = 420
+w = 330
+h = 120
+
+[[caja]]
+titulo = "primera vez"
+detalle = "«no se puede determinar»"
+x = 1000
+y = 330
+w = 420
+h = 120
+
+[[caja]]
+titulo = "segunda vez"
+detalle = "«20 a 35 millones de euros»"
+x = 1000
+y = 510
+w = 420
+h = 120
+resultado = true
