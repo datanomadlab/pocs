@@ -1,0 +1,45 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/capa-semantica.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "Capa semántica"
+pregunta = "Las métricas del negocio, definidas una sola vez, para todos los que preguntan."
+nota = "En el ejemplo, dos SQL escritos a mano dieron 700 y 747,32; la capa dio 628 al pedir el total y al sumar las regiones. Medido el 12 de diciembre de 2026."
+
+conectores = [
+  "M452 380H526V480H600",
+  "M452 580H526V480",
+  "M1020 480H1140",
+]
+
+[[caja]]
+titulo = "tablero"
+detalle = "pide ventas por región"
+x = 72
+y = 320
+w = 380
+h = 120
+
+[[caja]]
+titulo = "agente"
+detalle = "pide ventas del mes"
+x = 72
+y = 520
+w = 380
+h = 120
+
+[[caja]]
+titulo = "capa semántica"
+detalle = "ventas_netas, escrita una vez"
+x = 600
+y = 420
+w = 420
+h = 120
+
+[[caja]]
+titulo = "la misma cifra"
+detalle = "628, pida quien pida"
+x = 1140
+y = 420
+w = 388
+h = 120
+resultado = true
