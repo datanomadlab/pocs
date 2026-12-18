@@ -1,0 +1,45 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/text-to-sql.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "Text-to-SQL"
+pregunta = "Un modelo de lenguaje traduce una pregunta en español a una consulta SQL que tu programa ejecuta."
+nota = "En el ejemplo, qwen3.5:9b escribió un SQL que corre sin error y suma mal: 700,49 cuando la cifra oficial es 628."
+
+conectores = [
+  "M685 420V500",
+  "M402 560H520",
+  "M850 560H1000",
+]
+
+[[caja]]
+titulo = "esquema"
+detalle = "tabla, columnas y tipos"
+x = 520
+y = 300
+w = 330
+h = 120
+
+[[caja]]
+titulo = "pregunta"
+detalle = "¿cuánto vendimos en noviembre?"
+x = 72
+y = 500
+w = 330
+h = 120
+
+[[caja]]
+titulo = "modelo de lenguaje"
+detalle = "escribe el sql"
+x = 520
+y = 500
+w = 330
+h = 120
+
+[[caja]]
+titulo = "cifra"
+detalle = "700,49 en vez de 628"
+x = 1000
+y = 500
+w = 420
+h = 120
+resultado = true

@@ -30,6 +30,7 @@ Los redacta una IA siguiendo una plantilla fija, y cada post lo dice al final. L
 | [Redpanda](redpanda.md) | Servidor de eventos que entiende a los clientes de Kafka y corre como un solo programa, sin Java. | mensajería | borrador |
 | [Amazon SQS](sqs.md) | Cola de mensajes que opera AWS: un programa deja mensajes y otro los retira, los procesa y los borra. | mensajería | borrador |
 | [SSE](sse.md) | Una respuesta HTTP que no se cierra: el servidor escribe eventos y la pantalla los lee a medida que llegan. | protocolo | borrador |
+| [Text-to-SQL](text-to-sql.md) | Pedirle a un modelo de lenguaje que traduzca una pregunta en español a una consulta SQL. | ia | borrador |
 | [WebSocket](websocket.md) | Protocolo que deja abierta una conexión entre una página y un servidor para que cualquiera de los dos envíe mensajes. | protocolo | borrador |
 | [Zilla](zilla.md) | Proxy que reparte un tópico de Kafka a las pantallas por protocolos de la web, solo con un archivo de configuración. | mensajería | borrador |
 <!-- indice:fin -->
