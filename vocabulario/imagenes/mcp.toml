@@ -1,0 +1,46 @@
+# Imagen del post de vocabulario. Se dibuja con: tools/diagrama.py vocabulario/imagenes/mcp.toml
+# Lienzo de 1600x900. Solo conectores horizontales y verticales. El ámbar marca el resultado.
+etiqueta = "Vocabulario"
+titulo = "MCP"
+pregunta = "Un acuerdo común para que un agente le pregunte a otro programa qué herramientas tiene y las use."
+nota = "En el ejemplo, el servidor de DuckDB ofreció 4 herramientas, todas de solo lectura, y rechazó un DELETE. Medido el 12 de diciembre de 2026."
+
+conectores = [
+  "M402 560H520",
+  "M850 560H1000",
+  "M685 500V400",
+  "M520 340H237V500",
+]
+
+[[caja]]
+titulo = "agente"
+detalle = "modelo + cliente mcp"
+x = 72
+y = 500
+w = 330
+h = 120
+
+[[caja]]
+titulo = "servidor mcp"
+detalle = "mcp-server-motherduck 1.1.1"
+x = 520
+y = 500
+w = 330
+h = 120
+
+[[caja]]
+titulo = "duckdb"
+detalle = "ventas.duckdb, solo lectura"
+x = 1000
+y = 500
+w = 420
+h = 120
+
+[[caja]]
+titulo = "lo que ve el agente"
+detalle = "4 herramientas de solo lectura"
+x = 520
+y = 280
+w = 330
+h = 120
+resultado = true
