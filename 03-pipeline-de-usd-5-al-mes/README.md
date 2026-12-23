@@ -10,7 +10,7 @@
 
 ## Qué hace
 
-**La situación de origen.** Una empresa de 20 a 50 personas vende por internet. Sus ventas viven en la base Postgres del sistema de ventas, y los reportes se arman a mano: cada lunes alguien exporta un CSV y lo pega en una planilla. Quieren los números de ayer cada mañana. Les recomendaron una herramienta administrada de carga y una bodega en la nube, pero nadie en la empresa se dedica a datos y no quieren partir con una cuenta mensual que crece con las filas.
+**La situación de origen.** Una empresa de 20 a 50 personas vende por internet. Sus ventas viven en la base Postgres del sistema de ventas, y los reportes se arman a mano: cada lunes alguien exporta un CSV y lo pega en una planilla. Quieren los números de ayer cada mañana. Les recomendaron una herramienta administrada de carga y un data warehouse en la nube, pero nadie en la empresa se dedica a datos y no quieren partir con una cuenta mensual que crece con las filas.
 
 **La línea base.** Lo que esa empresa haría sola: un script de unas 15 líneas, corrido cada noche por cron, que copia las tablas completas a archivos. Contra eso se compara qué tan serio es el camino que se prueba. La herramienta administrada (carga administrada más BigQuery) entra solo como referencia de precio: no se corre, su costo se calcula con la lista de precios pública y las filas del mismo dataset.
 
@@ -49,7 +49,7 @@ flowchart LR
 | Postgres 18 | Es el origen de la situación: la base del sistema de ventas. Corre en Docker y recibe las ventas día a día. Va la 18 y no la 19, que salió el 19 de noviembre de 2026: una empresa chica no tiene en producción una versión de una semana |
 | Script a mano | La línea base. Muestra cuáles de las siete pruebas pasa lo que una empresa escribiría sola |
 | dlt | Hace la carga: lee solo lo nuevo, guarda en el propio destino hasta dónde llegó y registra los cambios de esquema. Es una librería de Python, no un servicio que haya que mantener prendido |
-| Parquet en una carpeta | El destino. En local es una carpeta; en la nube, un bucket. No hay bodega que pagar ni servidor que cuidar |
+| Parquet en una carpeta | El destino. En local es una carpeta; en la nube, un bucket. No hay data warehouse que pagar ni servidor que cuidar |
 | DuckDB | Transforma con SQL y corre las pruebas de datos sobre los Parquet, en el mismo proceso. También se queda con la última versión de cada fila: sobre archivos Parquet sueltos dlt solo agrega, así que una fila que cambió llega como fila nueva ([documentación del destino](https://dlthub.com/docs/dlt-ecosystem/destinations/filesystem)) |
 | Contenedor con 1 vCPU y 512 MB | Pone a la corrida el límite más chico que acepta un job de Cloud Run, para que los segundos medidos sirvan para estimar el costo |
 

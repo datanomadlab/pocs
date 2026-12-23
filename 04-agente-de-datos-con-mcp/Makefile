@@ -12,7 +12,7 @@ modelos:  ## baja el modelo que se pone a prueba y el de embeddings que usa Auto
 	ollama pull $${MODELO:-qwen3.5:9b}
 	ollama pull $${MODELO_EMBEDDINGS:-qwen3-embedding:4b}
 
-demo:     ## genera la bodega, prepara las tres rutas, hace las 48 preguntas, escribe docs/resultados.md y muestra el resumen
+demo:     ## genera el data warehouse, prepara las tres rutas, hace las 48 preguntas, escribe docs/resultados.md y muestra el resumen
 	$$(command -v caffeinate >/dev/null && echo caffeinate -i) uv run python -m agente demo
 
 medir:    ## solo las preguntas que falten (retoma una medición cortada)

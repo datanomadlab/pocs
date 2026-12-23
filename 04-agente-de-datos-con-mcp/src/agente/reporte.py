@@ -201,7 +201,7 @@ def tablas(medicion: dict) -> str:
               medicion["rutas"][r]["revisado"]["preguntas_inventadas"] if revisado else 0,
               f" de {medicion['preguntas']}") for r in rs]])
     return ("# Generado por make demo. No lo edites a mano.\n\n"
-            f"[[tabla]]\nid = \"resultados\"\ntitulo = \"Tres formas de darle la bodega a un agente\"\n"
+            f"[[tabla]]\nid = \"resultados\"\ntitulo = \"Tres formas de darle el data warehouse a un agente\"\n"
             f"columnas = [{cols}]\netiquetas = [{etiquetas}]\nfilas = [\n{filas_toml}]\nnota = {_toml(nota)}\n\n"
             f"[[tabla]]\nid = \"inventadas\"\ntitulo = \"Preguntas en que el agente inventó una cifra\"\n"
             f"columnas = [{cols_tipo}]\netiquetas = [{etq_tipo}]\nfilas = [\n{filas_tipo}]\n"

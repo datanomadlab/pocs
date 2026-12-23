@@ -65,7 +65,7 @@ def preparar_ontologia(prep: dict) -> None:
     if ontologia.estado(s).get("calculated") and "ontologia" in prep:
         print("    Auto-Ontology: la ontología ya estaba compilada")
         return
-    print("    Auto-Ontology: compilando la ontología desde la bodega, sin ediciones")
+    print("    Auto-Ontology: compilando la ontología desde el data warehouse, sin ediciones")
     inicio = time.time()
     segundos = ontologia.compilar(s, mostrar=print)
     entrada, salida, llamadas = contador.tokens_entre(inicio - 5, time.time())
@@ -74,7 +74,7 @@ def preparar_ontologia(prep: dict) -> None:
 
 
 def preparar() -> None:
-    print("1/3 Preparando la bodega y las tres rutas")
+    print("1/3 Preparando el data warehouse y las tres rutas")
     generar_bodega()
     lista = preguntas.cargar()
     preguntas.guardar_correctas(preguntas.calcular_correctas(lista["preguntas"]))

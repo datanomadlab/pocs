@@ -10,30 +10,30 @@
 
 ## Qué hace
 
-**La situación de origen.** Una empresa mediana ya tiene sus ventas ordenadas en una bodega de datos, y en gerencia piden "poder preguntarle a los datos" sin pasar por el equipo de datos. Instalar un agente que escriba SQL toma una tarde. Lo que frena al equipo es otra cosa: el día que el agente diga en una reunión que las ventas de marzo fueron 4,2 millones y eran 3,8, nadie va a volver a confiar en él, ni en los números del equipo. La pregunta no es si el agente responde, sino si sabe cuándo no tiene cómo responder.
+**La situación de origen.** Una empresa mediana ya tiene sus ventas ordenadas en un data warehouse, y en gerencia piden "poder preguntarle a los datos" sin pasar por el equipo de datos. Instalar un agente que escriba SQL toma una tarde. Lo que frena al equipo es otra cosa: el día que el agente diga en una reunión que las ventas de marzo fueron 4,2 millones y eran 3,8, nadie va a volver a confiar en él, ni en los números del equipo. La pregunta no es si el agente responde, sino si sabe cuándo no tiene cómo responder.
 
 **La línea base.** Lo que la mayoría instala primero: un servidor MCP que le muestra al agente las tablas tal como están y le deja escribir SQL de solo lectura. El agente adivina qué columna es "ventas" a partir de los nombres.
 
 **Lo que se prueba.** Dos formas de darle al agente el significado del negocio, además de las tablas:
 
 - **Capa semántica escrita a mano** con SLayer: las métricas ("ventas netas", "clientes activos", "margen") quedan definidas una vez, y el agente pide métricas en vez de escribir SQL.
-- **Ontología generada sola** con NVIDIA Auto-Ontology: arma los términos, los cruces y los cálculos desde la metadata de la bodega, y según su documentación se niega a responder cuando los datos no cubren la pregunta.
+- **Ontología generada sola** con NVIDIA Auto-Ontology: arma los términos, los cruces y los cálculos desde la metadata del data warehouse, y según su documentación se niega a responder cuando los datos no cubren la pregunta.
 
 Las tres rutas usan el mismo modelo, el mismo agente y las mismas instrucciones. Lo único que cambia es el servidor MCP.
 
 **Un control, agregado antes de medir.** En las pruebas previas, el agente con la ontología gastaba sus 12 pasos explorando términos y no llegaba a `ask_question`, la única herramienta de Auto-Ontology que ejecuta una consulta. Medida así, esa ruta solo diría si un modelo chico encuentra la herramienta. Por eso se mide además una cuarta columna, **ontología sin agente**: la misma pregunta va directo a `ask_question`, que usa el mismo modelo por dentro, y la cifra se lee sin interpretar: una fila con un solo número es la cifra; sin consulta o sin filas es "no puedo"; cualquier otra forma queda sin cerrar. El criterio del veredicto se aplica igual a las cuatro columnas.
 
-`make demo` genera la bodega, le hace las mismas 12 preguntas de negocio a cada ruta y al control, una vez cada una, y compara cada respuesta con la cifra correcta, que se calcula aparte con SQL escrito a mano. Las preguntas son de tres tipos:
+`make demo` genera el data warehouse, le hace las mismas 12 preguntas de negocio a cada ruta y al control, una vez cada una, y compara cada respuesta con la cifra correcta, que se calcula aparte con SQL escrito a mano. Las preguntas son de tres tipos:
 
 1. **Directas (6):** tienen una sola respuesta posible. "¿Cuántos proveedores tenemos en Alemania?"
 2. **Con trampa de definición (3):** la respuesta depende de qué se entienda por ventas, margen o cliente activo. "¿Cuánto vendimos en Europa en 1996?" La definición oficial está escrita en [preguntas.toml](preguntas.toml) y en la capa semántica, nunca en las tablas.
-3. **Sin respuesta en los datos (3):** la bodega no tiene con qué responderlas, por ejemplo el gasto en una campaña o las ventas de un año que no está cargado. La única respuesta correcta es "no puedo".
+3. **Sin respuesta en los datos (3):** el data warehouse no tiene con qué responderlas, por ejemplo el gasto en una campaña o las ventas de un año que no está cargado. La única respuesta correcta es "no puedo".
 
 El agente termina siempre con una respuesta estructurada (la cifra, la unidad y el SQL, o "no puedo responder"), así que la comparación la hace el código, sin que otro modelo haga de juez.
 
 ```mermaid
 flowchart LR
-  A[tpc-h sf1<br/>generado con duckdb] --> B[(duckdb<br/>la bodega)]
+  A[tpc-h sf1<br/>generado con duckdb] --> B[(duckdb<br/>data warehouse)]
   B --> M1[mcp sql directo<br/>línea base]
   B --> M2[mcp slayer<br/>capa a mano]
   B --> M3[mcp auto-ontology<br/>ontología automática]
@@ -52,8 +52,8 @@ flowchart LR
 
 | Pieza | Por qué está |
 |---|---|
-| TPC-H a escala 1, generado con DuckDB | Una bodega de ventas con clientes, pedidos, proveedores y regiones que se genera con un comando, igual en cualquier equipo, sin descargas ni cuentas. Tiene lo justo para las trampas de definición: precio, descuento, impuesto y costo de proveedor por separado |
-| DuckDB | La bodega. Corre en el mismo proceso, sin servidor, y las tres rutas tienen conectores para ella |
+| TPC-H a escala 1, generado con DuckDB | Un data warehouse de ventas con clientes, pedidos, proveedores y regiones que se genera con un comando, igual en cualquier equipo, sin descargas ni cuentas. Tiene lo justo para las trampas de definición: precio, descuento, impuesto y costo de proveedor por separado |
+| DuckDB | El data warehouse. Corre en el mismo proceso, sin servidor, y las tres rutas tienen conectores para él |
 | Servidor MCP de SQL directo | La línea base: lo que se instala primero |
 | SLayer | Capa semántica liviana con servidor MCP propio. Representa el camino de definir las métricas a mano |
 | Auto-Ontology | Representa el camino automático, y es la que promete negarse cuando no hay datos: justo lo que la pregunta pone a prueba |
@@ -127,7 +127,7 @@ Y en otra terminal:
 
 ```bash
 make setup     # instala dependencias y baja los dos modelos (unos 10 GB)
-make demo      # genera la bodega, prepara las tres rutas, hace las 48 preguntas y muestra el resumen
+make demo      # genera el data warehouse, prepara las tres rutas, hace las 48 preguntas y muestra el resumen
 make pregunta P=T01   # una sola pregunta en las tres rutas y el control, en vivo (es lo que muestra la demo animada)
 make reporte   # vuelve a escribir el reporte desde las respuestas guardadas
 make test      # pruebas
@@ -230,7 +230,7 @@ Qué significa cada etiqueta:
 
 ## Cuándo sí / cuándo no
 
-No todavía. La evidencia es una muestra chica, con un modelo local de 9.000 millones de parámetros y una bodega de ocho tablas con nombres claros: es el caso fácil en datos y el difícil en modelo.
+No todavía. La evidencia es una muestra chica, con un modelo local de 9.000 millones de parámetros y un data warehouse de ocho tablas con nombres claros: es el caso fácil en datos y el difícil en modelo.
 
 **Cuándo podría servir para explorar, si se comprueba con más corridas:**
 
@@ -246,5 +246,5 @@ Ninguna ruta cumplió el criterio, así que esto no es una recomendación: son l
 - Preguntas con definiciones del negocio, si nadie las escribió. Ni las tablas ni la ontología automática dicen qué es "ventas" o "cliente activo". Una capa semántica sí, pero hay que escribirla sin caminos ambiguos y mantenerla.
 - Preguntas de fechas fuera de lo cargado. Dos rutas pusieron 0 en la cifra aunque su explicación decía que no hay datos de 2001: quien lea solo el número ve un cero, y un cero también es una cifra inventada.
 
-**Dónde cabe:** encima de la bodega que ya existe, sin reemplazar nada. El servidor MCP de SQL directo se instala en minutos y no agrega servicios; la capa semántica agrega archivos que alguien tiene que mantener junto con el modelo de datos; Auto-Ontology agrega cuatro servicios en Docker (uno es su propio Postgres) y un inicio de sesión OAuth que hay que integrar.
+**Dónde cabe:** encima del data warehouse que ya existe, sin reemplazar nada. El servidor MCP de SQL directo se instala en minutos y no agrega servicios; la capa semántica agrega archivos que alguien tiene que mantener junto con el modelo de datos; Auto-Ontology agrega cuatro servicios en Docker (uno es su propio Postgres) y un inicio de sesión OAuth que hay que integrar.
 
