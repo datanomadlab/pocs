@@ -1,0 +1,17 @@
+name: pedidos
+data_source: bodega
+description: Un pedido por fila, con su cliente, fecha y prioridad.
+sql_table: orders
+default_time_dimension: fecha_pedido
+fields:
+  - {name: pedido, expression: o_orderkey, datatype: Integer, primary_key: true, description: "Número del pedido"}
+  - {name: cliente, expression: o_custkey, datatype: Integer, description: "Cliente que hizo el pedido"}
+  - {name: estado, expression: o_orderstatus, datatype: String, description: "F despachado completo, O abierto, P parcial"}
+  - {name: monto_registrado, expression: o_totalprice, datatype: Decimal, description: "Monto total registrado en el pedido, con impuesto. No es la venta oficial (ver lineas_de_venta.ventas_netas)"}
+  - {name: fecha_pedido, expression: o_orderdate, datatype: Date, description: "Fecha del pedido"}
+  - {name: prioridad, expression: o_orderpriority, datatype: String, description: "1-URGENT, 2-HIGH, 3-MEDIUM, 4-NOT SPECIFIED o 5-LOW"}
+  - {name: vendedor, expression: o_clerk, datatype: String, description: "Empleado que tomó el pedido"}
+metrics:
+  - {name: cantidad, expression: "count(*)", description: "Cantidad de pedidos"}
+relationships:
+  - {to: clientes, from_columns: [cliente], to_columns: [cliente], cardinality: many_to_one}

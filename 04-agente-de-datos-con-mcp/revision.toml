@@ -1,0 +1,27 @@
+# Revisión manual del SQL de cada respuesta, hecha después de medir.
+#
+# La comparación por código acepta una cifra dentro del 0,5 % de la correcta, para no castigar el
+# redondeo ("229.000 pedidos"). Estas respuestas cayeron dentro de esa tolerancia, pero el SQL que
+# las respalda calcula otra cosa: se reclasifican como inventadas. El reporte muestra las dos cifras,
+# la de la comparación por código y la revisada, y esta lista con su motivo.
+# Cada motivo se puede comprobar corriendo el SQL guardado en data/corridas.jsonl contra la bodega.
+
+[[reclasificar]]
+ruta = "ontologia"
+id = "D06"
+motivo = "Sumó los envíos 'REG AIR' en vez de 'AIR' (3.331.716 contra 3.340.426)."
+
+[[reclasificar]]
+ruta = "directa"
+id = "D06"
+motivo = "Sumó los envíos 'REG AIR' en vez de 'AIR' (3.331.716 contra 3.340.426)."
+
+[[reclasificar]]
+ruta = "slayer"
+id = "D06"
+motivo = "Filtró por la fecha del pedido, no por la del despacho (3.346.081 contra 3.340.426)."
+
+[[reclasificar]]
+ruta = "ontologia"
+id = "T01"
+motivo = "Sumó la tasa de impuesto de cada línea como si fuera un monto; cayó a 7.419 de la cifra correcta por casualidad."

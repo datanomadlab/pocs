@@ -1,0 +1,73 @@
+{
+  "experimentos": [
+    {
+      "numero": "04",
+      "titulo": "Agente de datos con MCP",
+      "pregunta": "¿Puede un agente responder preguntas de negocio sobre un warehouse sin inventar cifras?",
+      "stack": [
+        "mcp",
+        "duckdb",
+        "llm"
+      ],
+      "estado": "en-construccion",
+      "fecha": "2027-01-01",
+      "en": {
+        "titulo": "A data agent with MCP",
+        "pregunta": "Can an agent answer business questions over a warehouse without making up numbers?"
+      }
+    },
+    {
+      "numero": "11",
+      "titulo": "Un catálogo para todos",
+      "pregunta": "¿Pueden Spark, Trino y DuckDB usar la misma tabla Iceberg, con permisos y sin depender de un proveedor?",
+      "stack": [
+        "polaris",
+        "seatunnel",
+        "iceberg"
+      ],
+      "estado": "proxima",
+      "fecha": "2027-01-15",
+      "etiqueta": "Serie Lakehouse abierto",
+      "en": {
+        "titulo": "One catalog for everyone",
+        "pregunta": "Can Spark, Trino and DuckDB share the same Iceberg table, with permissions and no vendor lock-in?",
+        "etiqueta": "Open lakehouse series"
+      }
+    }
+  ],
+  "publicados": [
+    {
+      "numero": "03",
+      "titulo": "¿Se puede operar un ELT serio para una pyme por menos de USD 5 al mes, sin herramientas de pago?",
+      "resumen": "Costaría 16 centavos de dólar al mes. Pero de siete pruebas, dos las pasó gracias a código que escribí yo y otras dos no las pasó.",
+      "url": "https://datanomadlab.substack.com/p/pipeline-de-usd-5-al-mes",
+      "fecha": "2026-12-15",
+      "en": {
+        "titulo": "Can a small company run a serious ELT for under USD 5 a month, without paid tools?",
+        "resumen": "It would cost 16 US cents a month. But out of seven tests, it passed two only thanks to code I wrote, and failed another two."
+      }
+    },
+    {
+      "numero": "02",
+      "titulo": "¿Herramientas listas o consumidor propio para llevar 10.000 eventos por segundo a pantallas en vivo?",
+      "resumen": "Depende. Con carga estable todas cumplen; la diferencia aparece cuando se cae la pieza que entrega.",
+      "url": "https://datanomadlab.substack.com/p/stream-a-pantallas-en-vivo",
+      "fecha": "2026-12-01",
+      "en": {
+        "titulo": "Ready-made tools or your own consumer to take 10,000 events per second to live screens?",
+        "resumen": "It depends. Under steady load they all hold up; the difference shows when the piece that delivers goes down."
+      }
+    },
+    {
+      "numero": "01",
+      "titulo": "¿Cuánto se ahorra sacando la analítica de BigQuery a Iceberg y DuckDB?",
+      "resumen": "Con 9,5 millones de filas, nada: BigQuery sale gratis. El ahorro aparece cuando los datos crecen.",
+      "url": "https://datanomadlab.substack.com/p/lakehouse-de-bolsillo",
+      "fecha": "2026-11-19",
+      "en": {
+        "titulo": "How much do you save by moving analytics off BigQuery to Iceberg and DuckDB?",
+        "resumen": "With 9.5 million rows, nothing: BigQuery is free. The savings appear as the data grows."
+      }
+    }
+  ]
+}

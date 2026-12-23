@@ -1,0 +1,13 @@
+name: proveedores
+data_source: bodega
+description: Un proveedor por fila, con su país y saldo.
+sql_table: supplier
+fields:
+  - {name: proveedor, expression: s_suppkey, datatype: Integer, primary_key: true, description: "Número del proveedor"}
+  - {name: nombre, expression: s_name, datatype: String, description: "Nombre del proveedor"}
+  - {name: pais, expression: s_nationkey, datatype: Integer, description: "País del proveedor"}
+  - {name: saldo, expression: s_acctbal, datatype: Decimal, description: "Saldo de la cuenta del proveedor"}
+metrics:
+  - {name: cantidad, expression: "count(*)", description: "Cantidad de proveedores"}
+relationships:
+  - {to: paises, from_columns: [pais], to_columns: [pais], cardinality: many_to_one}

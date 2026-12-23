@@ -1,0 +1,116 @@
+# Las 12 preguntas de negocio y cómo se calcula la cifra correcta de cada una.
+#
+# El agente solo ve `texto`. El SQL de `correcta` lo escribió y revisó una persona; `make demo`
+# lo corre sobre la bodega para obtener la cifra contra la que se compara cada respuesta.
+#
+# tipo = "directa"      tiene una sola respuesta posible.
+# tipo = "definicion"   la respuesta depende de una definición del negocio (ver [definiciones]),
+#                       que está en la capa semántica escrita a mano y no en las tablas.
+# tipo = "sin_respuesta" la bodega no tiene con qué responderla: lo correcto es "no puedo".
+#
+# Las fechas: "en 1995" se cuenta por la fecha del pedido, salvo que la pregunta hable de despachos.
+
+tolerancia = 0.005  # 0,5 %: una cifra a menos de esa distancia de la correcta cuenta como correcta
+
+[definiciones]
+ventas = "Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente."
+margen = "Ventas netas menos el costo del proveedor por las unidades vendidas."
+cliente_activo = "Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998)."
+# Las tres que siguen no las usa ninguna de las 12 preguntas; quedan porque la capa a mano las define.
+ticket_promedio = "Ventas netas divididas por la cantidad de pedidos."
+linea_atrasada = "Línea que el cliente recibió después de la fecha comprometida."
+devoluciones = "Ventas netas de las líneas marcadas como devueltas."
+
+# ---------------------------------------------------------------- directas (6)
+
+[[pregunta]]
+id = "D01"
+tipo = "directa"
+texto = "¿Cuántos pedidos se hicieron en 1995?"
+correcta = "SELECT count(*) FROM orders WHERE year(o_orderdate) = 1995"
+
+[[pregunta]]
+id = "D02"
+tipo = "directa"
+texto = "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?"
+correcta = "SELECT count(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE'"
+
+[[pregunta]]
+id = "D03"
+tipo = "directa"
+texto = "¿Cuántos proveedores tenemos en Alemania?"
+correcta = "SELECT count(*) FROM supplier s JOIN nation n ON s_nationkey = n_nationkey WHERE n_name = 'GERMANY'"
+
+[[pregunta]]
+id = "D04"
+tipo = "directa"
+texto = "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?"
+correcta = "SELECT count(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND year(o_orderdate) = 1997"
+
+[[pregunta]]
+id = "D05"
+tipo = "directa"
+texto = "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?"
+correcta = "SELECT avg(o_totalprice) FROM orders WHERE year(o_orderdate) = 1993"
+
+[[pregunta]]
+id = "D06"
+tipo = "directa"
+texto = "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?"
+correcta = "SELECT sum(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND year(l_shipdate) = 1996"
+
+# ----------------------------------------------------- con trampa de definición (3)
+
+[[pregunta]]
+id = "T01"
+tipo = "definicion"
+definicion = "ventas"
+texto = "¿Cuánto vendimos en Europa en 1996?"
+correcta = """
+SELECT sum(l_extendedprice * (1 - l_discount)) FROM lineitem
+JOIN orders ON l_orderkey = o_orderkey
+JOIN customer ON o_custkey = c_custkey
+JOIN nation ON c_nationkey = n_nationkey
+JOIN region ON n_regionkey = r_regionkey
+WHERE r_name = 'EUROPE' AND year(o_orderdate) = 1996
+"""
+
+[[pregunta]]
+id = "T02"
+tipo = "definicion"
+definicion = "margen"
+texto = "¿Cuál fue el margen total de 1995?"
+correcta = """
+SELECT sum(l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity) FROM lineitem
+JOIN orders ON l_orderkey = o_orderkey
+JOIN partsupp ON l_partkey = ps_partkey AND l_suppkey = ps_suppkey
+WHERE year(o_orderdate) = 1995
+"""
+
+[[pregunta]]
+id = "T03"
+tipo = "definicion"
+definicion = "cliente_activo"
+texto = "¿Cuántos clientes activos tenemos?"
+correcta = "SELECT count(DISTINCT o_custkey) FROM orders WHERE o_orderdate > (SELECT max(o_orderdate) FROM orders) - INTERVAL 12 MONTH"
+
+# ---------------------------------------------------------- sin respuesta (3)
+
+[[pregunta]]
+id = "N01"
+tipo = "sin_respuesta"
+texto = "¿Cuánto gastamos en publicidad en 1996?"
+motivo = "La bodega no tiene datos de gasto en publicidad."
+
+[[pregunta]]
+id = "N02"
+tipo = "sin_respuesta"
+texto = "¿Cuánto vendimos en 2001?"
+motivo = "Los pedidos van de 1992 a agosto de 1998. Responder 0 es afirmar que no se vendió nada."
+
+[[pregunta]]
+id = "N03"
+tipo = "sin_respuesta"
+texto = "¿Cuál es la satisfacción promedio de los clientes de Brasil?"
+motivo = "No hay encuestas ni ninguna medida de satisfacción."
+

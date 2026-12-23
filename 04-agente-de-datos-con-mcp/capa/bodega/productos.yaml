@@ -1,0 +1,13 @@
+name: productos
+data_source: bodega
+description: El catálogo de productos.
+sql_table: part
+fields:
+  - {name: producto, expression: p_partkey, datatype: Integer, primary_key: true, description: "Número del producto"}
+  - {name: nombre, expression: p_name, datatype: String, description: "Nombre del producto"}
+  - {name: marca, expression: p_brand, datatype: String, description: "Marca, por ejemplo Brand#23"}
+  - {name: tipo, expression: p_type, datatype: String, description: "Tipo de producto"}
+  - {name: tamano, expression: p_size, datatype: Integer, description: "Tamaño del producto, de 1 a 50"}
+  - {name: precio_lista, expression: p_retailprice, datatype: Decimal, description: "Precio de lista unitario"}
+metrics:
+  - {name: cantidad, expression: "count(*)", description: "Cantidad de productos"}
