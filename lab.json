@@ -15,24 +15,6 @@
         "titulo": "A data agent with MCP",
         "pregunta": "Can an agent answer business questions over a warehouse without making up numbers?"
       }
-    },
-    {
-      "numero": "11",
-      "titulo": "Un catálogo para todos",
-      "pregunta": "¿Pueden Spark, Trino y DuckDB usar la misma tabla Iceberg, con permisos y sin depender de un proveedor?",
-      "stack": [
-        "polaris",
-        "seatunnel",
-        "iceberg"
-      ],
-      "estado": "proxima",
-      "fecha": "2027-01-15",
-      "etiqueta": "Serie Lakehouse abierto",
-      "en": {
-        "titulo": "One catalog for everyone",
-        "pregunta": "Can Spark, Trino and DuckDB share the same Iceberg table, with permissions and no vendor lock-in?",
-        "etiqueta": "Open lakehouse series"
-      }
     }
   ],
   "publicados": [
