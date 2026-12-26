@@ -31,6 +31,22 @@
         "titulo": "Iceberg already won. What about DuckLake?",
         "pregunta": "If data arrives a few rows at a time, does DuckLake avoid the small files Iceberg leaves behind, and how much maintenance does it save?"
       }
+    },
+    {
+      "numero": "06",
+      "titulo": "Un data catalog para todos, versión 2027",
+      "pregunta": "¿Puede un solo catálogo abierto darles las mismas tablas, los mismos permisos y las mismas definiciones a tres motores y a un agente de IA?",
+      "stack": [
+        "polaris",
+        "iceberg",
+        "mcp"
+      ],
+      "estado": "en-construccion",
+      "fecha": "2027-01-31",
+      "en": {
+        "titulo": "One data catalog for everyone, 2027 edition",
+        "pregunta": "Can a single open catalog give the same tables, permissions and definitions to three engines and an AI agent?"
+      }
     }
   ],
   "publicados": [
