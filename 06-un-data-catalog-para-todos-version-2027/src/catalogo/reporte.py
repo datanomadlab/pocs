@@ -31,6 +31,16 @@ def leer_revision() -> list[dict]:
     return tomllib.loads(config.REVISION.read_text(encoding="utf-8")).get("reclasificar", [])
 
 
+def leer_glue() -> dict:
+    return tomllib.loads(config.GLUE.read_text(encoding="utf-8"))
+
+
+def filas_glue(m: dict) -> list[list[str]]:
+    d = derivar(m)
+    primera, *resto = leer_glue()["filas"]
+    return [primera, ["Costo al mes, mismo uso (modelo)", usd(d["maquina_mes"]), usd(d["glue_mes"])], *resto]
+
+
 def derivar(m: dict) -> dict:
     """Todo lo que se publica, calculado una sola vez desde lo medido."""
     e = costos.leer_escenario()
@@ -211,6 +221,11 @@ def markdown(m: dict) -> str:
             f"- **Máquina propia:** {usd(d['maquina_mes'])} ({e['maquina']['nombre']}). Sin disco, IP pública, tráfico ni las horas de operarla.",
             f"- **AWS Glue Data Catalog:** {usd(d['glue_mes'])} con {entero(e['uso']['tablas'])} tablas y "
             f"{entero(e['uso']['solicitudes_mes'])} solicitudes al mes."]
+    g = leer_glue()
+    out += ["", "## 6. Polaris y AWS Glue", "",
+            f"Lo de Glue no se probó: sale de la documentación oficial, revisada el {fecha_larga(g['revisado'])}.", ""]
+    out += _md([["", "Polaris 1.9.1", "AWS Glue"], *filas_glue(m)])
+    out += ["", "Fuentes:", ""] + [f"- [{nombre}]({url})" for nombre, url in g["fuentes"]]
     return "\n".join(out) + "\n"
 
 
@@ -240,4 +255,6 @@ def tablas(m: dict) -> str:
                filas_permisos(m), cuando),
         _tabla("agente", "El mismo agente, con y sin definiciones", ["", "Solo nombres", "Con definiciones"],
                filas_agente(m), f"16 preguntas, {m['repeticiones']} veces cada una, con {m['modelo']}. {cuando}"),
+        _tabla("glue", "Polaris o AWS Glue", ["", "Polaris 1.9.1", "AWS Glue"], filas_glue(m),
+               f"Glue no se probó: según su documentación, revisada el {fecha_larga(leer_glue()['revisado'])}."),
     ])

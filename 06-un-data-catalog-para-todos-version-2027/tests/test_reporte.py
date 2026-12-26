@@ -57,7 +57,7 @@ def test_una_etiqueta_desconocida_no_se_publica():
 def test_tablas_y_reporte_dicen_lo_mismo(medicion):
     texto = reporte.markdown(medicion)
     tablas = tomllib.loads(reporte.tablas(medicion))["tabla"]
-    assert [t["id"] for t in tablas] == ["motores", "permisos", "agente"]
+    assert [t["id"] for t in tablas] == ["motores", "permisos", "agente", "glue"]
     for t in tablas:
         assert all(len(f) == len(t["columnas"]) for f in t["filas"])
         assert all("| " + " | ".join(f) + " |" in texto for f in t["filas"])

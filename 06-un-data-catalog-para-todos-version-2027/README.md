@@ -131,6 +131,7 @@ Las claves de [compose.yaml](compose.yaml) y [servicios/](servicios/) son de jug
 | [src/catalogo/servidor_mcp.py](src/catalogo/servidor_mcp.py) | Las dos herramientas del agente: ver las tablas y consultar |
 | [preguntas.toml](preguntas.toml), [src/catalogo/agente.py](src/catalogo/agente.py) y [src/catalogo/evaluar.py](src/catalogo/evaluar.py) | Las 16 preguntas con su cifra correcta, el agente y la comparación por código |
 | [docs/respuestas.jsonl](docs/respuestas.jsonl) | Las 96 respuestas del agente, con su SQL y cómo se contaron |
+| [glue.toml](glue.toml) | La comparación con AWS Glue y sus fuentes |
 | [revision.toml](revision.toml) | La revisión a mano del SQL de las respuestas correctas |
 | [src/catalogo/operacion.py](src/catalogo/operacion.py) | Prueba 4: la caída del catálogo y el cambio a otro |
 | [escenario.toml](escenario.toml) y [src/catalogo/costos.py](src/catalogo/costos.py) | Precios de lista, la cuenta mensual y el criterio del veredicto como función |
@@ -191,7 +192,7 @@ Qué significa cada etiqueta:
 
 - [ ] Repetir las 96 respuestas con un modelo grande por API: cuánto de lo que falla es del modelo de 9.000 millones de parámetros.
 - [ ] Escribir en el catálogo también cómo se cruzan las tablas, y volver a medir el margen.
-- [ ] Probar la misma prueba en AWS, con IAM de verdad en vez de un bucket local.
+- [ ] Repetir la prueba en AWS con Glue y Lake Formation: lo que aquí se dice de ellos sale de la documentación.
 - [ ] Dos copias de Polaris detrás de un balanceador, para que una caída no deje a todos sin leer.
 - [ ] Permisos por columna: hoy se resuelven con una tabla aparte o una vista.
 
@@ -201,14 +202,14 @@ Depende de para qué lo quieras. La evidencia es de diez tablas, tres identidade
 
 **Cuándo sí:**
 
-- Tienes tablas Iceberg y dos o más motores que las usan. Es donde más se nota: el permiso se da una vez y vale para todos.
+- Tienes tablas Iceberg, dos o más motores y datos en más de una nube o en servidores propios. Es donde más se nota: el permiso se da una vez, vale para todos y no depende de un proveedor.
 - Hoy comparten una llave del bucket. Con ella se abrieron los 8 archivos privados; con la credencial temporal del agente, ninguno.
 - Vas a conectar un agente y quieres un límite que no dependa de lo que le pidas en las instrucciones.
 
 **Cuándo no:**
 
-- Usas un solo motor en una sola nube. Un catálogo administrado, como AWS Glue, cuesta menos (USD 2,00 contra USD 24,53 al mes en este modelo) y no hay que operarlo.
+- Todo vive en AWS, aunque tengas varios motores. Según su documentación, Glue también conecta a DuckDB, Trino y Spark por el estándar de Iceberg y, con Lake Formation, entrega accesos temporales por tabla. Cuesta menos (USD 2,00 contra USD 24,53 al mes en este modelo) y no hay que operarlo. Aquí no se probó: la comparación y sus fuentes están en [docs/resultados.md](docs/resultados.md#6-polaris-y-aws-glue).
 - Esperas que las definiciones en el catálogo basten para que un agente dé cifras que salen a decidir. Con ellas todavía inventó 28 % de sus cifras. Para eso siguen haciendo falta métricas ya calculadas y revisadas.
-- Necesitas permisos por fila o columna, o un buscador para personas. Polaris 1.9.1 documenta permisos hasta la tabla o la vista; el buscador es trabajo de OpenMetadata o DataHub.
+- Necesitas permisos por fila o columna, o un buscador para personas. Polaris 1.9.1 documenta permisos hasta la tabla o la vista (Lake Formation los da por fila y columna, pero los aplican los motores de AWS); el buscador es trabajo de OpenMetadata o DataHub.
 
 **Dónde cabe:** entre el bucket y los motores. Agrega dos servicios, Polaris y Postgres, que ocuparon 433 MB. Antes de ponerlo en producción: versión 1.9.0 o superior, que corrige [seis fallas de seguridad](https://polaris.apache.org/community/security-advisories/); clave de firma fija; respaldo de Postgres; y una conexión de Trino por cada nivel de permiso.

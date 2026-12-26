@@ -118,3 +118,26 @@ Modelo, con precios de lista revisados el 26 de diciembre de 2026.
 
 - **Máquina propia:** USD 24,53 (EC2 t4g.medium, 2 vCPU y 4 GB, bajo demanda). Sin disco, IP pública, tráfico ni las horas de operarla.
 - **AWS Glue Data Catalog:** USD 2,00 con 500 tablas y 3.000.000 solicitudes al mes.
+
+## 6. Polaris y AWS Glue
+
+Lo de Glue no se probó: sale de la documentación oficial, revisada el 26 de diciembre de 2026.
+
+|  | Polaris 1.9.1 | AWS Glue |
+|---|---|---|
+| Quién lo cuida | tú | AWS |
+| Costo al mes, mismo uso (modelo) | USD 24,53 | USD 2,00 |
+| Dónde están los datos | S3, Azure o Google Cloud | S3 |
+| Con qué identidad entran | usuarios de Polaris | roles de AWS |
+| Se conectan DuckDB, Trino y Spark | sí, probado | sí |
+| Acceso temporal por tabla | sí, probado | sí, con Lake Formation |
+| Permisos por fila y columna | no | sí, en motores de AWS |
+
+Fuentes:
+
+- [Conexión por el estándar de Iceberg y dónde están los datos](https://docs.aws.amazon.com/glue/latest/dg/connect-glu-iceberg-rest.html)
+- [Qué reciben los motores que no son de AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/catalog-federation-for-apache-iceberg-tables.html)
+- [Permisos de Lake Formation y su precio](https://aws.amazon.com/lake-formation/pricing/)
+- [DuckDB con Glue](https://duckdb.org/docs/2.0/core_extensions/iceberg/catalogs.html)
+- [Trino con un catálogo que firma como AWS](https://trino.io/docs/current/object-storage/metastores.html)
+- [Permisos de Polaris 1.9.1](https://polaris.apache.org/releases/1.9.1/managing-security/access-control/)
