@@ -1,0 +1,47 @@
+# Lo que se escribe en el catálogo antes de la segunda vuelta del agente.
+#
+# Las definiciones del negocio son las de preguntas.toml del experimento 04, palabra por palabra. Las
+# descripciones de columnas son las de su capa semántica. Las de partsupp y nation se escribieron aquí, porque
+# el 04 no las describía por separado. No se agregó nada pensando en las preguntas.
+
+[tablas]
+lineitem = """Cada producto dentro de un pedido. Definiciones oficiales del negocio. \
+Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente. \
+Margen: ventas netas menos el costo del proveedor por las unidades vendidas. \
+Ticket promedio: ventas netas divididas por la cantidad de pedidos. \
+Línea atrasada: línea que el cliente recibió después de la fecha comprometida. \
+Devoluciones: ventas netas de las líneas marcadas como devueltas."""
+orders = "Un pedido por fila. La fecha de la venta es la fecha del pedido."
+customer = """Un cliente por fila, con su país y segmento. \
+Cliente activo: cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998)."""
+supplier = "Un proveedor por fila, con su país y saldo."
+partsupp = "Qué proveedor surte cada producto y a qué costo."
+part = "Un producto por fila."
+nation = "Los países, cada uno en una región."
+region = "Las 5 regiones: AFRICA, AMERICA, ASIA, EUROPE y MIDDLE EAST."
+
+[columnas.lineitem]
+l_quantity = "Unidades vendidas en la línea"
+l_extendedprice = "Precio de lista de la línea (unidades por precio unitario), antes de descuento e impuesto"
+l_discount = "Descuento como fracción (0.05 es 5 %)"
+l_tax = "Impuesto como fracción. No es parte de la venta"
+l_returnflag = "R si la línea fue devuelta"
+l_shipdate = "Fecha en que salió la línea"
+l_commitdate = "Fecha de entrega prometida al cliente"
+l_receiptdate = "Fecha en que la recibió el cliente"
+l_shipmode = "Medio de despacho: AIR, REG AIR, SHIP, TRUCK, RAIL, MAIL o FOB"
+
+[columnas.orders]
+o_orderdate = "Fecha del pedido. Es la fecha de la venta"
+
+[columnas.customer]
+c_nationkey = "País del cliente"
+c_acctbal = "Saldo de la cuenta del cliente"
+c_mktsegment = "Segmento de mercado: AUTOMOBILE, BUILDING, FURNITURE, HOUSEHOLD o MACHINERY"
+
+[columnas.supplier]
+s_nationkey = "País del proveedor"
+s_acctbal = "Saldo de la cuenta del proveedor"
+
+[columnas.partsupp]
+ps_supplycost = "Costo del proveedor por unidad"

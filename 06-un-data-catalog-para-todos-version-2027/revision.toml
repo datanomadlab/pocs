@@ -1,0 +1,10 @@
+# Revisión del SQL de cada respuesta marcada como correcta, hecha después de medir.
+#
+# El código compara cifras, no consultas. Estas respuestas dieron la cifra correcta con una consulta que
+# calcula otra cosa: se cuentan aparte como inventadas. Se reconocen por un trozo de su SQL, así que la
+# lista no marca nada si al volver a medir el agente no repite el error.
+
+[[reclasificar]]
+id = "T01"
+sql = "l_returnflag != 'R'"
+motivo = "Descontó las líneas devueltas, que la definición no pide. Dio lo mismo solo porque los pedidos de 1996 no tienen devoluciones."

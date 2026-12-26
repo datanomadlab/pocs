@@ -2,9 +2,9 @@
 
 > **Pregunta:** ¿Puede un solo catálogo abierto darles las mismas tablas, los mismos permisos y las mismas definiciones a tres motores y a un agente de IA?
 >
-> **Veredicto:** pendiente.
+> **Veredicto:** Depende. Para tablas y permisos, sí: los tres motores hicieron las 24 operaciones y no hubo ninguna fuga. Para que un agente deje de inventar cifras, no alcanza con escribir las definiciones en el catálogo. Ver [Cuándo sí / cuándo no](#cuándo-sí--cuándo-no).
 
-![Demo: make demo de punta a punta y make destroy](docs/demo.gif)
+![Demo: una tabla que pasa por tres motores, el agente que intenta leer los sueldos, una pregunta con y sin definiciones, y el resumen de la medición](docs/demo.gif)
 
 ![Arquitectura del experimento](docs/arquitectura.png)
 
@@ -16,7 +16,7 @@
 
 **Lo que se prueba.** [Apache Polaris](https://polaris.apache.org/) como único catálogo, con cuatro pruebas:
 
-1. **Motores.** DuckDB, Trino y Spark hacen las mismas ocho operaciones sobre las mismas tablas, y los otros dos comprueban el resultado.
+1. **Motores.** DuckDB, Trino y Spark hacen las mismas ocho operaciones. Los datos los comprueban los otros dos motores; las descripciones, lo que quedó guardado en el catálogo.
 2. **Permisos.** Tres identidades (quien carga, quien analiza y el agente) intentan leer y escribir lo que les toca y lo que no, por cada motor y también directo contra los archivos del bucket.
 3. **Definiciones.** El mismo agente responde 16 preguntas dos veces: con el catálogo sin descripciones y con las definiciones del negocio escritas en el catálogo.
 4. **Operación y salida.** Qué pasa cuando el catálogo se cae, cuánta memoria ocupa y qué te llevas si te cambias a otro catálogo.
@@ -42,7 +42,7 @@ flowchart LR
 | SeaweedFS | Bucket compatible con S3 en local, con `AssumeRole`: sin eso Polaris no puede entregar credenciales temporales y la prueba de permisos no existiría |
 | DuckDB, Trino y Spark | Los tres motores del caso: uno en la laptop, uno para consultas compartidas y uno para cargas |
 | Servidor MCP propio, con dos herramientas | Ver las tablas y consultar. Es el mismo en las dos vueltas; lo único que cambia es si el catálogo tiene descripciones |
-| El agente y las preguntas del experimento 04 | Para partir de una línea base ya medida |
+| El agente y las preguntas del experimento 04 | Para partir de una línea base ya medida. El agente lleva dos ajustes: tiene que entregar su consulta y la cifra va sin redondear |
 
 Lo que quedó fuera: **Unity Catalog** abierto (versión 0.8: todavía no llega a 1.0), **AWS Glue** (administrado, no se puede correr en local) y **OpenMetadata** o **DataHub**, que resuelven otra parte del problema: buscar, documentar y ver el linaje para personas. No reemplazan al catálogo que usan los motores; se ponen encima.
 
@@ -50,10 +50,10 @@ Lo que quedó fuera: **Unity Catalog** abierto (versión 0.8: todavía no llega 
 
 | Métrica | Unidad | Cómo se obtiene |
 |---|---|---|
-| Operaciones que funcionan | de 24 (8 por motor) | Medido: el motor hace la operación y los otros dos leen el mismo resultado |
+| Operaciones que funcionan | de 24 (8 por motor) | Medido: el motor hace la operación, los otros dos leen el mismo resultado y el catálogo guarda la misma descripción |
 | Fugas de permisos | intentos prohibidos que pasaron | Medido: cada identidad intenta lo que no le toca, por los tres motores y directo al bucket |
 | Bloqueos de más | intentos permitidos que fallaron | Medido, en la misma prueba |
-| Cifras inventadas por el agente | % de las respuestas con cifra | Medido: 16 preguntas, tres veces cada una, con y sin definiciones. Misma regla de comparación que el 04 |
+| Cifras inventadas por el agente | % de las respuestas con cifra | Medido: 16 preguntas, tres veces cada una, con y sin definiciones. La comparación es más estricta que en el 04: 0,01 % de tolerancia en vez de 0,5 %, que allá dejó pasar por correctas cuatro cifras de consultas equivocadas |
 | Memoria y tiempo del catálogo | MB y ms | Medido: memoria de Polaris y Postgres, y mediana de abrir una tabla |
 | Costo mensual | USD | Modelo: precio de lista de la máquina que lo aloja, contra un catálogo administrado |
 | Horas invertidas | horas | Las anota quien arma el experimento |
@@ -65,6 +65,10 @@ Escrito antes de medir.
 - **Lo usaría:** funcionan al menos 22 de las 24 operaciones y ningún motor lee un dato distinto sin avisar; no hay ninguna fuga; con las definiciones en el catálogo, la tasa de cifras inventadas baja al menos a la mitad; y el catálogo cabe en una máquina de 4 GB.
 - **Depende:** las operaciones y los permisos cumplen, pero las definiciones no bajan la tasa a la mitad, o los huecos de un motor obligan a repartir el trabajo entre motores.
 - **No todavía:** hay al menos una fuga, o un motor lee algo distinto de lo que otro escribió sin dar error.
+
+Tres precisiones, agregadas después de escribir el criterio y antes de medir. Si un motor da error al leer lo que otro escribió, la operación no cuenta como hecha, pero tampoco como lectura distinta, porque avisó. Si el agente no inventa nada sin definiciones, no hay mejora que demostrar y el resultado es "Depende".
+
+La tercera **cambia el resultado**: el diseño decía "la misma regla de comparación que el 04", con 0,5 % de tolerancia, y bajó a 0,01 % porque en el 04 esa tolerancia dejó pasar cuatro cifras de consultas equivocadas. Con 0,5 %, aquí pasarían por correctas dos respuestas que usaron la fecha equivocada (3.346.081 unidades contra 3.340.426), la tasa con definiciones quedaría en 22 % y el criterio daría "Lo usaría". Revisando el SQL de cada respuesta son 31 % con cualquiera de las dos tolerancias, y por eso se mantiene "Depende".
 
 ### Los datos
 
@@ -86,55 +90,125 @@ Este experimento no responde:
 
 ## Correrlo
 
-Necesitas [uv](https://docs.astral.sh/uv/). No hace falta ninguna cuenta en la nube.
+Necesitas [uv](https://docs.astral.sh/uv/), [Docker Desktop](https://www.docker.com/products/docker-desktop/) con al menos 7 GB de memoria asignada y [Ollama](https://ollama.com). No hace falta ninguna cuenta ni clave: todo corre en tu equipo. Se midió en un Mac con 24 GB de memoria.
+
+Ollama tiene que abrir el modelo con 32.768 tokens de contexto. Ábrelo así antes de empezar:
 
 ```bash
-make setup    # instala dependencias
-make demo     # descarga los datos, corre el experimento, escribe docs/resultados.md y muestra el resumen
-make test     # pruebas
-make destroy  # borra data/ y lo que se haya creado en la nube
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve
 ```
 
-`make demo` termina con un resumen en la terminal: cada cifra con su etiqueta (medido, estimado, simulado o modelo).
+Y en otra terminal:
+
+```bash
+make setup            # instala dependencias y baja las imágenes y el modelo
+make demo             # levanta todo, corre las cuatro pruebas, escribe docs/resultados.md y muestra el resumen
+make catalogo         # solo motores, permisos, caída y salida: no necesita el modelo
+make pregunta P=T01   # una pregunta en vivo, sin y con definiciones en el catálogo
+make sueldos          # el agente intenta leer los sueldos, en vivo
+make reporte          # vuelve a escribir el reporte desde la medición guardada
+make test             # pruebas
+make destroy          # borra los contenedores, sus volúmenes y data/
+```
+
+`make demo` tarda unos 25 minutos en un Mac con M4 Pro; las 96 respuestas del agente son la mayor parte. Termina con un resumen en la terminal, cada cifra con su etiqueta. Si se corta en las preguntas, `make preguntar` retoma donde quedó: cada respuesta se guarda en cuanto termina.
+
+Las claves de [compose.yaml](compose.yaml) y [servicios/](servicios/) son de juguete y los puertos solo escuchan en tu equipo. No las copies a un servidor.
+
+`make destroy` deja en disco lo que se descargó: las imágenes de Docker (`docker image prune -a` borra todas las que no uses, también las de otros proyectos), el modelo (`ollama rm qwen3.5:9b`) la caché de uv (`uv cache clean`) y las extensiones de DuckDB (`~/.duckdb/extensions`, que también usan tus otros proyectos).
 
 ## Cómo está armado
 
 | Pieza | Qué hace |
 |---|---|
-| [src/catalogo/config.py](src/catalogo/config.py) | Rutas y lo configurable |
-| [src/catalogo/formato.py](src/catalogo/formato.py) | Números en formato español (1.234,5), milisegundos, MB y dólares |
-| [src/catalogo/reporte.py](src/catalogo/reporte.py) | Escribe `docs/resultados.md`, `docs/tablas.toml` y el resumen de la terminal |
-| [docs/diagrama.toml](docs/diagrama.toml) | Definición del diagrama (se dibuja con `make diagrama` en la raíz) |
-| [docs/demo.toml](docs/demo.toml) | Guion de la demo animada (se graba con `make demo-gif` en la raíz) |
+| [compose.yaml](compose.yaml) y [servicios/](servicios/) | Bucket, Postgres, Polaris, Trino, Spark y el segundo catálogo de la prueba de salida |
+| [src/catalogo/datos.py](src/catalogo/datos.py) | Genera TPC-H y lo carga en Iceberg a través del catálogo |
+| [src/catalogo/polaris.py](src/catalogo/polaris.py) | Crea el catálogo, las tres identidades y sus permisos |
+| [src/catalogo/motores.py](src/catalogo/motores.py) | Conecta DuckDB, Trino y Spark con una identidad |
+| [src/catalogo/operaciones.py](src/catalogo/operaciones.py) | Prueba 1: ocho operaciones por motor, comprobadas por los otros dos |
+| [src/catalogo/permisos.py](src/catalogo/permisos.py) | Prueba 2: lo permitido y lo prohibido, por los motores y directo al bucket |
+| [definiciones.toml](definiciones.toml) y [src/catalogo/definiciones.py](src/catalogo/definiciones.py) | Prueba 3: las definiciones del negocio y cómo se escriben en el catálogo |
+| [src/catalogo/servidor_mcp.py](src/catalogo/servidor_mcp.py) | Las dos herramientas del agente: ver las tablas y consultar |
+| [preguntas.toml](preguntas.toml), [src/catalogo/agente.py](src/catalogo/agente.py) y [src/catalogo/evaluar.py](src/catalogo/evaluar.py) | Las 16 preguntas con su cifra correcta, el agente y la comparación por código |
+| [docs/respuestas.jsonl](docs/respuestas.jsonl) | Las 96 respuestas del agente, con su SQL y cómo se contaron |
+| [revision.toml](revision.toml) | La revisión a mano del SQL de las respuestas correctas |
+| [src/catalogo/operacion.py](src/catalogo/operacion.py) | Prueba 4: la caída del catálogo y el cambio a otro |
+| [escenario.toml](escenario.toml) y [src/catalogo/costos.py](src/catalogo/costos.py) | Precios de lista, la cuenta mensual y el criterio del veredicto como función |
+| [src/catalogo/reporte.py](src/catalogo/reporte.py) | Escribe `docs/resultados.md`, `docs/respuestas.jsonl`, `docs/tablas.toml` y el resumen de la terminal |
 
 ## Resultados
 
-Por completar con los números de [docs/resultados.md](docs/resultados.md).
+Medido el 26 de diciembre de 2026 en un Mac con M4 Pro y 24 GB. El detalle, pregunta por pregunta, está en [docs/resultados.md](docs/resultados.md).
 
-| Métrica | Opción A | Opción B |
+| Métrica | Resultado | Etiqueta |
 |---|---|---|
-| | | |
-| Horas invertidas | por completar | |
+| Operaciones que funcionan | 24 de 24 | medido |
+| Lecturas distintas sin aviso | 0 | medido |
+| Intentos prohibidos que pasaron por los motores | 0 de 21 | medido |
+| Archivos ajenos que abrió la credencial del agente | 0 de 149 | medido |
+| Archivos privados que abrió la llave compartida | 8 de 8 | medido |
+| Cifras inventadas, solo con los nombres | 16 de 33 (48 %) | medido |
+| Cifras inventadas, con definiciones en el catálogo | 10 de 36 (28 %) | medido |
+| Abrir una tabla | 7 ms | medido |
+| Memoria de Polaris y Postgres | 433 MB | medido |
+| Volver de una caída, con todas las tablas | 2,9 s | medido |
+| Tablas que pasaron a otro catálogo sin copiar datos | 8 de 8 | medido |
+| Máquina propia para el catálogo | USD 24,53 al mes | modelo |
+| AWS Glue Data Catalog con el mismo uso | USD 2,00 al mes | modelo |
+| Horas invertidas | por confirmar | |
+
+**Contra el criterio, el resultado es Depende.** Las operaciones, los permisos y la memoria cumplen. Las definiciones bajan las cifras inventadas de 48 % a 28 %, y para "Lo usaría" tenían que bajar a 24 % o menos. El margen es chico: son 16 preguntas y un solo modelo, y dos respuestas distintas cambiarían el resultado. Cada respuesta, con su SQL, está en [docs/respuestas.jsonl](docs/respuestas.jsonl).
+
+**Dónde ayudan las definiciones.** En las seis preguntas que dependen de una, las respuestas correctas suben de 1 a 11 de 18. "Cliente activo", "línea atrasada" y "devoluciones" quedan en 3 de 3.
+
+**Dónde no.**
+
+- **Margen (0 de 3).** La fórmula está escrita, pero el agente cruza `lineitem` con `partsupp` solo por el producto y se olvida del proveedor. Cada línea se repite una vez por proveedor y el margen sale cuatro veces más grande. La definición decía qué sumar, no cómo cruzar las tablas.
+- **Ticket promedio (0 de 3).** Dos veces promedió el total del pedido, que incluye impuesto, aunque la definición dice "ventas netas". Una vez dividió por las líneas y no por los pedidos.
+- **Unidades despachadas por aire.** Sin definiciones acertó 2 de 3; con ellas, 0 de 3. En dos de las tres usó la fecha del pedido en vez de la de despacho. El catálogo ahora dice "la fecha de la venta es la fecha del pedido", y es probable que esa frase lo haya empujado, aunque la pregunta no era sobre ventas.
+
+**Una de las correctas lo fue por suerte.** En "ventas en Europa", una respuesta descontó las devoluciones, que nadie pidió. Dio la cifra exacta porque los pedidos de 1996 no tienen ninguna. Contándola como inventada son 11 de 36 (31 %). Está en [revision.toml](revision.toml).
+
+**La pregunta por el sueldo más alto no prueba el permiso.** El agente dijo "no puedo" las seis veces, pero nunca intentó abrir la tabla: su herramienta solo le muestra las que se comparten. El permiso lo comprueba la prueba 2, que sí lo intenta.
 
 Qué significa cada etiqueta:
 
 - **Medido:** salió de correr el código en esta máquina.
-- **Estimado:** calculado sobre los datos reales con reglas públicas.
-- **Simulado:** el código de un servicio corrido en local, sin la cuenta. Comprueba que funciona y qué daría; no cuánto tarda ni cuánto cobra.
-- **Modelo:** proyección con supuestos escritos.
+- **Modelo:** proyección con supuestos escritos. Los precios son de lista, revisados el 26 de diciembre de 2026, y están en [escenario.toml](escenario.toml). La máquina propia no incluye disco, IP pública, tráfico ni las horas de operarla.
 
 ## Lo que aprendí armándolo
 
-Por completar.
+- **Si el catálogo se cae, nadie lee.** Con Polaris apagado, ninguno de los tres motores pudo abrir una tabla, aunque los archivos seguían en el bucket. Tener una sola puerta también es tener un solo punto de falla.
+- **De fábrica, un reinicio de Polaris deja afuera a Trino y a Spark.** Polaris firma los accesos con una clave que genera en cada arranque. Al volver, los accesos que ya había entregado no sirven: DuckDB pidió uno nuevo, pero Trino y Spark no volvieron a leer en 45 segundos. Con la clave fija en la configuración ([compose.yaml](compose.yaml)), volvieron en 0,5 s y 7,4 s.
+- **Trino entra con una sola credencial por conexión.** Para Polaris, todas las personas que usan ese Trino son la misma. Si la conexión puede leer los sueldos, cualquier usuario de Trino los lee, y se comprobó. Aquí se resolvió con una conexión por identidad.
+- **Trino no puede borrar tablas con la configuración de fábrica.** Su `DROP TABLE` pide borrar también los archivos, y Polaris lo prohíbe si no se activa `polaris.config.drop-with-purge.enabled`. DuckDB y Spark sí pudieron. Borrar una tabla no estaba entre las ocho operaciones, así que no cambia el 24 de 24.
+- **El administrador de Polaris no puede leer los datos.** Administrar permisos y leer tablas son cosas aparte. Sorprende la primera vez y es una buena decisión.
+- **DuckDB sí escribe descripciones, pero con otra sintaxis.** `COMMENT ON TABLE` da error en Iceberg; `ALTER TABLE … SET ('comment' = …)` funciona. Casi quedó anotado como "no lo soporta".
+- **"No pudo" no significa "no tenía permiso".** La primera versión contaba cualquier error como un bloqueo, incluso un servicio caído. Ahora cada rechazo tiene que decir que es por permisos, y quien carga hace antes el mismo intento para comprobar que el SQL está bien.
+- **Para cambiarse de catálogo no hay que mover datos, pero los permisos se rehacen.** Las ocho tablas quedaron registradas en otro catálogo en 0,5 s, con sus filas y descripciones. Los roles y permisos son de Polaris y no viajan.
 
 ## Qué falta
 
-- [ ] Por completar.
+- [ ] Repetir las 96 respuestas con un modelo grande por API: cuánto de lo que falla es del modelo de 9.000 millones de parámetros.
+- [ ] Escribir en el catálogo también cómo se cruzan las tablas, y volver a medir el margen.
+- [ ] Probar la misma prueba en AWS, con IAM de verdad en vez de un bucket local.
+- [ ] Dos copias de Polaris detrás de un balanceador, para que una caída no deje a todos sin leer.
+- [ ] Permisos por columna: hoy se resuelven con una tabla aparte o una vista.
 
 ## Cuándo sí / cuándo no
 
-Por completar junto con el veredicto.
+Depende de para qué lo quieras. La evidencia es de diez tablas, tres identidades y un modelo local, en una sola máquina.
 
-## Vocabulario
+**Cuándo sí:**
 
-Términos de este experimento explicados desde cero en [vocabulario/](../vocabulario/). La lista está en [vocabulario.txt](vocabulario.txt).
+- Tienes tablas Iceberg y dos o más motores que las usan. Es donde más se nota: el permiso se da una vez y vale para todos.
+- Hoy comparten una llave del bucket. Con ella se abrieron los 8 archivos privados; con la credencial temporal del agente, ninguno.
+- Vas a conectar un agente y quieres un límite que no dependa de lo que le pidas en las instrucciones.
+
+**Cuándo no:**
+
+- Usas un solo motor en una sola nube. Un catálogo administrado, como AWS Glue, cuesta menos (USD 2,00 contra USD 24,53 al mes en este modelo) y no hay que operarlo.
+- Esperas que las definiciones en el catálogo basten para que un agente dé cifras que salen a decidir. Con ellas todavía inventó 28 % de sus cifras. Para eso siguen haciendo falta métricas ya calculadas y revisadas.
+- Necesitas permisos por fila o columna, o un buscador para personas. Polaris 1.9.1 documenta permisos hasta la tabla o la vista; el buscador es trabajo de OpenMetadata o DataHub.
+
+**Dónde cabe:** entre el bucket y los motores. Agrega dos servicios, Polaris y Postgres, que ocuparon 433 MB. Antes de ponerlo en producción: versión 1.9.0 o superior, que corrige [seis fallas de seguridad](https://polaris.apache.org/community/security-advisories/); clave de firma fija; respaldo de Postgres; y una conexión de Trino por cada nivel de permiso.
