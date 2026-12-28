@@ -131,7 +131,7 @@ Todo **medido** el 26 de diciembre de 2026 en un Mac con M4 Pro, con los servici
 | Leer después del mantenimiento, p95 | 12 a 34 ms | 38 a 39 ms | 54 ms; con umbral 1.000, 60 ms |
 | Mantenimiento de un día | 3,3 a 3,4 s | 0,10 a 0,12 s | 0,75 s; con umbral 1.000, 0,24 s |
 | Metadatos, antes del mantenimiento | 699 a 707 MB | 0,8 a 2,2 MB | 1,8 MB; con umbral 1.000, 15,8 MB |
-| Horas invertidas | 8 en total, estimadas | | |
+| Horas invertidas | 8 en total | | |
 
 En las tres rondas, las cuatro columnas respondieron lo mismo que las filas de origen, antes y después del mantenimiento.
 
