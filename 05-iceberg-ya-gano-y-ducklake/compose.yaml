@@ -1,0 +1,34 @@
+# Lo que usan las cuatro columnas. Todo corre en local y solo escucha en este equipo.
+# Las claves son de mentira: nada de esto sale de tu máquina.
+name: lab05
+x-limites: &limites
+  cpus: 2
+  mem_limit: 2g
+
+services:
+  s3:          # almacenamiento compatible con S3, el mismo para Iceberg y DuckLake
+    image: chrislusf/seaweedfs:4.59
+    command: server -s3 -dir=/data -ip=s3 -ip.bind=0.0.0.0 -s3.config=/etc/s3.json -volume.max=100 -master.volumeSizeLimitMB=256
+    volumes: ["./servicios/s3.json:/etc/s3.json:ro"]
+    ports: ["127.0.0.1:${PUERTO_S3:-58333}:8333"]
+    <<: *limites
+
+  catalogo:    # catálogo REST de pruebas del proyecto Iceberg; guarda sus punteros en SQLite
+    image: apache/iceberg-rest-fixture:1.10.1
+    environment:
+      CATALOG_WAREHOUSE: s3://lago/iceberg/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://s3:8333
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+      AWS_ACCESS_KEY_ID: lab
+      AWS_SECRET_ACCESS_KEY: solo-local
+      AWS_REGION: us-east-1
+    ports: ["127.0.0.1:${PUERTO_CATALOGO:-58181}:8181"]
+    <<: *limites
+
+  postgres:    # catálogo de DuckLake
+    image: postgres:18.7
+    environment:
+      POSTGRES_PASSWORD: solo-local
+    ports: ["127.0.0.1:${PUERTO_POSTGRES:-55432}:5432"]
+    <<: *limites

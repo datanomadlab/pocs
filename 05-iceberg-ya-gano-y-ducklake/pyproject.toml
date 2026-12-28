@@ -1,0 +1,20 @@
+[project]
+name = "iceberg-ya-gano-y-ducklake"
+version = "0.1.0"
+requires-python = ">=3.12"
+# DuckDB va fijo: las cifras dependen de su versión y de la de sus extensiones ducklake e iceberg, que se descargan aparte.
+dependencies = [
+    "duckdb==2.0.1",
+    "boto3>=1.40",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--cov=lagos --cov-report=term-missing"
