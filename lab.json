@@ -15,6 +15,22 @@
         "titulo": "A data agent with MCP",
         "pregunta": "Can an agent answer business questions over a warehouse without making up numbers?"
       }
+    },
+    {
+      "numero": "05",
+      "titulo": "Iceberg ya ganó, ¿y DuckLake?",
+      "pregunta": "Si los datos llegan de a pocas filas, ¿DuckLake evita los archivos chicos que deja Iceberg, y cuánto mantenimiento ahorra?",
+      "stack": [
+        "ducklake",
+        "iceberg",
+        "duckdb"
+      ],
+      "estado": "en-construccion",
+      "fecha": "2027-01-15",
+      "en": {
+        "titulo": "Iceberg already won. What about DuckLake?",
+        "pregunta": "If data arrives a few rows at a time, does DuckLake avoid the small files Iceberg leaves behind, and how much maintenance does it save?"
+      }
     }
   ],
   "publicados": [
