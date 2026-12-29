@@ -10,7 +10,7 @@
 
 ## Qué hace
 
-**La situación de origen.** Una empresa mediana ya guarda sus tablas en Iceberg, en un bucket propio. El equipo de datos carga con Spark, los analistas consultan con Trino y alguien explora con DuckDB en su laptop. Cada herramienta tiene su propia configuración y casi todas usan la misma llave del bucket, que abre todo. Las definiciones ("¿ventas es con o sin impuesto?") viven en un documento que nadie abre. Y ahora piden conectar un agente de IA. El catálogo que sirve en 2027 no es una página para buscar tablas: es el lugar donde los motores, las personas y los agentes encuentran la misma tabla, con los mismos permisos y la misma definición.
+**La situación de origen.** Una empresa mediana ya guarda sus tablas en Iceberg, en un bucket propio. El equipo de datos carga con Spark, los analistas consultan con Trino y alguien explora con DuckDB en su laptop. Cada herramienta tiene su propia configuración y casi todas usan la misma llave del bucket, que abre todo. La misma ingesta suele estar hecha dos o tres veces, con reglas de negocio mezcladas, y la cifra puede cambiar según la tabla que se lea. Las definiciones ("¿ventas es con o sin impuesto?") viven en un documento que nadie abre. Y ahora piden conectar un agente de IA. El catálogo que sirve en 2027 no es una página para buscar tablas: es el lugar donde los motores, las personas y los agentes encuentran la misma tabla, con los mismos permisos y la misma definición.
 
 **La línea base.** Dos cosas que se ven hoy: una llave del bucket compartida entre todos, y un agente que ve los nombres de las tablas y columnas, sin definiciones (la línea base del [experimento 04](../04-agente-de-datos-con-mcp/)).
 
@@ -85,6 +85,7 @@ Este experimento no responde:
 - Cómo se comporta con cientos de tablas o de usuarios. Son diez tablas y tres identidades.
 - Permisos por columna o por fila: se prueban por tabla.
 - La nube: el bucket es local. El intercambio de credenciales usa la misma llamada (`AssumeRole`), pero no es IAM de AWS.
+- Las ingestas repetidas. El catálogo da un lugar donde escribir cuál es la tabla que vale, pero no las junta ni las borra.
 - La búsqueda y el linaje para personas, que es el trabajo de OpenMetadata o DataHub.
 - Qué pasa con otros modelos: el agente corre con uno solo, el del 04.
 
@@ -156,7 +157,7 @@ Medido el 26 de diciembre de 2026 en un Mac con M4 Pro y 24 GB. El detalle, preg
 | Tablas que pasaron a otro catálogo sin copiar datos | 8 de 8 | medido |
 | Máquina propia para el catálogo | USD 24,53 al mes | modelo |
 | AWS Glue Data Catalog con el mismo uso | USD 2,00 al mes | modelo |
-| Horas invertidas | por confirmar | |
+| Horas invertidas | 8 en total | |
 
 **Contra el criterio, el resultado es Depende.** Las operaciones, los permisos y la memoria cumplen. Las definiciones bajan las cifras inventadas de 48 % a 28 %, y para "Lo usaría" tenían que bajar a 24 % o menos. El margen es chico: son 16 preguntas y un solo modelo, y dos respuestas distintas cambiarían el resultado. Cada respuesta, con su SQL, está en [docs/respuestas.jsonl](docs/respuestas.jsonl).
 
@@ -208,7 +209,7 @@ Depende de para qué lo quieras. La evidencia es de diez tablas, tres identidade
 
 **Cuándo no:**
 
-- Todo vive en AWS, aunque tengas varios motores. Según su documentación, Glue también conecta a DuckDB, Trino y Spark por el estándar de Iceberg y, con Lake Formation, entrega accesos temporales por tabla. Cuesta menos (USD 2,00 contra USD 24,53 al mes en este modelo) y no hay que operarlo. Aquí no se probó: la comparación y sus fuentes están en [docs/resultados.md](docs/resultados.md#6-polaris-y-aws-glue).
+- Todo vive en AWS, aunque tengas varios motores. Según su documentación, Glue también conecta a DuckDB, Trino y Spark por el estándar de Iceberg y, con Lake Formation, entrega accesos temporales por tabla. Cuesta menos (USD 2,00 contra USD 24,53 al mes en este modelo) y no hay servidor que operar. Pero Glue es la base: los permisos se arman aparte, con IAM y Lake Formation, y ese trabajo no está en la cuenta. Aquí no se probó: la comparación y sus fuentes están en [docs/resultados.md](docs/resultados.md#6-polaris-y-aws-glue).
 - Esperas que las definiciones en el catálogo basten para que un agente dé cifras que salen a decidir. Con ellas todavía inventó 28 % de sus cifras. Para eso siguen haciendo falta métricas ya calculadas y revisadas.
 - Necesitas permisos por fila o columna, o un buscador para personas. Polaris 1.9.1 documenta permisos hasta la tabla o la vista (Lake Formation los da por fila y columna, pero los aplican los motores de AWS); el buscador es trabajo de OpenMetadata o DataHub.
 
