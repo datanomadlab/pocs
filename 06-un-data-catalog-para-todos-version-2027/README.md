@@ -76,7 +76,7 @@ TPC-H a escala 1, generado con la extensión `tpch` de DuckDB, igual que en el 0
 
 Las pruebas derivan de TPC-H (*Derived from TPC-H*) y no son comparables con resultados publicados de TPC-H. El generador `dbgen` está bajo el [EULA de TPC v2.2](https://www.tpc.org/TPC_Documents_Current_Versions/txt/EULA_v2.2.0.txt).
 
-Las definiciones del catálogo son las que el 04 dejó escritas en su `preguntas.toml`, copiadas palabra por palabra. Seis preguntas dependen de ellas: las tres del 04 y tres nuevas, sobre definiciones que el 04 ya tenía y no llegó a preguntar.
+Las definiciones del catálogo son las que el 04 dejó escritas en su `preguntas.toml`, copiadas palabra por palabra, más las descripciones de `partsupp` y `nation`, que se escribieron aquí. Seis preguntas dependen de ellas: las tres del 04 y tres nuevas, sobre definiciones que el 04 ya tenía y no llegó a preguntar.
 
 ### El límite
 
