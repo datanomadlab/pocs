@@ -1,0 +1,35 @@
+{
+  "identities": [
+    {
+      "name": "polaris",
+      "credentials": [{"accessKey": "lab", "secretKey": "solo-local-solo-local"}],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ],
+  "sts": {
+    "tokenDuration": "1h",
+    "maxSessionLength": "12h",
+    "issuer": "seaweedfs-sts",
+    "signingKey": "c29sby1sb2NhbC1zb2xvLWxvY2FsLXNvbG8tbG9jYWwtMTIzNA=="
+  },
+  "roles": [
+    {
+      "roleName": "Lago",
+      "roleArn": "arn:aws:iam::000000000000:role/Lago",
+      "trustPolicy": {
+        "Version": "2012-10-17",
+        "Statement": [{"Effect": "Allow", "Principal": "*", "Action": "sts:AssumeRole"}]
+      },
+      "attachedPolicies": ["Lago"]
+    }
+  ],
+  "policies": [
+    {
+      "name": "Lago",
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [{"Effect": "Allow", "Action": "s3:*", "Resource": ["arn:aws:s3:::lago", "arn:aws:s3:::lago/*"]}]
+      }
+    }
+  ]
+}

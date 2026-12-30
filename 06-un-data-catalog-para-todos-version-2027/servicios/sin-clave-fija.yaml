@@ -1,0 +1,6 @@
+# Polaris como viene: genera la clave con que firma los accesos en cada arranque. Solo para la segunda prueba de caída.
+services:
+  polaris:
+    environment:
+      POLARIS_AUTHENTICATION_TOKEN_BROKER_TYPE: !reset null
+      POLARIS_AUTHENTICATION_TOKEN_BROKER_SYMMETRIC_KEY_SECRET: !reset null

@@ -1,0 +1,20 @@
+# Precios de lista para la cuenta mensual. Región us-east-1 de AWS, en dólares. Revisados en la fecha indicada.
+revisado = "2026-12-26"
+
+[maquina]             # donde correrían Polaris y su Postgres
+nombre = "EC2 t4g.medium, 2 vCPU y 4 GB, bajo demanda"
+usd_hora = 0.0336     # no incluye disco, IP pública ni tráfico
+horas_mes = 730
+memoria_mb = 4295     # 4 GiB
+fuente = "https://aws.amazon.com/ec2/pricing/on-demand/"
+
+[glue]                # la alternativa administrada: AWS Glue Data Catalog
+objetos_gratis = 1000000
+usd_por_100_mil_objetos = 1.00
+solicitudes_gratis = 1000000
+usd_por_millon_solicitudes = 1.00
+fuente = "https://aws.amazon.com/glue/pricing/"
+
+[uso]                 # supuesto de una empresa mediana
+tablas = 500
+solicitudes_mes = 3000000   # unas 70 por minuto, día y noche

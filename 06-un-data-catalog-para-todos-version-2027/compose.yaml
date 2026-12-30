@@ -1,0 +1,79 @@
+# Todo corre en local y solo escucha en este equipo. Las claves son de mentira: nada sale de tu máquina.
+# El bucket se llama s3.localhost dentro y fuera de Docker, así la dirección que entrega Polaris les
+# sirve igual a DuckDB (en tu equipo) y a Trino y Spark (en contenedores).
+name: lab06
+
+services:
+  s3:          # almacenamiento compatible con S3, con AssumeRole para las credenciales temporales
+    image: chrislusf/seaweedfs:4.59
+    command: >-
+      server -s3 -dir=/data -ip=127.0.0.1 -ip.bind=0.0.0.0 -s3.port=59344 -s3.port.grpc=19344
+      -s3.config=/etc/s3.json -s3.iam.config=/etc/s3.json -volume.max=60 -master.volumeSizeLimitMB=128
+    volumes: ["./servicios/s3.json:/etc/s3.json:ro"]
+    ports: ["127.0.0.1:59344:59344"]
+    networks: {default: {aliases: [s3.localhost]}}
+    mem_limit: 1g
+
+  postgres:    # donde Polaris guarda catálogos, identidades y permisos
+    image: postgres:18.7
+    environment: {POSTGRES_PASSWORD: solo-local, POSTGRES_DB: polaris}
+    volumes: ["./servicios/postgres.sql:/docker-entrypoint-initdb.d/polaris.sql:ro"]
+    healthcheck: {test: "pg_isready -U postgres -d polaris", interval: 1s, retries: 60}
+    mem_limit: 256m
+
+  polaris-inicio:  # crea el esquema y la credencial raíz; corre una vez y termina
+    image: apache/polaris-admin-tool:1.9.1
+    command: ["bootstrap", "--realm=POLARIS", "--credential=POLARIS,root,solo-local"]
+    environment: &base
+      POLARIS_PERSISTENCE_TYPE: relational-jdbc
+      POLARIS_PERSISTENCE_RELATIONAL_JDBC_DATABASE_TYPE: postgresql
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/polaris
+      QUARKUS_DATASOURCE_USERNAME: postgres
+      QUARKUS_DATASOURCE_PASSWORD: solo-local
+    depends_on: {postgres: {condition: service_healthy}}
+    mem_limit: 512m
+
+  polaris:     # el catálogo
+    image: apache/polaris:1.9.1
+    environment:
+      <<: *base
+      POLARIS_REALM_CONTEXT_REALMS: POLARIS
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: lab
+      AWS_SECRET_ACCESS_KEY: solo-local-solo-local
+      JAVA_OPTS_APPEND: -Xmx512m
+      # Sin una clave fija, Polaris genera otra en cada arranque y los accesos ya entregados dejan de servir.
+      POLARIS_AUTHENTICATION_TOKEN_BROKER_TYPE: symmetric-key
+      POLARIS_AUTHENTICATION_TOKEN_BROKER_SYMMETRIC_KEY_SECRET: solo-local-solo-local-solo-local-solo-local
+    ports: ["127.0.0.1:59181:8181"]
+    depends_on: {polaris-inicio: {condition: service_completed_successfully}}
+    mem_limit: 1g
+
+  trino:
+    image: trinodb/trino:484
+    environment: {CATALOG_MANAGEMENT: dynamic}
+    ports: ["127.0.0.1:59080:8080"]
+    volumes: ["./servicios/trino/jvm.config:/etc/trino/jvm.config:ro"]
+    mem_limit: 2g
+
+  spark:       # una sesión de Spark que recibe SQL por la entrada estándar
+    image: apache/spark:4.1.4-java17
+    entrypoint: ["sleep", "infinity"]
+    init: true
+    volumes: ["./servicios/spark_sesion.py:/lab/spark_sesion.py:ro", "./data/jars:/lab/jars:ro"]
+    mem_limit: 2g
+
+  otro-catalogo:   # solo para la prueba de salida: el catálogo REST de referencia del proyecto Iceberg
+    image: apache/iceberg-rest-fixture:1.10.1
+    profiles: [salida]
+    environment:
+      CATALOG_WAREHOUSE: s3://lago/otro/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://s3.localhost:59344
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+      AWS_ACCESS_KEY_ID: lab
+      AWS_SECRET_ACCESS_KEY: solo-local-solo-local
+      AWS_REGION: us-east-1
+    ports: ["127.0.0.1:59182:8181"]
+    mem_limit: 512m

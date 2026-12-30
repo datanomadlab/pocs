@@ -1,0 +1,24 @@
+[project]
+name = "un-data-catalog-para-todos-version-2027"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Fija cada versión después de revisar la vigente en su página oficial o en PyPI.
+dependencies = [
+    "boto3>=1.42",
+    "duckdb==2.0.1",
+    "httpx>=0.28",
+    "mcp==2.3.0",
+    "openai==3.68.0",
+    "trino>=0.336",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--cov=catalogo --cov-report=term-missing"
