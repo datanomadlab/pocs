@@ -15,6 +15,14 @@ Cada carpeta numerada es un experimento: una herramienta de datos o IA puesta a 
 
 Los veredictos posibles son tres: **Lo usaría**, **Depende** y **No todavía**.
 
+## Pruebas cortas
+
+Una herramienta nueva, una pregunta y una cifra. Son primeras impresiones: no llevan número ni veredicto.
+
+| Prueba | Pregunta | Cierre |
+|---|---|---|
+| [dux, con el Wi-Fi apagado](pruebas/dux-con-el-wifi-apagado/) | Con el mismo modelo del 04, ¿inventa menos que un agente propio? | La sigo mirando |
+
 Si un experimento nombra una herramienta que no conoces, su explicación está en [datanomadlab.substack.com](https://datanomadlab.substack.com).
 
 ## Cómo correr uno
