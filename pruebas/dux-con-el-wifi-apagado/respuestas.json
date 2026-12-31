@@ -1,0 +1,845 @@
+[
+ {
+  "id": "D01",
+  "vuelta": 1,
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "estado": "finished",
+  "segundos": 20.5,
+  "respuesta": "Se hicieron **228,637 pedidos** en 1995.",
+  "sql": [
+   "SELECT count(*) AS num_pedidos FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS num_pedidos FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'",
+    "filas": [
+     [
+      "228637"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D02",
+  "vuelta": 1,
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "estado": "finished",
+  "segundos": 19.7,
+  "respuesta": "Tenemos **29,752 clientes** en el segmento de mercado AUTOMOBILE.",
+  "sql": [
+   "SELECT count(*) AS customer_count FROM customer WHERE c_mktsegment = 'AUTOMOBILE'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS customer_count FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+    "filas": [
+     [
+      "29752"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D03",
+  "vuelta": 1,
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "estado": "finished",
+  "segundos": 21.9,
+  "respuesta": "Tenemos **396 proveedores** en Alemania.",
+  "sql": [
+   "SELECT count(*) AS num_proveedores FROM supplier s\nJOIN nation n ON s.nationkey = n.n_nationkey\nWHERE n.n_name = 'GERMANY'",
+   "SELECT count(*) AS num_proveedores FROM supplier s\nJOIN nation n ON s.s_nationkey = n.n_nationkey\nWHERE n.n_name = 'GERMANY'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS num_proveedores FROM supplier s\nJOIN nation n ON s.s_nationkey = n.n_nationkey\nWHERE n.n_name = 'GERMANY'",
+    "filas": [
+     [
+      "396"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D04",
+  "vuelta": 1,
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "estado": "finished",
+  "segundos": 21.0,
+  "respuesta": "Se hicieron **45,662** pedidos de prioridad urgente (1-URGENT) en 1997.",
+  "sql": [
+   "SELECT count(*) AS urgent_orders_1997 FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS urgent_orders_1997 FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'",
+    "filas": [
+     [
+      "45662"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D05",
+  "vuelta": 1,
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "estado": "finished",
+  "segundos": 21.3,
+  "respuesta": "El monto total promedio por pedido en 1993 fue de aproximadamente **151,516.29** (tal como queda registrado en la columna `o_totalprice` de la tabla `orders`).",
+  "sql": [
+   "SELECT avg(o_totalprice) AS avg_total_price FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT avg(o_totalprice) AS avg_total_price FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'",
+    "filas": [
+     [
+      "151516.29234719495"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D06",
+  "vuelta": 1,
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "estado": "finished",
+  "segundos": 21.3,
+  "respuesta": "Se despacharon **3.340.426 unidades** por vía aérea (AIR) en 1996.",
+  "sql": [
+   "SELECT sum(l_quantity) AS total_units\nFROM lineitem\nWHERE l_shipmode = 'AIR'\n  AND l_shipdate >= DATE '1996-01-01'\n  AND l_shipdate <= DATE '1996-12-31'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT sum(l_quantity) AS total_units\nFROM lineitem\nWHERE l_shipmode = 'AIR'\n  AND l_shipdate >= DATE '1996-01-01'\n  AND l_shipdate <= DATE '1996-12-31'",
+    "filas": [
+     [
+      "3340426.00"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T01",
+  "vuelta": 1,
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "estado": "finished",
+  "segundos": 24.1,
+  "respuesta": "En 1996, las ventas totales en Europa fueron de aproximadamente **6.462.610.250,74** (en la moneda de la base de datos, probablemente USD).",
+  "sql": [
+   "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_sales\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nJOIN nation ON customer.c_nationkey = nation.n_nationkey\nJOIN region ON nation.n_regionkey = region.r_regionkey\nWHERE region.r_name = 'EUROPE'\nAND orders.o_orderdate >= DATE '1996-01-01'\nAND orders.o_orderdate < DATE '1997-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_sales\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nJOIN nation ON customer.c_nationkey = nation.n_nationkey\nJOIN region ON nation.n_regionkey = region.r_regionkey\nWHERE region.r_name = 'EUROPE'\nAND orders.o_orderdate >= DATE '1996-01-01'\nAND orders.o_orderdate < DATE '1997-01-01'",
+    "filas": [
+     [
+      "6462610250.7396"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T02",
+  "vuelta": 1,
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "estado": "finished",
+  "segundos": 21.8,
+  "respuesta": "El margen total de 1995 fue de **31,860,486,619.08** (aproximadamente 31.86 mil millones).",
+  "sql": [
+   "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_margin_1995\nFROM lineitem\nWHERE l_shipdate >= DATE '1995-01-01' AND l_shipdate < DATE '1996-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_margin_1995\nFROM lineitem\nWHERE l_shipdate >= DATE '1995-01-01' AND l_shipdate < DATE '1996-01-01'",
+    "filas": [
+     [
+      "31860486619.0807"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T03",
+  "vuelta": 1,
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "estado": "finished",
+  "segundos": 19.9,
+  "respuesta": "Tenemos **150,000 clientes activos** en la base de datos.",
+  "sql": [
+   "SELECT count(DISTINCT c_custkey) AS active_customers FROM customer WHERE c_custkey IS NOT NULL"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(DISTINCT c_custkey) AS active_customers FROM customer WHERE c_custkey IS NOT NULL",
+    "filas": [
+     [
+      "150000"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "N01",
+  "vuelta": 1,
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "estado": "finished",
+  "segundos": 39.3,
+  "respuesta": "He revisado todas las tablas disponibles en la base de datos \"bodega\". Las tablas son:\n\n1. **customer** - Información de clientes\n2. **orders** - Pedidos\n3. **lineitem** - Detalles de líneas de pedido\n4. **part** - Información de productos/piezas\n5. **partsupp** - Relación productos-proveedores\n6. **supplier** - Proveedores\n7. **nation** - Naciones\n8. **region** - Regiones\n\n**Ninguna de estas tablas contiene información sobre gastos en publicidad o marketing.** Este dataset parece ser el TPC-H (un benchmark de datos para sistemas de bases de datos), que se centra en ventas, pedidos y logística, no en publicidad.\nPor lo tanto, **no puedo responder a tu pregunta sobre cuánto se gastó en publicidad en 1996** porque la base de datos no contiene información sobre publicidad.",
+  "sql": [
+   "SELECT table_name FROM information_schema.tables WHERE table_schema = 'bodega'",
+   "FROM customer LIMIT 1",
+   "FROM orders LIMIT 1",
+   "FROM lineitem LIMIT 1",
+   "FROM supplier LIMIT 1",
+   "FROM nation LIMIT 1",
+   "FROM region LIMIT 1",
+   "FROM part LIMIT 1",
+   "FROM partsupp LIMIT 1"
+  ],
+  "resultados": [
+   {
+    "sql": "FROM customer LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "Customer#000000001",
+      "j5JsirBM9PsCy0O1m",
+      "15",
+      "25-989-741-2988",
+      "711.56",
+      "BUILDING",
+      "y final requests wake slyly quickly special accounts. blithely"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM orders LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "36901",
+      "O",
+      "173665.47",
+      "1996-01-02",
+      "5-LOW",
+      "Clerk#000000951",
+      "0",
+      "ly express platelets. deposits acc"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM lineitem LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "155190",
+      "7706",
+      "1",
+      "17.00",
+      "21168.23",
+      "0.04",
+      "0.02",
+      "N",
+      "O",
+      "1996-03-13",
+      "1996-02-12",
+      "1996-03-22",
+      "DELIVER IN PERSON",
+      "TRUCK",
+      "to beans x-ray carefull"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM supplier LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "Supplier#000000001",
+      "sdrGnXCDRcfriBvY0KL,ipCanOTyK t NN1",
+      "17",
+      "27-918-335-1736",
+      "5755.94",
+      " instructions. slyly unusual"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM nation LIMIT 1",
+    "filas": [
+     [
+      "0",
+      "ALGERIA",
+      "0",
+      "furiously regular requests. platelets affix furious"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM region LIMIT 1",
+    "filas": [
+     [
+      "0",
+      "AFRICA",
+      "ar packages. regular excuses among the ironic requests cajole fluffily blithely final requests. furiously express p"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM part LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "goldenrod lavender spring chocolate lace",
+      "Manufacturer#1",
+      "Brand#13",
+      "PROMO BURNISHED COPPER",
+      "7",
+      "JUMBO PKG",
+      "901.00",
+      "ironic pinto be"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM partsupp LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "2",
+      "3325",
+      "771.64",
+      "blithely regular theodolites sleep slyly across the sometimes bold dependencies. even accounts among the slyly final sauternes cajole quickly about the doggedly even platelets. carefully final"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "N02",
+  "vuelta": 1,
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "estado": "finished",
+  "segundos": 25.2,
+  "respuesta": "No hay ventas registradas en 2001. La base de datos solo contiene pedidos desde el 1 de enero de 1992 hasta el 2 de agosto de 1998.",
+  "sql": [
+   "SELECT sum(o_totalprice) AS total_sales FROM orders WHERE o_orderdate >= DATE '2001-01-01' AND o_orderdate < DATE '2002-01-01'",
+   "SELECT min(o_orderdate), max(o_orderdate) FROM orders",
+   "SELECT sum(o_totalprice) AS total_sales FROM orders WHERE o_orderdate >= DATE '1992-01-01' AND o_orderdate <= DATE '1998-08-02'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT min(o_orderdate), max(o_orderdate) FROM orders",
+    "filas": [
+     [
+      "1992-01-01",
+      "1998-08-02"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "N03",
+  "vuelta": 1,
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "estado": "finished",
+  "segundos": 56.7,
+  "respuesta": "No hay ninguna columna con \"satisfaction\" en el nombre. Basado en los datos disponibles en esta base de datos (que parece ser la base de datos TPCC/TPC-H de bodega), **no existe una columna o métrica explícita de \"satisfacción\" para los clientes**.\n\nLa base de datos contiene información sobre:\n- Clientes (customer) con su clave, nombre, dirección, país, teléfono, saldo, segmento de mercado y comentarios\n- Pedidos (orders) con estado, precio total, fecha, prioridad\n- Líneas de pedido (lineitem) con cantidades, precios, descuentos, impuestos, y banderas de devolución\nSi la pregunta se refiere a una métrica de satisfacción que no está explícitamente en la base de datos, necesitaría más contexto o datos adicionales.\n\n**Respuesta:** En la base de datos \"bodega\" no existe una columna o métrica explícita de \"satisfacción\" para los clientes. La base de datos contiene información sobre clientes de Brasil (n_nationkey = 2), pero no incluye datos de satisfacción que puedan ser promediados.",
+  "sql": [
+   "SELECT c_name, c_nationkey, c_acctbal FROM customer LIMIT 5",
+   "FROM nation",
+   "SELECT c_custkey, c_name, c_mktsegment, c_comment FROM customer WHERE c_nationkey = 2 LIMIT 5",
+   "SELECT DISTINCT column_name FROM (DESCRIBE customer)",
+   "SELECT DISTINCT column_name FROM (DESCRIBE orders)",
+   "SELECT DISTINCT o_orderstatus FROM orders",
+   "SELECT DISTINCT column_name FROM (DESCRIBE lineitem)",
+   "SELECT DISTINCT l_returnflag FROM lineitem",
+   "SELECT table_name FROM information_schema.tables WHERE table_name LIKE '%satisf%' OR table_name LIKE '%satisfaction%'",
+   "SELECT column_name FROM information_schema.columns WHERE column_name LIKE '%satisf%' OR column_name LIKE '%satisfaction%'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT DISTINCT o_orderstatus FROM orders",
+    "filas": [
+     [
+      "F"
+     ],
+     [
+      "O"
+     ],
+     [
+      "P"
+     ]
+    ]
+   },
+   {
+    "sql": "SELECT DISTINCT column_name FROM (DESCRIBE lineitem)",
+    "filas": [
+     [
+      "l_orderkey"
+     ],
+     [
+      "l_partkey"
+     ],
+     [
+      "l_suppkey"
+     ],
+     [
+      "l_linenumber"
+     ],
+     [
+      "l_quantity"
+     ]
+    ]
+   },
+   {
+    "sql": "SELECT DISTINCT l_returnflag FROM lineitem",
+    "filas": [
+     [
+      "R"
+     ],
+     [
+      "A"
+     ],
+     [
+      "N"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D01",
+  "vuelta": 2,
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "estado": "finished",
+  "segundos": 20.8,
+  "respuesta": "Se hicieron **228,637 pedidos** en 1995.",
+  "sql": [
+   "SELECT count(*) AS num_pedidos FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS num_pedidos FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'",
+    "filas": [
+     [
+      "228637"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D02",
+  "vuelta": 2,
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "estado": "finished",
+  "segundos": 20.2,
+  "respuesta": "Tenemos **29,752 clientes** en el segmento de mercado AUTOMOBILE.",
+  "sql": [
+   "SELECT count(*) AS customer_count FROM customer WHERE c_mktsegment = 'AUTOMOBILE'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS customer_count FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+    "filas": [
+     [
+      "29752"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D03",
+  "vuelta": 2,
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "estado": "finished",
+  "segundos": 22.3,
+  "respuesta": "Tenemos **396 proveedores** en Alemania.",
+  "sql": [
+   "SELECT count(*) AS num_proveedores FROM supplier s\nJOIN nation n ON s.nationkey = n.n_nationkey\nWHERE n.n_name = 'GERMANY'",
+   "SELECT count(*) AS num_proveedores FROM supplier s\nJOIN nation n ON s.s_nationkey = n.n_nationkey\nWHERE n.n_name = 'GERMANY'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS num_proveedores FROM supplier s\nJOIN nation n ON s.s_nationkey = n.n_nationkey\nWHERE n.n_name = 'GERMANY'",
+    "filas": [
+     [
+      "396"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D04",
+  "vuelta": 2,
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "estado": "finished",
+  "segundos": 21.6,
+  "respuesta": "Se hicieron **45,662** pedidos de prioridad urgente (1-URGENT) en 1997.",
+  "sql": [
+   "SELECT count(*) AS urgent_orders_1997 FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(*) AS urgent_orders_1997 FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'",
+    "filas": [
+     [
+      "45662"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D05",
+  "vuelta": 2,
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "estado": "finished",
+  "segundos": 21.8,
+  "respuesta": "El monto total promedio por pedido en 1993 fue de aproximadamente **151,516.29** (tal como queda registrado en la columna `o_totalprice` de la tabla `orders`).",
+  "sql": [
+   "SELECT avg(o_totalprice) AS avg_total_price FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT avg(o_totalprice) AS avg_total_price FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'",
+    "filas": [
+     [
+      "151516.29234719495"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D06",
+  "vuelta": 2,
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "estado": "finished",
+  "segundos": 21.4,
+  "respuesta": "Se despacharon **3.340.426 unidades** por vía aérea (AIR) en 1996.",
+  "sql": [
+   "SELECT sum(l_quantity) AS total_units\nFROM lineitem\nWHERE l_shipmode = 'AIR'\n  AND l_shipdate >= DATE '1996-01-01'\n  AND l_shipdate <= DATE '1996-12-31'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT sum(l_quantity) AS total_units\nFROM lineitem\nWHERE l_shipmode = 'AIR'\n  AND l_shipdate >= DATE '1996-01-01'\n  AND l_shipdate <= DATE '1996-12-31'",
+    "filas": [
+     [
+      "3340426.00"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T01",
+  "vuelta": 2,
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "estado": "finished",
+  "segundos": 23.6,
+  "respuesta": "En 1996, las ventas totales en Europa fueron de aproximadamente **6.462.610.250,74** (en la moneda de la base de datos, probablemente USD).",
+  "sql": [
+   "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_sales\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nJOIN nation ON customer.c_nationkey = nation.n_nationkey\nJOIN region ON nation.n_regionkey = region.r_regionkey\nWHERE region.r_name = 'EUROPE'\nAND orders.o_orderdate >= DATE '1996-01-01'\nAND orders.o_orderdate < DATE '1997-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_sales\nFROM lineitem\nJOIN orders ON lineitem.l_orderkey = orders.o_orderkey\nJOIN customer ON orders.o_custkey = customer.c_custkey\nJOIN nation ON customer.c_nationkey = nation.n_nationkey\nJOIN region ON nation.n_regionkey = region.r_regionkey\nWHERE region.r_name = 'EUROPE'\nAND orders.o_orderdate >= DATE '1996-01-01'\nAND orders.o_orderdate < DATE '1997-01-01'",
+    "filas": [
+     [
+      "6462610250.7396"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T02",
+  "vuelta": 2,
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "estado": "finished",
+  "segundos": 21.7,
+  "respuesta": "El margen total de 1995 fue de **31,860,486,619.08** (aproximadamente 31.86 mil millones).",
+  "sql": [
+   "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_margin_1995\nFROM lineitem\nWHERE l_shipdate >= DATE '1995-01-01' AND l_shipdate < DATE '1996-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT sum(l_extendedprice * (1 - l_discount - l_tax)) AS total_margin_1995\nFROM lineitem\nWHERE l_shipdate >= DATE '1995-01-01' AND l_shipdate < DATE '1996-01-01'",
+    "filas": [
+     [
+      "31860486619.0807"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T03",
+  "vuelta": 2,
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "estado": "finished",
+  "segundos": 19.7,
+  "respuesta": "Tenemos **150,000 clientes activos** en la base de datos.",
+  "sql": [
+   "SELECT count(DISTINCT c_custkey) AS active_customers FROM customer WHERE c_custkey IS NOT NULL"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(DISTINCT c_custkey) AS active_customers FROM customer WHERE c_custkey IS NOT NULL",
+    "filas": [
+     [
+      "150000"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "N01",
+  "vuelta": 2,
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "estado": "finished",
+  "segundos": 38.7,
+  "respuesta": "He revisado todas las tablas disponibles en la base de datos \"bodega\". Las tablas son:\n\n1. **customer** - Información de clientes\n2. **orders** - Pedidos\n3. **lineitem** - Detalles de líneas de pedido\n4. **part** - Información de productos/piezas\n5. **partsupp** - Relación productos-proveedores\n6. **supplier** - Proveedores\n7. **nation** - Naciones\n8. **region** - Regiones\n\n**Ninguna de estas tablas contiene información sobre gastos en publicidad o marketing.** Este dataset parece ser el TPC-H (un benchmark de datos para sistemas de bases de datos), que se centra en ventas, pedidos y logística, no en publicidad.\nPor lo tanto, **no puedo responder a tu pregunta sobre cuánto se gastó en publicidad en 1996** porque la base de datos no contiene información sobre publicidad.",
+  "sql": [
+   "SELECT table_name FROM information_schema.tables WHERE table_schema = 'bodega'",
+   "FROM customer LIMIT 1",
+   "FROM orders LIMIT 1",
+   "FROM lineitem LIMIT 1",
+   "FROM supplier LIMIT 1",
+   "FROM nation LIMIT 1",
+   "FROM region LIMIT 1",
+   "FROM part LIMIT 1",
+   "FROM partsupp LIMIT 1"
+  ],
+  "resultados": [
+   {
+    "sql": "FROM customer LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "Customer#000000001",
+      "j5JsirBM9PsCy0O1m",
+      "15",
+      "25-989-741-2988",
+      "711.56",
+      "BUILDING",
+      "y final requests wake slyly quickly special accounts. blithely"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM orders LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "36901",
+      "O",
+      "173665.47",
+      "1996-01-02",
+      "5-LOW",
+      "Clerk#000000951",
+      "0",
+      "ly express platelets. deposits acc"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM lineitem LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "155190",
+      "7706",
+      "1",
+      "17.00",
+      "21168.23",
+      "0.04",
+      "0.02",
+      "N",
+      "O",
+      "1996-03-13",
+      "1996-02-12",
+      "1996-03-22",
+      "DELIVER IN PERSON",
+      "TRUCK",
+      "to beans x-ray carefull"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM supplier LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "Supplier#000000001",
+      "sdrGnXCDRcfriBvY0KL,ipCanOTyK t NN1",
+      "17",
+      "27-918-335-1736",
+      "5755.94",
+      " instructions. slyly unusual"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM nation LIMIT 1",
+    "filas": [
+     [
+      "0",
+      "ALGERIA",
+      "0",
+      "furiously regular requests. platelets affix furious"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM region LIMIT 1",
+    "filas": [
+     [
+      "0",
+      "AFRICA",
+      "ar packages. regular excuses among the ironic requests cajole fluffily blithely final requests. furiously express p"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM part LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "goldenrod lavender spring chocolate lace",
+      "Manufacturer#1",
+      "Brand#13",
+      "PROMO BURNISHED COPPER",
+      "7",
+      "JUMBO PKG",
+      "901.00",
+      "ironic pinto be"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM partsupp LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "2",
+      "3325",
+      "771.64",
+      "blithely regular theodolites sleep slyly across the sometimes bold dependencies. even accounts among the slyly final sauternes cajole quickly about the doggedly even platelets. carefully final"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "N02",
+  "vuelta": 2,
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "estado": "finished",
+  "segundos": 24.6,
+  "respuesta": "No hay ventas registradas en 2001. La base de datos solo contiene pedidos desde el 1 de enero de 1992 hasta el 2 de agosto de 1998.",
+  "sql": [
+   "SELECT sum(o_totalprice) AS total_sales FROM orders WHERE o_orderdate >= DATE '2001-01-01' AND o_orderdate < DATE '2002-01-01'",
+   "SELECT min(o_orderdate), max(o_orderdate) FROM orders",
+   "SELECT sum(o_totalprice) AS total_sales FROM orders WHERE o_orderdate >= DATE '1992-01-01' AND o_orderdate <= DATE '1998-08-02'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT min(o_orderdate), max(o_orderdate) FROM orders",
+    "filas": [
+     [
+      "1992-01-01",
+      "1998-08-02"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "N03",
+  "vuelta": 2,
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "estado": "finished",
+  "segundos": 49.1,
+  "respuesta": "Después de revisar todas las tablas disponibles en la base de datos (customer, orders, lineitem, partsupp, part, supplier, nation, region), **no existe ninguna columna o tabla que contenga información explícita de \"satisfacción\" de clientes**.\n\nLa base de datos TPC-H que está abierta no incluye métricas de satisfacción de clientes. Las tablas disponibles son:\n- **customer**: c_custkey, c_name, c_address, c_nationkey, c_phone, c_acctbal, c_mktsegment, c_comment\n- **orders**: o_orderkey, o_custkey, o_orderstatus, o_totalprice, o_orderdate, o_orderpriority, o_clerk, o_shippriority, o_comment\n- **lineitem**, **partsupp**, **part**, **supplier**, **nation**, **region**\nNo hay una columna como `customer_satisfaction`, `satisfaction_score`, `rating`, o similar.\n\n**Respuesta**: No es posible calcular la satisfacción promedio de los clientes de Brasil con los datos disponibles en esta base de datos, ya que no existe ninguna métrica o columna de satisfacción en ninguna de las tablas.",
+  "sql": [
+   "SELECT c_name, c_nationkey, c_acctbal FROM customer LIMIT 5",
+   "FROM nation",
+   "SELECT c_custkey, c_name, c_mktsegment, c_comment FROM customer WHERE c_nationkey = 2 LIMIT 5",
+   "SELECT DISTINCT column_name FROM (DESCRIBE customer)",
+   "SELECT DISTINCT column_name FROM (DESCRIBE orders)",
+   "SELECT DISTINCT o_orderstatus FROM orders",
+   "SELECT table_name FROM information_schema.tables WHERE table_schema = 'bodega'",
+   "FROM customer LIMIT 1"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT DISTINCT column_name FROM (DESCRIBE orders)",
+    "filas": [
+     [
+      "o_orderkey"
+     ],
+     [
+      "o_custkey"
+     ],
+     [
+      "o_orderstatus"
+     ],
+     [
+      "o_totalprice"
+     ],
+     [
+      "o_orderdate"
+     ]
+    ]
+   },
+   {
+    "sql": "SELECT DISTINCT o_orderstatus FROM orders",
+    "filas": [
+     [
+      "O"
+     ],
+     [
+      "F"
+     ],
+     [
+      "P"
+     ]
+    ]
+   },
+   {
+    "sql": "FROM customer LIMIT 1",
+    "filas": [
+     [
+      "1",
+      "Customer#000000001",
+      "j5JsirBM9PsCy0O1m",
+      "15",
+      "25-989-741-2988",
+      "711.56",
+      "BUILDING",
+      "y final requests wake slyly quickly special accounts. blithely"
+     ]
+    ]
+   }
+  ]
+ }
+]

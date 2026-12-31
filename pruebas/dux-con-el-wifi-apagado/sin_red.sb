@@ -1,0 +1,8 @@
+(version 1)
+; Todo permitido menos la red. Solo queda abierta la del propio equipo, porque dux le habla
+; a su modelo por 127.0.0.1. Equivale a apagar el Wi-Fi, sin apagarlo.
+(allow default)
+(deny network*)
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))

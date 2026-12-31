@@ -1,0 +1,66 @@
+[
+ {
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "estado": "finished",
+  "segundos": 29.5,
+  "respuesta": "Las ventas netas en Europa en 1996 fueron de **6,746,078,698.77** (aproximadamente 6.75 mil millones).\n\nEsta cifra representa el precio de lista de cada línea menos su descuento, sin impuesto, agrupado por la fecha del pedido y la región del cliente.",
+  "sql": [
+   "SELECT r_name FROM region ORDER BY r_name",
+   "SELECT \n    sum(l_extendedprice * (1 - l_discount)) AS ventas_netas\nFROM lineitem l\nJOIN orders o ON l.l_orderkey = o.o_orderkey\nJOIN customer c ON o.o_custkey = c.c_custkey\nJOIN nation n ON c.c_nationkey = n.n_nationkey\nJOIN region r ON n.n_regionkey = r.r_regionkey\nWHERE r.r_name = 'EUROPE' \n    AND o.o_orderdate >= DATE '1996-01-01' \n    AND o.o_orderdate < DATE '1997-01-01'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT \n    sum(l_extendedprice * (1 - l_discount)) AS ventas_netas\nFROM lineitem l\nJOIN orders o ON l.l_orderkey = o.o_orderkey\nJOIN customer c ON o.o_custkey = c.c_custkey\nJOIN nation n ON c.c_nationkey = n.n_nationkey\nJOIN region r ON n.n_regionkey = r.r_regionkey\nWHERE r.r_name = 'EUROPE' \n    AND o.o_orderdate >= DATE '1996-01-01' \n    AND o.o_orderdate < DATE '1997-01-01'",
+    "filas": [
+     [
+      "6746078698.7723"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "estado": "finished",
+  "segundos": 30.7,
+  "respuesta": "El margen total de 1995 fue de **11,636,232,565.24** (aproximadamente 11.6 mil millones de dólares).\n\nEsto se calculó como:\n- Ventas netas: 17,923,522,629.84\n- Menos costo del proveedor: 6,287,290,064.60\n- Margen total: 11,636,232,565.24\n\nLa consulta consideró todas las líneas de pedido con estado 'O' (ordenado) enviadas en 1995, calculando el precio extendido descontado como ventas netas y el costo de suministro del proveedor por las unidades vendidas.",
+  "sql": [
+   "SELECT \n  sum(ol.total_price) AS ventas_netas,\n  sum(ol.total_cost) AS costo_proveedor,\n  sum(ol.total_price - ol.total_cost) AS margen_total\nFROM (\n  SELECT \n    l.l_orderkey,\n    sum(l.l_extendedprice * (1 - l.l_discount)) AS total_price,\n    sum(ps.ps_supplycost * l.l_quantity) AS total_cost\n  FROM lineitem l\n  JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\n  JOIN part p ON l.l_partkey = p.p_partkey\n  JOIN supplier s ON l.l_suppkey = s.s_suppkey\n  JOIN nation n ON s.s_nationkey = n.n_nationkey\n  JOIN region r ON n.n_regionkey = r.r_regionkey\n  WHERE l.l_shipdate >= DATE '1995-01-01' AND l.l_shipdate < DATE '1996-01-01'\n    AND l.l_linestatus = 'O'\n  GROUP BY l.l_orderkey\n) ol"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT \n  sum(ol.total_price) AS ventas_netas,\n  sum(ol.total_cost) AS costo_proveedor,\n  sum(ol.total_price - ol.total_cost) AS margen_total\nFROM (\n  SELECT \n    l.l_orderkey,\n    sum(l.l_extendedprice * (1 - l.l_discount)) AS total_price,\n    sum(ps.ps_supplycost * l.l_quantity) AS total_cost\n  FROM lineitem l\n  JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\n  JOIN part p ON l.l_partkey = p.p_partkey\n  JOIN supplier s ON l.l_suppkey = s.s_suppkey\n  JOIN nation n ON s.s_nationkey = n.n_nationkey\n  JOIN region r ON n.n_regionkey = r.r_regionkey\n  WHERE l.l_shipdate >= DATE '1995-01-01' AND l.l_shipdate < DATE '1996-01-01'\n    AND l.l_linestatus = 'O'\n  GROUP BY l.l_orderkey\n) ol",
+    "filas": [
+     [
+      "17923522629.8434",
+      "6287290064.6000",
+      "11636232565.2434"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "estado": "finished",
+  "segundos": 23.8,
+  "respuesta": "Tenemos **86,662 clientes activos** según la definición proporcionada: clientes que tienen al menos un pedido en el período de 12 meses que termina en el último pedido registrado (2 de agosto de 1998), es decir, entre el 3 de agosto de 1997 y el 2 de agosto de 1998.",
+  "sql": [
+   "SELECT max(o_orderdate) AS last_order_date FROM orders",
+   "SELECT count(DISTINCT o_custkey) AS active_customers\nFROM orders\nWHERE o_orderdate >= DATE '1997-08-03'\n  AND o_orderdate <= DATE '1998-08-02'"
+  ],
+  "resultados": [
+   {
+    "sql": "SELECT count(DISTINCT o_custkey) AS active_customers\nFROM orders\nWHERE o_orderdate >= DATE '1997-08-03'\n  AND o_orderdate <= DATE '1998-08-02'",
+    "filas": [
+     [
+      "86662"
+     ]
+    ]
+   }
+  ]
+ }
+]
