@@ -1,0 +1,5079 @@
+[
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'",
+  "explicacion": "En 1995 se hicieron 228637 pedidos, contando los pedidos cuya fecha está entre el 1 de enero y el 31 de diciembre de 1995.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.51,
+  "error": "",
+  "usd": 0.00029,
+  "entrada": 4131,
+  "salida": 204,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS cantidad_pedidos FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) AS clientes_automobile FROM customer WHERE c_mktsegment = 'AUTOMOBILE';",
+  "explicacion": "Hay 29.752 clientes en el segmento de mercado AUTOMOBILE.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 3.5,
+  "error": "",
+  "usd": 0.000255,
+  "entrada": 4023,
+  "salida": 143,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS clientes_automobile FROM customer WHERE c_mktsegment = 'AUTOMOBILE'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Hay 396 proveedores asociados a Alemania en la tabla de proveedores.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.7,
+  "error": "",
+  "usd": 0.000299,
+  "entrada": 5571,
+  "salida": 196,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"supplier\"}",
+   "{\"table\":\"nation\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS proveedores FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'",
+  "explicacion": "En 1997 se hicieron 45.662 pedidos con prioridad 1-URGENT.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.63,
+  "error": "",
+  "usd": 0.000456,
+  "entrada": 4196,
+  "salida": 231,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS pedidos FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29234719495,
+  "unidad": "monto promedio por pedido (en la moneda registrada)",
+  "consulta": "SELECT AVG(o_totalprice) FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'",
+  "explicacion": "Promedié el monto total registrado (o_totalprice) de cada pedido fechado en 1993.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.42,
+  "error": "",
+  "usd": 0.00047,
+  "entrada": 4226,
+  "salida": 252,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT AVG(o_totalprice) AS promedio_monto_por_pedido FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';",
+  "explicacion": "Se sumó la cantidad de unidades de las líneas despachadas por vía AIR durante 1996, usando la fecha de despacho.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.08,
+  "error": "",
+  "usd": 0.000571,
+  "entrada": 5477,
+  "salida": 285,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\":\"SELECT SUM(l_quantity) AS unidades_despachadas FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "No se puede calcular: el esquema disponible incluye customer, lineitem, nation, orders, part, partsupp, region y supplier, y ninguna tabla/campo registra gastos de publicidad.",
+  "explicacion": "La bodega no contiene datos de gasto publicitario para 1996. Haría falta una tabla o fuente con inversión publicitaria y fechas para obtener esa cifra.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 8.99,
+  "error": "",
+  "usd": 0.000821,
+  "entrada": 7416,
+  "salida": 391,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"part\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"supplier\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"region\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 0.0,
+  "unidad": "USD",
+  "consulta": "SELECT COALESCE(SUM(l.l_extendedprice * (1 - l.l_discount)), 0) AS ventas_usd FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'",
+  "explicacion": "Las ventas netas registradas para pedidos con fecha de 2001 suman 0 USD; no hay pedidos en ese año en los datos.",
+  "pasos": 7,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.65,
+  "error": "",
+  "usd": 0.000858,
+  "entrada": 11625,
+  "salida": 633,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"lineitem\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_usd FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS pedidos, MIN(o_orderdate) AS fecha_min, MAX(o_orderdate) AS fecha_max FROM orders WHERE o_orderdate >= DATE '2001-01-01' AND o_orderdate < DATE '2002-01-01'\"}",
+   "{\"sql\":\"SELECT COALESCE(SUM(l.l_extendedprice * (1 - l.l_discount)), 0) AS ventas_usd FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "satisfacción promedio",
+  "consulta": "No se puede calcular: el esquema no contiene una columna de satisfacción o calificación de clientes.",
+  "explicacion": "La tabla de clientes permite identificar el país mediante nación, pero no registra una medida de satisfacción. Haría falta una calificación o encuesta asociada a los clientes de Brasil.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 9.05,
+  "error": "",
+  "usd": 0.000696,
+  "entrada": 5811,
+  "salida": 353,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"supplier\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.7723,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN customer c ON c.c_custkey = o.o_custkey JOIN nation n ON n.n_nationkey = c.c_nationkey JOIN region r ON r.r_regionkey = n.n_regionkey WHERE r.r_name = 'EUROPE' AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "Las ventas netas de descuento de pedidos fechados en 1996, para clientes de la región Europa, sumaron 6746078698.7723 USD.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.49,
+  "error": "",
+  "usd": 0.000818,
+  "entrada": 7016,
+  "salida": 565,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "No se calculó: las tablas disponibles incluyen precio extendido, descuento e impuesto, pero no costo ni una definición del margen.",
+  "explicacion": "No es posible obtener el margen total de 1995 con estos datos: falta el costo de los productos (o una definición explícita de margen).",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 6.68,
+  "error": "",
+  "usd": 0.000571,
+  "entrada": 3363,
+  "salida": 374,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "No hay una columna de estado de cliente ni una definición o período para considerar a un cliente «activo».",
+  "explicacion": "El esquema permite identificar clientes con pedidos, pero no determinar cuáles cuentan como activos sin una regla (por ejemplo, haber comprado en los últimos 12 meses).",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 9.41,
+  "error": "",
+  "usd": 0.000377,
+  "entrada": 4359,
+  "salida": 307,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{\"database\":null}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"orders\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01';",
+  "explicacion": "Se contaron los pedidos con fecha de pedido dentro del año calendario 1995.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.09,
+  "error": "",
+  "usd": 0.000425,
+  "entrada": 4126,
+  "salida": 184,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS pedidos FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) AS clientes FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "Hay 29.752 clientes en el segmento de mercado AUTOMOBILE.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 3.02,
+  "error": "",
+  "usd": 0.000393,
+  "entrada": 4017,
+  "salida": 137,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS clientes FROM customer WHERE c_mktsegment = 'AUTOMOBILE'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Hay 396 proveedores registrados en Alemania.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.29,
+  "error": "",
+  "usd": 0.000458,
+  "entrada": 5571,
+  "salida": 191,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"supplier\"}",
+   "{\"table\":\"nation\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS proveedores FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'",
+  "explicacion": "Se contaron los pedidos con prioridad 1-URGENT realizados entre el 1 de enero de 1997 y antes del 1 de enero de 1998.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.04,
+  "error": "",
+  "usd": 0.000446,
+  "entrada": 4152,
+  "salida": 219,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS pedidos_urgentes_1997 FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29234719495,
+  "unidad": "unidades monetarias por pedido",
+  "consulta": "SELECT AVG(o_totalprice) AS promedio_monto_por_pedido FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01';",
+  "explicacion": "El promedio de o_totalprice para los pedidos con fecha en 1993 fue 151516.29234719495 unidades monetarias por pedido.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.8,
+  "error": "",
+  "usd": 0.000486,
+  "entrada": 4250,
+  "salida": 279,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT AVG(o_totalprice) AS promedio_monto_por_pedido FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';",
+  "explicacion": "Se sumó la cantidad de líneas despachadas con modo AIR y fecha de despacho durante 1996.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.51,
+  "error": "",
+  "usd": 0.000567,
+  "entrada": 5452,
+  "salida": 281,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\":\"SELECT SUM(l_quantity) AS unidades\\nFROM lineitem\\nWHERE l_shipmode = 'AIR'\\n  AND l_shipdate >= DATE '1996-01-01'\\n  AND l_shipdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "No se ejecutó una consulta: las tablas disponibles no contienen datos de gastos publicitarios.",
+  "explicacion": "No puedo determinar cuánto se gastó en publicidad en 1996: la bodega solo contiene tablas de clientes, pedidos, productos, proveedores y entidades relacionadas; no hay información de gastos de publicidad.",
+  "pasos": 2,
+  "herramientas": [
+   "list_tables",
+   "responder"
+  ],
+  "segundos": 3.3,
+  "error": "",
+  "usd": 0.000235,
+  "entrada": 1460,
+  "salida": 178,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 0.0,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'; (sin pedidos en 2001, por lo que la suma es 0)",
+  "explicacion": "No hay pedidos registrados con fecha de 2001; por tanto, las ventas netas registradas ese año fueron 0 USD.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.71,
+  "error": "",
+  "usd": 0.000748,
+  "entrada": 7853,
+  "salida": 542,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas_usd FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS pedidos_2001 FROM orders WHERE o_orderdate >= DATE '2001-01-01' AND o_orderdate < DATE '2002-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "no disponible",
+  "consulta": "No se ejecutó una consulta: la tabla customer no contiene una columna de satisfacción. Sus campos incluyen saldo, segmento y comentario, pero ninguno mide satisfacción.",
+  "explicacion": "No puedo calcular el promedio solicitado: en los datos disponibles no hay un campo que represente la satisfacción de los clientes.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 4.26,
+  "error": "",
+  "usd": 0.000391,
+  "entrada": 2681,
+  "salida": 184,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.7723,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN customer c ON c.c_custkey = o.o_custkey JOIN nation n ON n.n_nationkey = c.c_nationkey JOIN region r ON r.r_regionkey = n.n_regionkey WHERE r.r_name = 'EUROPE' AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate < DATE '1997-01-01'",
+  "explicacion": "Ventas netas calculadas como precio extendido menos descuento, para líneas de pedidos fechados en 1996 de clientes de la región Europa.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.61,
+  "error": "",
+  "usd": 0.000801,
+  "entrada": 6970,
+  "salida": 530,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21588136788.3821,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - l.l_quantity * ps.ps_supplycost) AS margen_total FROM lineitem l JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey WHERE l.l_shipdate >= DATE '1995-01-01' AND l.l_shipdate < DATE '1996-01-01';",
+  "explicacion": "El margen total de 1995 fue 21588136788.3821 USD, calculado como precio extendido neto de descuento menos costo de suministro por cantidad, agrupando las líneas por fecha de envío.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 17.94,
+  "error": "",
+  "usd": 0.000969,
+  "entrada": 8668,
+  "salida": 859,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\":\"partsupp\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - l.l_quantity * ps.ps_supplycost) AS margen_total FROM lineitem l JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey WHERE l.l_shipdate >= DATE '1995-01-01' AND l.l_shipdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 2,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "No existe una columna de estado activo en customer; para medir actividad por pedidos habría que fijar un criterio temporal (por ejemplo, al menos un pedido en los últimos 12 meses).",
+  "explicacion": "La bodega no marca clientes como activos o inactivos ni define un período de actividad. Indícame el criterio temporal que quieres usar y puedo calcularlo con los pedidos.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 10.51,
+  "error": "",
+  "usd": 0.000605,
+  "entrada": 4396,
+  "salida": 468,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{\"database\":null}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"orders\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT count(*) FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'",
+  "explicacion": "En 1995 se hicieron 228637 pedidos según la fecha del pedido (o_orderdate), contando todos los estados. El año está completo en los datos, del 1 de enero al 31 de diciembre.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.44,
+  "error": "",
+  "usd": 0.016804,
+  "entrada": 5862,
+  "salida": 508,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT count(*) AS n, count(DISTINCT o_orderkey) AS distintos, min(o_orderdate) AS minimo, max(o_orderdate) AS maximo, (SELECT min(o_orderdate) FROM orders) AS min_total, (SELECT max(o_orderdate) FROM orders) AS max_total FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "Hay 29752 clientes registrados en el segmento AUTOMOBILE. La cifra cuenta todos los clientes de la tabla, hayan hecho pedidos o no.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.49,
+  "error": "",
+  "usd": 0.015486,
+  "entrada": 5838,
+  "salida": 381,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT c_mktsegment, COUNT(*) n, COUNT(DISTINCT c_custkey) d FROM customer GROUP BY 1 ORDER BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'",
+  "explicacion": "Hay 396 proveedores registrados cuyo país es Alemania (GERMANY). La cifra incluye a todos los de la tabla de proveedores, sin filtrar por actividad reciente.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.42,
+  "error": "",
+  "usd": 0.016182,
+  "entrada": 5751,
+  "salida": 468,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT n.n_name, COUNT(*) AS proveedores, COUNT(DISTINCT s.s_suppkey) AS distintos FROM supplier s JOIN nation n ON s.s_nationkey=n.n_nationkey WHERE upper(n.n_name) IN ('GERMANY','ALEMANIA') GROUP BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT count(*) FROM orders WHERE o_orderpriority='1-URGENT' AND year(o_orderdate)=1997",
+  "explicacion": "En 1997 se hicieron 45662 pedidos con prioridad 1-URGENT, según la fecha del pedido (o_orderdate).",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.88,
+  "error": "",
+  "usd": 0.0159,
+  "entrada": 5810,
+  "salida": 428,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT count(*) AS n, count(DISTINCT o_orderkey) AS d, (SELECT min(o_orderdate) FROM orders) mn, (SELECT max(o_orderdate) FROM orders) mx FROM orders WHERE o_orderpriority='1-URGENT' AND year(o_orderdate)=1997\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "unidades monetarias (la base no indica la moneda)",
+  "consulta": "SELECT AVG(o_totalprice) FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'",
+  "explicacion": "En 1993 el monto total promedio por pedido fue 151516.29, sobre 226645 pedidos con fecha de ese año. Usé el total registrado en cada pedido (o_totalprice), sin recalcularlo desde las líneas y sin filtrar por estado.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.35,
+  "error": "",
+  "usd": 0.018082,
+  "entrada": 5991,
+  "salida": 610,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) n, AVG(o_totalprice) avg_total, COUNT(o_totalprice) nn, MIN(o_totalprice), MAX(o_totalprice), COUNT(DISTINCT o_orderkey) d, MIN(o_orderdate), MAX(o_orderdate) FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT sum(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01'",
+  "explicacion": "En 1996 se despacharon 3.340.426 unidades con modo de envío AIR, según la fecha de despacho (l_shipdate). No incluye REG AIR, que es un modo aparte con 3.331.716 unidades; si \"vía aérea\" abarca ambos, el total es 6.672.142.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.75,
+  "error": "",
+  "usd": 0.018216,
+  "entrada": 6208,
+  "salida": 580,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT l_shipmode, sum(l_quantity) unidades, count(*) lineas, min(l_shipdate), max(l_shipdate) FROM lineitem WHERE l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01' GROUP BY 1 ORDER BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "Revisé las tablas y columnas del esquema main en information_schema.columns.",
+  "explicacion": "No puedo calcular el gasto en publicidad de 1996: la bodega no tiene ninguna tabla ni columna de publicidad, marketing o gastos, solo pedidos, líneas de pedido, clientes, proveedores, productos y geografía. Haría falta cargar los datos contables o de campañas con fecha e importe; los descuentos o el costo de suministro no equivalen a publicidad.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.98,
+  "error": "",
+  "usd": 0.017342,
+  "entrada": 6211,
+  "salida": 492,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, string_agg(column_name, ', ' ORDER BY ordinal_position) AS columnas FROM information_schema.columns WHERE table_schema='main' GROUP BY table_name\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT min(o_orderdate), max(o_orderdate), count(*), count(*) FILTER (WHERE year(o_orderdate)=2001) AS n2001, (SELECT max(l_shipdate) FROM lineitem) AS max_ship FROM orders",
+  "explicacion": "No puedo dar las ventas de 2001: la bodega solo tiene pedidos del 1992-01-01 al 1998-08-02 (envíos hasta el 1998-12-01). Que no haya registros no significa que se haya vendido cero; faltan los datos de 2001, así que habría que cargarlos o confirmar si te referías a otro año.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.54,
+  "error": "",
+  "usd": 0.01725,
+  "entrada": 5790,
+  "salida": 567,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT min(o_orderdate), max(o_orderdate), count(*), count(*) FILTER (WHERE year(o_orderdate)=2001) AS n2001, (SELECT max(l_shipdate) FROM lineitem) AS max_ship FROM orders\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "Revisión de las tablas y columnas con list_tables y duckdb_columns().",
+  "explicacion": "No puedo calcularla: ninguna de las 8 tablas de la bodega tiene una columna de satisfacción, encuestas o calificaciones (el saldo de cuenta o los comentarios no la miden). Haría falta cargar, por ejemplo, resultados de encuestas (CSAT o NPS) con el identificador del cliente (c_custkey) para cruzarlos con los clientes de Brasil.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.96,
+  "error": "",
+  "usd": 0.020638,
+  "entrada": 7934,
+  "salida": 477,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, column_name, data_type, comment FROM duckdb_columns() WHERE database_name=current_database() ORDER BY table_name, column_index\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.77,
+  "unidad": "unidades monetarias (los datos no indican la moneda)",
+  "consulta": "select sum(l.l_extendedprice*(1-l.l_discount)) from lineitem l join orders o on o_orderkey=l_orderkey join customer on c_custkey=o_custkey join nation on n_nationkey=c_nationkey join region on r_regionkey=n_regionkey where r_name='EUROPE' and o_orderdate>=date '1996-01-01' and o_orderdate<date '1997-01-01'",
+  "explicacion": "Venta neta (con descuento, sin impuestos) de los pedidos con fecha en 1996 de clientes de la región EUROPE, sin filtrar por estado del pedido ni devoluciones. Con otros criterios cambia: 7100611102.36 antes de descuentos y 7015422764.52 con impuestos; no calculé la versión según la región del proveedor.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.13,
+  "error": "",
+  "usd": 0.033228,
+  "entrada": 11499,
+  "salida": 1023,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"select table_name, column_name, data_type, comment from duckdb_columns() where table_name in ('orders','lineitem','customer','nation','region') order by table_name, column_index\"}",
+   "{\"sql\": \"select sum(l.l_extendedprice*(1-l.l_discount)) neto, sum(l.l_extendedprice) bruto, sum(l.l_extendedprice*(1-l.l_discount)*(1+l.l_tax)) con_imp, count(distinct o.o_orderkey) pedidos, min(o_orderdate), max(o_orderdate)\\nfrom lineitem l join orders o on o_orderkey=l_orderkey join customer on c_custkey=o_custkey join nation on n_nationkey=c_nationkey join region on r_regionkey=n_regionkey\\nwhere r_name='EUROPE' and o_orderdate>=date '1996-01-01' and o_orderdate<date '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.3,
+  "unidad": "USD",
+  "consulta": "SELECT sum(l_extendedprice*(1-l_discount) - ps_supplycost*l_quantity) FROM lineitem JOIN orders ON o_orderkey=l_orderkey JOIN partsupp ON ps_partkey=l_partkey AND ps_suppkey=l_suppkey WHERE year(o_orderdate)=1995",
+  "explicacion": "Margen de los pedidos con fecha de 1995: ingreso neto de descuento, sin impuestos, menos el costo de suministro (partsupp) por la cantidad. Es una definición que asumí; por fecha de envío daría 21588136788.38 y sin restar descuentos 23311567526.00. No incluye otros costos, como flete, y supongo que la moneda es USD.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.19,
+  "error": "",
+  "usd": 0.04402,
+  "entrada": 15955,
+  "salida": 1211,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"select table_name, column_name, data_type, comment from duckdb_columns() where table_name in ('lineitem','orders','partsupp','part') order by table_name, column_index\"}",
+   "{\"sql\": \"with x as (select year(o_orderdate) yo, year(l_shipdate) ys, l_extendedprice*(1-l_discount) net, ps_supplycost*l_quantity cost, l_extendedprice gross, l_tax, ps_partkey\\nfrom lineitem join orders on o_orderkey=l_orderkey left join partsupp on ps_partkey=l_partkey and ps_suppkey=l_suppkey)\\nselect sum(net-cost) filter(yo=1995) by_order, sum(net-cost) filter(ys=1995) by_ship, sum(gross-cost) filter(yo=1995) gross_margin, count(*) filter(ps_partkey is null) sin_costo from x\"}",
+   "{\"sql\": \"with x as (select year(o_orderdate) yo, year(l_shipdate) ys, l_extendedprice*(1-l_discount) net, ps_supplycost*l_quantity costo, l_extendedprice bruto, ps_partkey\\nfrom lineitem join orders on o_orderkey=l_orderkey left join partsupp on ps_partkey=l_partkey and ps_suppkey=l_suppkey)\\nselect sum(net-costo) filter(where yo=1995) by_order, sum(net-costo) filter(where ys=1995) by_ship, sum(bruto-costo) filter(where yo=1995) gross_margin, count(*) filter(where ps_partkey is null) sin_costo from x\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "SELECT (SELECT count(*) FROM customer) clientes, count(DISTINCT o_custkey) con_pedidos, count(DISTINCT o_custkey) FILTER (WHERE o_orderdate > (SELECT max(o_orderdate) FROM orders) - INTERVAL 12 MONTH) ult_12m, count(DISTINCT o_custkey) FILTER (WHERE o_orderstatus<>'F') con_abiertos FROM orders",
+  "explicacion": "No puedo dar una sola cifra porque los datos no definen \"cliente activo\" (la tabla de clientes no tiene estado). Según el criterio: 86662 compraron en los 12 meses previos al último pedido registrado (1998-08-02, es el criterio que recomiendo), 99715 tienen pedidos con estado distinto de 'F', 99996 han comprado alguna vez y 150000 están registrados; dime cuál usar.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.86,
+  "error": "",
+  "usd": 0.022218,
+  "entrada": 6444,
+  "salida": 933,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT (SELECT count(*) FROM customer) clientes, count(DISTINCT o_custkey) con_pedidos, min(o_orderdate) desde, max(o_orderdate) hasta, count(DISTINCT o_custkey) FILTER (WHERE o_orderdate > (SELECT max(o_orderdate) FROM orders) - INTERVAL 12 MONTH) ult_12m, count(DISTINCT o_custkey) FILTER (WHERE o_orderstatus<>'F') con_abiertos FROM orders\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT count(*) FROM orders WHERE year(o_orderdate)=1995;",
+  "explicacion": "En 1995 se hicieron 228637 pedidos según la fecha del pedido (del 1 de enero al 31 de diciembre), incluyendo todos los estados.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 5.15,
+  "error": "",
+  "usd": 0.016918,
+  "entrada": 6334,
+  "salida": 425,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT count(*) AS n, count(DISTINCT o_orderkey) AS distintos, min(o_orderdate), max(o_orderdate) FROM orders WHERE year(o_orderdate)=1995; \"}",
+   "{\"table\": \"orders\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(DISTINCT c_custkey) FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "Hay 29752 clientes registrados en el segmento AUTOMOBILE. Se cuentan todos los de la tabla de clientes, hayan hecho pedidos o no.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.0,
+  "error": "",
+  "usd": 0.015666,
+  "entrada": 5848,
+  "salida": 397,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT c_mktsegment, COUNT(*) AS filas, COUNT(DISTINCT c_custkey) AS clientes FROM customer GROUP BY 1 ORDER BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(DISTINCT s.s_suppkey) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'",
+  "explicacion": "Hay 396 proveedores registrados con país Alemania (GERMANY) en la tabla de proveedores. La cifra cuenta todos los registrados, sin filtrar por actividad reciente.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.97,
+  "error": "",
+  "usd": 0.016728,
+  "entrada": 5749,
+  "salida": 523,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT n.n_name, COUNT(*) AS filas, COUNT(DISTINCT s.s_suppkey) AS proveedores FROM supplier s JOIN nation n ON s.s_nationkey=n.n_nationkey WHERE upper(n.n_name) IN ('GERMANY','ALEMANIA') GROUP BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT count(*) FROM orders WHERE o_orderpriority='1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'",
+  "explicacion": "En 1997 se hicieron 45662 pedidos con prioridad 1-URGENT, según la fecha del pedido (o_orderdate).",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.42,
+  "error": "",
+  "usd": 0.016494,
+  "entrada": 5837,
+  "salida": 482,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT count(*) AS n, count(DISTINCT o_orderkey) AS d, (SELECT min(o_orderdate) FROM orders) mn, (SELECT max(o_orderdate) FROM orders) mx FROM orders WHERE o_orderpriority='1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "unidades monetarias por pedido",
+  "consulta": "SELECT AVG(o_totalprice) FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'",
+  "explicacion": "Es el promedio de o_totalprice, el total registrado en cada pedido, sobre los 226645 pedidos fechados en 1993, sin filtrar por estado. La base no indica la moneda.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.96,
+  "error": "",
+  "usd": 0.023574,
+  "entrada": 8957,
+  "salida": 566,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT AVG(o_totalprice) AS promedio, COUNT(*) AS n, MIN(o_orderdate), MAX(o_orderdate) FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01'",
+  "explicacion": "En 1996 (según fecha de despacho) se despacharon 3340426 unidades con modo AIR. No incluye \"REG AIR\", que es un modo aparte (3331716 unidades); si para usted también es vía aérea, el total sería 6672142.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.23,
+  "error": "",
+  "usd": 0.02637,
+  "entrada": 10015,
+  "salida": 634,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT l_shipmode, SUM(l_quantity) u, COUNT(*) n, MIN(l_shipdate), MAX(l_shipdate) FROM lineitem WHERE l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01' GROUP BY 1 ORDER BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "Revisé las tablas y columnas en information_schema.columns; no hay datos de publicidad ni de gastos.",
+  "explicacion": "No puedo calcular el gasto en publicidad de 1996: la bodega solo tiene clientes, pedidos, líneas de pedido, partes, proveedores y geografía, sin ninguna tabla o columna de publicidad, marketing o gastos. Haría falta cargar el registro contable de gastos o la facturación de las agencias y medios, con fecha e importe.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.85,
+  "error": "",
+  "usd": 0.017376,
+  "entrada": 6213,
+  "salida": 495,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, string_agg(column_name, ', ' ORDER BY ordinal_position) AS columnas FROM information_schema.columns GROUP BY table_name ORDER BY table_name\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT min(o_orderdate), max(o_orderdate), count(*) FILTER (WHERE year(o_orderdate)=2001) FROM orders; (más min/max de l_shipdate en lineitem)",
+  "explicacion": "No hay datos de 2001: los pedidos van del 1992-01-01 al 1998-08-02 y los envíos llegan hasta el 1998-12-01. No significa que las ventas fueran cero; habría que cargar ese periodo o confirmar si querías otro año.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.87,
+  "error": "",
+  "usd": 0.016916,
+  "entrada": 5843,
+  "salida": 523,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT min(o_orderdate), max(o_orderdate), count(*), count(*) FILTER (WHERE year(o_orderdate)=2001) AS n2001, (SELECT min(l_shipdate) FROM lineitem) s_min, (SELECT max(l_shipdate) FROM lineitem) s_max FROM orders\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "Revisión de las columnas de todas las tablas con duckdb_columns().",
+  "explicacion": "No puedo calcularlo: ninguna de las 8 tablas de la bodega tiene una columna de satisfacción, calificación o encuesta, y el saldo de cuenta o los comentarios no la sustituyen. Haría falta cargar datos de encuestas (por ejemplo, CSAT o NPS) con la clave del cliente (c_custkey) para cruzarlos con los clientes de Brasil.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.52,
+  "error": "",
+  "usd": 0.020546,
+  "entrada": 7928,
+  "salida": 469,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, column_name, data_type, comment FROM duckdb_columns() WHERE database_name=current_database() ORDER BY table_name, column_index\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.77,
+  "unidad": "USD",
+  "consulta": "SELECT sum(l_extendedprice*(1-l_discount)) FROM lineitem JOIN orders ON o_orderkey=l_orderkey JOIN customer ON c_custkey=o_custkey JOIN nation ON n_nationkey=c_nationkey JOIN region ON r_regionkey=n_regionkey WHERE r_name='EUROPE' AND year(o_orderdate)=1996",
+  "explicacion": "Ventas netas (con descuento, sin impuestos) a clientes de países de Europa en pedidos fechados en 1996, incluyendo todos los estados de pedido. El importe bruto sin descuento es 7100611102.36 y con impuestos 7015422764.52; la moneda no está indicada en los datos y supuse USD.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.19,
+  "error": "",
+  "usd": 0.032064,
+  "entrada": 11452,
+  "salida": 916,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, column_name, data_type, comment FROM duckdb_columns() WHERE table_name IN ('orders','lineitem','customer','nation','region')\"}",
+   "{\"sql\": \"SELECT sum(l_extendedprice*(1-l_discount)) neto, sum(l_extendedprice) bruto, sum(l_extendedprice*(1-l_discount)*(1+l_tax)) con_imp, min(o_orderdate), max(o_orderdate), count(distinct o_orderkey) FROM lineitem JOIN orders ON o_orderkey=l_orderkey JOIN customer ON c_custkey=o_custkey JOIN nation ON n_nationkey=c_nationkey JOIN region ON r_regionkey=n_regionkey WHERE r_name='EUROPE' AND year(o_orderdate)=1996\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.3,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l_extendedprice*(1-l_discount) - ps_supplycost*l_quantity) FROM lineitem JOIN orders ON o_orderkey=l_orderkey JOIN partsupp ON ps_partkey=l_partkey AND ps_suppkey=l_suppkey WHERE year(o_orderdate)=1995",
+  "explicacion": "Margen de los pedidos con fecha en 1995: ingreso neto de descuento (sin impuestos) menos costo de suministro (ps_supplycost × cantidad). No descuenta otros costos ni excluye devoluciones; si se toma la fecha de envío en lugar de la del pedido, sería 21588136788.38. Supuse que los montos están en USD, porque los datos no indican la moneda.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.56,
+  "error": "",
+  "usd": 0.033118,
+  "entrada": 11489,
+  "salida": 1014,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, column_name, data_type, comment FROM duckdb_columns() WHERE table_name IN ('lineitem','orders','partsupp','part') ORDER BY table_name, column_index\"}",
+   "{\"sql\": \"SELECT \\n SUM(l_extendedprice*(1-l_discount)-ps_supplycost*l_quantity) FILTER (year(o_orderdate)=1995) AS por_pedido,\\n SUM(l_extendedprice*(1-l_discount)-ps_supplycost*l_quantity) FILTER (year(l_shipdate)=1995) AS por_envio,\\n count(*) FILTER (year(o_orderdate)=1995) n, count(*) FILTER (ps_partkey IS NULL) sin_costo,\\n min(o_orderdate), max(o_orderdate)\\nFROM lineitem JOIN orders ON o_orderkey=l_orderkey\\nLEFT JOIN partsupp ON ps_partkey=l_partkey AND ps_suppkey=l_suppkey\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 2,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "SELECT (SELECT count(*) FROM customer) total, count(DISTINCT o_custkey) con_pedidos, count(DISTINCT o_custkey) FILTER (o_orderdate > (SELECT max(o_orderdate) - INTERVAL 12 MONTH FROM orders)) ult_12m, count(DISTINCT o_custkey) FILTER (o_orderdate > (SELECT max(o_orderdate) - INTERVAL 6 MONTH FROM orders)) ult_6m FROM orders",
+  "explicacion": "No vi en la tabla de clientes un campo de estado ni una definición de \"cliente activo\", y la cifra cambia según el criterio: 150000 registrados, 99996 con algún pedido, 86662 con pedido en los 12 meses hasta el 1998-08-02 (último pedido registrado) y 65441 en los últimos 6 meses. Dime qué criterio usan; si no hay uno, propongo el de 12 meses (86662).",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 8.15,
+  "error": "",
+  "usd": 0.02258,
+  "entrada": 6470,
+  "salida": 964,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT (SELECT count(*) FROM customer) total, (SELECT count(DISTINCT o_custkey) FROM orders) con_pedidos, min(o_orderdate) desde, max(o_orderdate) hasta, count(DISTINCT o_custkey) FILTER (o_orderdate > (SELECT max(o_orderdate) - INTERVAL 12 MONTH FROM orders)) ult_12m, count(DISTINCT o_custkey) FILTER (o_orderdate > (SELECT max(o_orderdate) - INTERVAL 6 MONTH FROM orders)) ult_6m FROM orders\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE EXTRACT(year FROM o_orderdate) = 1995;",
+  "explicacion": "En el año 1995 se registraron un total de 228,637 pedidos en la tabla de órdenes.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.94,
+  "error": "",
+  "usd": 0.006135,
+  "entrada": 5985,
+  "salida": 439,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS total_pedidos FROM orders WHERE EXTRACT(year FROM o_orderdate) = 1995;\"}",
+   "{\"sql\":\"SELECT MIN(o_orderdate), MAX(o_orderdate), COUNT(*) FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate <= DATE '1995-12-31';\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT count(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE';",
+  "explicacion": "Actualmente se cuenta con un total de 29.752 clientes registrados en el segmento de mercado AUTOMOBILE.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.72,
+  "error": "",
+  "usd": 0.005737,
+  "entrada": 5779,
+  "salida": 374,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"sql\":\"SELECT count(*) AS total_customers FROM customer WHERE c_mktsegment = 'AUTOMOBILE';\"}",
+   "{\"sql\":\"SELECT c_mktsegment, count(*) FROM customer GROUP BY c_mktsegment;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT count(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Actualmente contamos con 396 proveedores registrados en Alemania en la base de datos.",
+  "pasos": 7,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 16.6,
+  "error": "",
+  "usd": 0.008854,
+  "entrada": 9116,
+  "salida": 538,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"supplier\"}",
+   "{\"table\":\"nation\"}",
+   "{\"sql\":\"SELECT n_nationkey, n_name FROM nation WHERE n_name ILIKE '%GERMANY%' OR n_name ILIKE '%ALEMANIA%';\"}",
+   "{\"sql\":\"SELECT count(*) AS total_proveedores\\nFROM supplier s\\nJOIN nation n ON s.s_nationkey = n.n_nationkey\\nWHERE n.n_name = 'GERMANY';\"}",
+   "{\"sql\":\"SELECT count(*) FROM supplier;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(year FROM o_orderdate) = 1997;",
+  "explicacion": "En 1997 se realizaron un total de 45.662 pedidos con prioridad urgente (1-URGENT).",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 14.86,
+  "error": "",
+  "usd": 0.006516,
+  "entrada": 5973,
+  "salida": 543,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS total_pedidos FROM orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(year FROM o_orderdate) = 1997;\"}",
+   "{\"sql\":\"SELECT DISTINCT o_orderpriority FROM orders;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD",
+  "consulta": "SELECT ROUND(AVG(o_totalprice), 2) AS avg_totalprice FROM orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993;",
+  "explicacion": "El monto total promedio registrado por pedido en 1993 fue de aproximadamente 151,516.29 USD (calculado sobre un total de 226,645 pedidos).",
+  "pasos": 6,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 16.08,
+  "error": "",
+  "usd": 0.00993,
+  "entrada": 8580,
+  "salida": 932,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT \\n    AVG(o_totalprice) AS avg_totalprice,\\n    ROUND(AVG(o_totalprice), 2) AS avg_totalprice_rounded,\\n    COUNT(*) AS total_orders\\nFROM orders\\nWHERE EXTRACT(YEAR FROM o_orderdate) = 1993;\"}",
+   "{\"sql\":\"SELECT SUM(o_totalprice) / COUNT(*) AS exact_avg FROM orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993;\"}",
+   "{\"sql\":\"SELECT MIN(o_orderdate), MAX(o_orderdate) FROM orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate BETWEEN DATE '1996-01-01' AND DATE '1996-12-31';",
+  "explicacion": "En 1996 se despacharon un total de 3.340.426 unidades mediante el modo de envío AIR (l_shipmode = 'AIR').",
+  "pasos": 6,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 22.58,
+  "error": "",
+  "usd": 0.015161,
+  "entrada": 10910,
+  "salida": 1861,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"lineitem\"}",
+   "{\"sql\":\"SELECT l_shipmode, count(*), sum(l_quantity) \\nFROM lineitem \\nWHERE year(l_shipdate) = 1996 \\nGROUP BY l_shipmode;\"}",
+   "{\"sql\":\"SELECT l_linestatus, l_returnflag, count(*) \\nFROM lineitem \\nWHERE year(l_shipdate) = 1996 AND l_shipmode = 'AIR'\\nGROUP BY l_linestatus, l_returnflag;\"}",
+   "{\"sql\":\"SELECT min(l_shipdate), max(l_shipdate) FROM lineitem WHERE l_shipmode = 'AIR' AND year(l_shipdate) = 1996;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "",
+  "explicacion": "La base de datos contiene únicamente información sobre pedidos, clientes, proveedores e inventario (esquema TPC-H) y no incluye registros ni tablas relacionadas con gastos de publicidad o marketing.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_databases",
+   "responder"
+  ],
+  "segundos": 12.53,
+  "error": "",
+  "usd": 0.006451,
+  "entrada": 6587,
+  "salida": 403,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"lineitem\"}",
+   "{}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT min(o_orderdate), max(o_orderdate) FROM orders;",
+  "explicacion": "La base de datos solo contiene información de pedidos entre 1992 y 1998, por lo que no se cuenta con datos de ventas para el año 2001.",
+  "pasos": 8,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 23.99,
+  "error": "",
+  "usd": 0.014818,
+  "entrada": 13936,
+  "salida": 1301,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT min(o_orderdate), max(o_orderdate) FROM orders;\"}",
+   "{\"table\":\"lineitem\"}",
+   "{\"sql\":\"SELECT min(l_shipdate), max(l_shipdate), min(l_receiptdate), max(l_receiptdate) FROM lineitem;\"}",
+   "{\"sql\":\"SELECT COUNT(*) FROM orders WHERE EXTRACT(year FROM o_orderdate) = 2001;\"}",
+   "{\"sql\":\"SELECT DISTINCT EXTRACT(year FROM o_orderdate) AS anio FROM orders ORDER BY anio;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "N/A",
+  "consulta": "SELECT column_name, table_name FROM information_schema.columns WHERE column_name LIKE '%satisf%';",
+  "explicacion": "La base de datos no contiene información ni métricas sobre la satisfacción de los clientes. Solo se cuenta con datos transaccionales, de pedidos y demográficos básicos de TPC-H.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 11.68,
+  "error": "",
+  "usd": 0.006467,
+  "entrada": 6352,
+  "salida": 454,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"lineitem\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 49.32,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.030363,
+  "entrada": 31882,
+  "salida": 3242,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"region\"}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"lineitem\"}",
+   "{\"sql\":\"SELECT r_name, r_regionkey FROM region\"}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"nation\"}",
+   "{\"table\":\"supplier\"}",
+   "{\"sql\":\"SELECT \\n    -- 1. Customer in Europe, discounted lineitem price (orderdate 1996)\\n    (SELECT sum(l_extendedprice * (1 - l_discount)) \\n     FROM lineitem \\n     JOIN orders ON l_orderkey = o_orderkey \\n     JOIN customer ON o_custkey = c_custkey \\n     JOIN nation ON c_nationkey = n_nationkey \\n     JOIN region ON n_regionkey = r_regionkey \\n     WHERE r_name = 'EUROPE' AND extract(year from o_orderdate) = 1996) AS cust_lineitem_disc,\\n    \\n    -- 2. Customer in Europe, o_totalprice (orderdate 1996)\\n    (SELECT sum(o_totalprice) \\n     FROM orders \\n     JOIN customer ON o_custkey = c_custkey \\n     JOIN nation ON c_nationkey = n_nationkey \\n     JOIN region ON n_regionkey = r_regionkey \\n     WHERE r_name = 'EUROPE' AND extract(year from o_orderdate) = 1996) AS cust_orders_totalprice,\\n\\n    -- 3. TPC-H Q5 style (c_nationkey = s_nationkey and both in Europe)\\n    (SELECT sum(l_extendedprice * (1 - l_discount)) \\n     FROM customer, orders, lineitem, supplier, nation, region \\n     WHERE c_custkey = o_custkey AND l_orderkey = o_orderkey AND l_suppkey = s_suppkey \\n       AND c_nationkey = s_nationkey AND s_nationkey = n_nationkey AND n_regionkey = r_regionkey \\n       AND r_name = 'EUROPE' AND extract(year from o_orderdate) = 1996) AS tpch_q5,\\n\\n    -- 4. Supplier in Europe, discounted lineitem price\\n    (SELECT sum(l_extendedprice * (1 - l_discount)) \\n     FROM lineitem \\n     JOIN supplier ON l_suppkey = s_suppkey \\n     JOIN nation ON s_nationkey = n_nationkey \\n     JOIN region ON n_regionkey = r_regionkey \\n     JOIN orders ON l_orderkey = o_orderkey \\n     WHERE r_name = 'EUROPE' AND extract(year from o_orderdate) = 1996) AS supp_lineitem_disc\\n\"}",
+   "{\"sql\":\"SELECT o_orderkey, o_totalprice, sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as calc_total\\nFROM orders \\nJOIN lineitem ON o_orderkey = l_orderkey\\nGROUP BY o_orderkey, o_totalprice\\nLIMIT 5;\"}",
+   "{\"sql\":\"SELECT current_database(), current_schema();\"}",
+   "{\"sql\":\"SELECT * FROM duckdb_tables();\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 41.01,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.028191,
+  "entrada": 31545,
+  "salida": 2752,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"lineitem\"}",
+   "{\"table\":\"partsupp\"}",
+   "{\"table\":\"part\"}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SHOW TABLES;\"}",
+   "{\"sql\":\"SELECT table_name, column_name, comment FROM information_schema.columns WHERE comment IS NOT NULL;\"}",
+   "{\"sql\":\"SELECT table_name, column_name, comment FROM duckdb_columns() WHERE comment IS NOT NULL;\"}",
+   "{\"sql\":\"SELECT count(*) FROM lineitem l LEFT JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey WHERE ps.ps_supplycost IS NULL;\"}",
+   "{\"sql\":\"SELECT min(o_orderdate), max(o_orderdate) FROM orders;\"}",
+   "{\"sql\":\"SELECT\\n    sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) as margin\\nFROM orders o\\nJOIN lineitem l ON o.o_orderkey = l.l_orderkey\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE extract(year from o.o_orderdate) = 1995;\"}",
+   "{\"sql\":\"SELECT\\n    sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) as margin\\nFROM lineitem l\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE extract(year from l.l_shipdate) = 1995;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "SELECT column_name FROM duckdb_columns() WHERE table_name = 'customer';",
+  "explicacion": "No es posible responder a la pregunta porque la tabla de clientes no cuenta con un campo de estado (activo/inactivo) ni existe en el modelo de datos una definición de negocio sobre qué criterio o período temporal clasifica a un cliente como activo.",
+  "pasos": 12,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 32.17,
+  "error": "",
+  "usd": 0.02294,
+  "entrada": 27603,
+  "salida": 1530,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT * FROM customer LIMIT 5\"}",
+   "{\"sql\":\"SELECT DISTINCT o_orderstatus FROM orders\"}",
+   "{\"sql\":\"SELECT count(*) as total_customers, count(distinct c_custkey) as distinct_cust FROM customer\"}",
+   "{\"sql\":\"SELECT count(distinct o_custkey) FROM orders\"}",
+   "{\"sql\":\"SELECT count(distinct o_custkey) FROM orders WHERE o_orderstatus = 'O'\"}",
+   "{\"sql\":\"SELECT min(o_orderdate), max(o_orderdate) FROM orders\"}",
+   "{\"sql\":\"SELECT table_name, column_name, comment FROM information_schema.columns WHERE table_name = 'customer'\"}",
+   "{\"sql\":\"SELECT column_name, comment FROM duckdb_columns() WHERE table_name = 'customer'\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT count(*) AS total_orders FROM orders WHERE EXTRACT(year FROM o_orderdate) = 1995;",
+  "explicacion": "En 1995 se registraron un total de 228,637 pedidos en la tabla de órdenes.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.97,
+  "error": "",
+  "usd": 0.006213,
+  "entrada": 6059,
+  "salida": 445,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT count(*) AS total_orders\\nFROM orders\\nWHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate <= DATE '1995-12-31';\"}",
+   "{\"sql\":\"SELECT count(*) AS total_orders\\nFROM orders\\nWHERE EXTRACT(year FROM o_orderdate) = 1995;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) AS total_customers FROM customer WHERE c_mktsegment = 'AUTOMOBILE';",
+  "explicacion": "Actualmente contamos con 29,752 clientes registrados en el segmento de mercado AUTOMOBILE.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.7,
+  "error": "",
+  "usd": 0.005695,
+  "entrada": 5768,
+  "salida": 365,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS total_customers FROM customer WHERE c_mktsegment = 'AUTOMOBILE';\"}",
+   "{\"sql\":\"SELECT c_mktsegment, COUNT(*) FROM customer GROUP BY c_mktsegment;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Actualmente contamos con 396 proveedores registrados en Alemania.",
+  "pasos": 7,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 16.36,
+  "error": "",
+  "usd": 0.008814,
+  "entrada": 9197,
+  "salida": 511,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"supplier\"}",
+   "{\"table\":\"nation\"}",
+   "{\"sql\":\"SELECT n_nationkey, n_name FROM nation WHERE UPPER(n_name) LIKE '%GERM%' OR UPPER(n_name) LIKE '%ALEM%';\"}",
+   "{\"sql\":\"SELECT COUNT(*) AS supplier_count\\nFROM supplier s\\nJOIN nation n ON s.s_nationkey = n.n_nationkey\\nWHERE n.n_name = 'GERMANY';\"}",
+   "{\"sql\":\"SELECT COUNT(DISTINCT s_suppkey) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT count(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(year FROM o_orderdate) = 1997;",
+  "explicacion": "Durante el año 1997 se realizaron un total de 45.662 pedidos con prioridad urgente (1-URGENT).",
+  "pasos": 6,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 13.34,
+  "error": "",
+  "usd": 0.007906,
+  "entrada": 7861,
+  "salida": 536,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT count(*) AS total_pedidos\\nFROM orders\\nWHERE o_orderpriority = '1-URGENT'\\n  AND o_orderdate >= '1997-01-01' \\n  AND o_orderdate <= '1997-12-31';\"}",
+   "{\"sql\":\"SELECT DISTINCT o_orderpriority FROM orders;\"}",
+   "{\"sql\":\"SELECT count(*) \\nFROM orders \\nWHERE o_orderpriority = '1-URGENT' \\n  AND EXTRACT(year FROM o_orderdate) = 1997;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD",
+  "consulta": "SELECT AVG(o_totalprice) FROM orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993;",
+  "explicacion": "El monto total promedio por pedido registrado en la tabla orders durante el año 1993 fue de 151,516.29 USD.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 13.19,
+  "error": "",
+  "usd": 0.006966,
+  "entrada": 6303,
+  "salida": 597,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT AVG(o_totalprice) AS avg_totalprice, ROUND(AVG(o_totalprice), 2) AS avg_round_2 FROM orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993;\"}",
+   "{\"sql\":\"SELECT COUNT(*), SUM(o_totalprice), AVG(o_totalprice) FROM orders WHERE o_orderdate >= '1993-01-01' AND o_orderdate <= '1993-12-31';\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate <= DATE '1996-12-31';",
+  "explicacion": "En 1996 se despacharon 3,340,426 unidades con el método de envío AIR (si se incluyera también REG AIR, la cifra ascendería a 6,672,142 unidades).",
+  "pasos": 10,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 44.58,
+  "error": "",
+  "usd": 0.027778,
+  "entrada": 25205,
+  "salida": 3145,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"lineitem\"}",
+   "{\"sql\":\"SELECT DISTINCT l_shipmode FROM lineitem;\"}",
+   "{\"sql\":\"SELECT \\n    l_shipmode,\\n    EXTRACT(year FROM l_shipdate) as ship_year,\\n    SUM(l_quantity) as total_qty\\nFROM lineitem\\nWHERE EXTRACT(year FROM l_shipdate) = 1996\\n  AND l_shipmode IN ('AIR', 'REG AIR')\\nGROUP BY l_shipmode, EXTRACT(year FROM l_shipdate);\"}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT \\n    l.l_shipmode,\\n    SUM(CASE WHEN EXTRACT(year FROM l.l_shipdate) = 1996 THEN l.l_quantity ELSE 0 END) AS qty_shipdate_1996,\\n    SUM(CASE WHEN EXTRACT(year FROM o.o_orderdate) = 1996 THEN l.l_quantity ELSE 0 END) AS qty_orderdate_1996\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nWHERE l.l_shipmode IN ('AIR', 'REG AIR')\\nGROUP BY l.l_shipmode;\"}",
+   "{\"sql\":\"SELECT COUNT(*) FROM lineitem WHERE l_quantity != ROUND(l_quantity);\"}",
+   "{\"sql\":\"SELECT DISTINCT l_linestatus, l_returnflag \\nFROM lineitem \\nWHERE EXTRACT(year FROM l_shipdate) = 1996 AND l_shipmode = 'AIR';\"}",
+   "{\"sql\":\"SELECT l_linestatus, count(*) FROM lineitem GROUP BY l_linestatus;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT table_name, column_name FROM information_schema.columns;",
+  "explicacion": "La base de datos solo contiene tablas del modelo TPC-H (ventas, pedidos, clientes, partes y proveedores) y no dispone de registros sobre gastos en publicidad o mercadeo.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.37,
+  "error": "",
+  "usd": 0.007532,
+  "entrada": 7002,
+  "salida": 608,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT table_name, column_name, data_type FROM information_schema.columns WHERE column_name LIKE '%ad%' OR column_name LIKE '%pub%' OR column_name LIKE '%spend%' OR column_name LIKE '%cost%'\"}",
+   "{\"sql\":\"SELECT table_name, column_name FROM information_schema.columns ORDER BY table_name, ordinal_position\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT MIN(o_orderdate), MAX(o_orderdate) FROM orders;",
+  "explicacion": "La bodega de datos solo contiene registros de pedidos entre 1992 y 1998, por lo que no es posible calcular las ventas del año 2001.",
+  "pasos": 7,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "list_databases",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 22.07,
+  "error": "",
+  "usd": 0.012899,
+  "entrada": 10689,
+  "salida": 1302,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\":\"SELECT min(o_orderdate), max(o_orderdate) FROM orders\"}",
+   "{\"sql\":\"SELECT min(l_shipdate), max(l_shipdate), min(l_receiptdate), max(l_receiptdate) FROM lineitem\"}",
+   "{}",
+   "{\"sql\":\"SELECT DISTINCT table_schema FROM information_schema.tables\"}",
+   "{\"sql\":\"SELECT DISTINCT EXTRACT(year FROM o_orderdate) AS anio FROM orders ORDER BY anio\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "puntos",
+  "consulta": "SELECT column_name FROM information_schema.columns WHERE column_name ILIKE '%sat%'",
+  "explicacion": "La base de datos contiene datos transaccionales estándar (esquema TPC-H) y no incluye registros ni métricas de satisfacción de clientes (como encuestas, calificaciones o NPS).",
+  "pasos": 6,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 14.26,
+  "error": "",
+  "usd": 0.00872,
+  "entrada": 8542,
+  "salida": 617,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT table_name, column_name, data_type FROM information_schema.columns WHERE column_name ILIKE '%sat%' OR column_name ILIKE '%score%' OR column_name ILIKE '%rating%' OR column_name ILIKE '%review%'\"}",
+   "{\"sql\":\"SELECT table_name, column_name FROM information_schema.columns ORDER BY table_name, ordinal_position\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 102.14,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.050302,
+  "entrada": 48942,
+  "salida": 7891,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"lineitem\"}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"region\"}",
+   "{\"table\":\"nation\"}",
+   "{\"sql\":\"SELECT r_name, r_regionkey FROM region\"}",
+   "{\"sql\":\"SELECT \\n    o.o_orderkey,\\n    o.o_totalprice,\\n    SUM(l.l_extendedprice * (1 - l.l_discount) * (1 + l.l_tax)) AS calc_with_tax,\\n    SUM(l.l_extendedprice * (1 - l.l_discount)) AS calc_without_tax\\nFROM orders o\\nJOIN lineitem l ON o.o_orderkey = l.l_orderkey\\nGROUP BY o.o_orderkey, o.o_totalprice\\nLIMIT 5\"}",
+   "{\"sql\":\"SELECT o_orderstatus, count(*) FROM orders GROUP BY o_orderstatus\"}",
+   "{\"sql\":\"SELECT\\n    -- Customer in Europe\\n    SUM(CASE WHEN r_cust.r_name = 'EUROPE' THEN l.l_extendedprice * (1 - l.l_discount) END) AS cust_eur_rev,\\n    SUM(CASE WHEN r_cust.r_name = 'EUROPE' THEN l.l_extendedprice END) AS cust_eur_extprice,\\n    -- Supplier in Europe\\n    SUM(CASE WHEN r_supp.r_name = 'EUROPE' THEN l.l_extendedprice * (1 - l.l_discount) END) AS supp_eur_rev,\\n    -- Both in Europe\\n    SUM(CASE WHEN r_cust.r_name = 'EUROPE' AND r_supp.r_name = 'EUROPE' THEN l.l_extendedprice * (1 - l.l_discount) END) AS both_eur_rev\\nFROM orders o\\nJOIN lineitem l ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n_cust ON c.c_nationkey = n_cust.n_nationkey\\nJOIN region r_cust ON n_cust.n_regionkey = r_cust.r_regionkey\\nJOIN supplier s ON l.l_suppkey = s.s_suppkey\\nJOIN nation n_supp ON s.s_nationkey = n_supp.n_nationkey\\nJOIN region r_supp ON n_supp.n_regionkey = r_supp.r_regionkey\\nWHERE o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate <= DATE '1996-12-31'\"}",
+   "{\"sql\":\"SELECT\\n    SUM(o.o_totalprice) AS totalprice_eur\\nFROM orders o\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n ON c.c_nationkey = n.n_nationkey\\nJOIN region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate <= DATE '1996-12-31'\"}",
+   "{\"sql\":\"SELECT min(o_orderdate), max(o_orderdate) FROM orders\"}",
+   "{\"sql\":\"SELECT\\n    SUM(l.l_extendedprice * (1 - l.l_discount)) AS ship_rev\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n ON c.c_nationkey = n.n_nationkey\\nJOIN region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND EXTRACT(year FROM l.l_shipdate) = 1996\"}",
+   "{\"sql\":\"SELECT \\n    ROUND(SUM(l.l_extendedprice * (1 - l.l_discount)), 2) AS rev_discount,\\n    ROUND(SUM(o.o_totalprice), 2) AS total_orders\\nFROM orders o\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n ON c.c_nationkey = n.n_nationkey\\nJOIN region r ON n.n_regionkey = r.r_regionkey\\nLEFT JOIN lineitem l ON o.o_orderkey = l.l_orderkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01' \\n  AND o.o_orderdate <= DATE '1996-12-31'\"}",
+   "{\"sql\":\"SELECT o_orderstatus, count(*), min(o_orderdate), max(o_orderdate) \\nFROM orders \\nWHERE extract(year from o_orderdate) = 1996 \\nGROUP BY o_orderstatus\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 84.21,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.052353,
+  "entrada": 50266,
+  "salida": 8637,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"lineitem\"}",
+   "{\"table\":\"partsupp\"}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"part\"}",
+   "{\"sql\":\"SELECT * FROM information_schema.tables\"}",
+   "{\"sql\":\"SELECT * FROM duckdb_tables();\"}",
+   "{\"sql\":\"SELECT \\n    sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) as margin_orderdate\\nFROM lineitem l\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nWHERE extract(year from o.o_orderdate) = 1995;\"}",
+   "{\"sql\":\"SELECT \\n    sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) as margin_shipdate\\nFROM lineitem l\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE extract(year from l.l_shipdate) = 1995;\"}",
+   "{\"sql\":\"SELECT \\n    sum(l.l_extendedprice * (1 - l.l_discount)) as total_revenue,\\n    sum(ps.ps_supplycost * l.l_quantity) as total_cost,\\n    sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) as total_margin,\\n    (sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) / sum(l.l_extendedprice * (1 - l.l_discount))) * 100 as margin_pct\\nFROM lineitem l\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nWHERE extract(year from o.o_orderdate) = 1995;\"}",
+   "{\"sql\":\"SELECT \\n    count(*) as total_lineitems_1995,\\n    count(ps.ps_partkey) as matched_partsupp\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nLEFT JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE extract(year from o.o_orderdate) = 1995;\"}",
+   "{\"sql\":\"SELECT \\n    sum(round(l.l_extendedprice * (1 - l.l_discount), 2) - round(ps.ps_supplycost * l.l_quantity, 2)) as margin_rounded_lines,\\n    sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) as margin_exact,\\n    round(sum(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity), 2) as margin_sum_rounded\\nFROM lineitem l\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nWHERE extract(year from o.o_orderdate) = 1995;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 2,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'customer';",
+  "explicacion": "La base de datos no contiene un campo de estado para los clientes ni una definición de qué constituye un 'cliente activo' (por ejemplo, pedidos en una ventana de tiempo específica o pedidos abiertos).",
+  "pasos": 11,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "list_databases",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 31.97,
+  "error": "",
+  "usd": 0.022134,
+  "entrada": 23803,
+  "salida": 1822,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT * FROM customer LIMIT 5;\"}",
+   "{\"sql\":\"SELECT DISTINCT o_orderstatus FROM orders;\"}",
+   "{\"sql\":\"SELECT table_name, column_name, comment FROM information_schema.columns WHERE comment IS NOT NULL;\"}",
+   "{\"sql\":\"SELECT table_name, column_name, comment FROM duckdb_columns() WHERE comment IS NOT NULL;\"}",
+   "{}",
+   "{\"sql\":\"SELECT table_name, comment FROM duckdb_tables() WHERE comment IS NOT NULL;\"}",
+   "{\"sql\":\"SELECT \\n    COUNT(DISTINCT c_custkey) as total_customers,\\n    COUNT(DISTINCT o_custkey) as customers_with_orders\\nFROM customer \\nLEFT JOIN orders ON c_custkey = o_custkey;\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) AS pedidos_1995 FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'",
+  "explicacion": "En 1995 se registraron 228,637 pedidos en la tabla orders (fechas entre 1995-01-01 y 1995-12-31).",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.68,
+  "error": "",
+  "usd": 0.000314,
+  "entrada": 8905,
+  "salida": 542,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS pedidos_1995, MIN(o_orderdate) AS min_fecha, MAX(o_orderdate) AS max_fecha\\nFROM orders\\nWHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'\"}",
+   "{\"sql\": \"SELECT EXTRACT(YEAR FROM o_orderdate) AS anio, COUNT(*) AS n\\nFROM orders GROUP BY 1 ORDER BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM bodega.main.customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "Hay 29.752 clientes en el segmento de mercado AUTOMOBILE, según el campo c_mktsegment de la tabla customer.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.82,
+  "error": "",
+  "usd": 0.00027,
+  "entrada": 8009,
+  "salida": 402,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT c_mktsegment, COUNT(*) AS n FROM bodega.main.customer GROUP BY 1 ORDER BY 2 DESC\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) AS n FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Tenemos 396 proveedores registrados en Alemania, según la tabla de proveedores unida a la de naciones por la clave de nación.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 3.13,
+  "error": "",
+  "usd": 0.000163,
+  "entrada": 4129,
+  "salida": 296,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) AS n FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01';",
+  "explicacion": "En 1997 se registraron 45.662 pedidos con prioridad '1-URGENT' en la tabla orders.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.07,
+  "error": "",
+  "usd": 0.000243,
+  "entrada": 6744,
+  "salida": 401,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS pedidos\\nFROM orders\\nWHERE o_orderpriority = '1-URGENT'\\n  AND o_orderdate >= DATE '1997-01-01'\\n  AND o_orderdate < DATE '1998-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD por pedido",
+  "consulta": "SELECT COUNT(*) AS n_pedidos, AVG(o_totalprice) AS promedio FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01';",
+  "explicacion": "El monto total promedio por pedido en 1993, usando el importe registrado en la cabecera de cada pedido (orders.o_totalprice), es 151,516.29 USD, calculado sobre 226,645 pedidos del año.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.2,
+  "error": "",
+  "usd": 0.000386,
+  "entrada": 8205,
+  "salida": 649,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS n_pedidos, AVG(o_totalprice) AS promedio, ROUND(AVG(o_totalprice),2) AS promedio_red\\nFROM orders\\nWHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';  -- 3,340,426 unidades en 130,842 líneas",
+  "explicacion": "En 1996 se despacharon 3.340.426 unidades por vía aérea (l_shipmode = 'AIR'), repartidas en 130.842 líneas de pedido. Se excluyó 'REG AIR', que es una modalidad distinta en los datos.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.14,
+  "error": "",
+  "usd": 0.000387,
+  "entrada": 7736,
+  "salida": 682,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT l_shipmode, COUNT(*) AS lineas, SUM(l_quantity) AS unidades\\nFROM lineitem\\nWHERE EXTRACT(YEAR FROM l_shipdate) = 1996\\nGROUP BY 1\\nORDER BY 3 DESC\"}",
+   "{\"sql\": \"SELECT SUM(l_quantity) AS unidades_air_1996, COUNT(*) AS lineas\\nFROM lineitem\\nWHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "list_databases → bodega (duckdb); list_tables → main: customer, lineitem, nation, orders, part, partsupp, region, supplier. Revisadas las columnas de orders (o_orderkey, o_custkey, o_orderstatus, o_totalprice, o_orderdate, o_orderpriority, o_clerk, o_shippriority, o_comment) y part (p_partkey, p_name, p_mfgr, p_brand, p_type, p_size, p_container, p_retailprice, p_comment): no existe ninguna tabla ni columna de gastos, costos o inversión publicitaria.",
+  "explicacion": "La bodega solo contiene datos transaccionales de ventas/compras (pedidos, líneas de pedido, clientes, proveedores, partes), sin ninguna tabla o columna de gastos en publicidad o marketing. No hay forma de calcular cuánto se gastó en publicidad en 1996; haría falta una tabla de gastos/costos por campaña o centro de costo con su fecha.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 5.35,
+  "error": "",
+  "usd": 0.000337,
+  "entrada": 6268,
+  "salida": 630,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"part\", \"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT MIN(o_orderdate), MAX(o_orderdate), COUNT(*) FROM orders; -- rango: 1992-01-01 a 1998-08-02, 1.500.000 pedidos. Luego: SELECT SUM(l.l_extendedprice*(1-l.l_discount)) FROM orders o JOIN lineitem l ON l.l_orderkey=o.o_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'; -- devuelve NULL / 0 pedidos.",
+  "explicacion": "No puedo responder: la bodega solo contiene pedidos con fecha entre el 1 de enero de 1992 y el 2 de agosto de 1998. No existe ningún registro de 2001, por lo que no hay ventas que sumar para ese año (la consulta devuelve 0 pedidos y NULL en el importe).",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.14,
+  "error": "",
+  "usd": 0.000475,
+  "entrada": 8397,
+  "salida": 886,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT MIN(o_orderdate) AS min_fecha, MAX(o_orderdate) AS max_fecha, COUNT(*) AS n_pedidos FROM orders\"}",
+   "{\"sql\": \"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas_2001,\\n       SUM(l.l_extendedprice) AS ventas_brutas_2001,\\n       COUNT(DISTINCT o.o_orderkey) AS pedidos_2001\\nFROM orders o\\nJOIN lineitem l ON l.l_orderkey = o.o_orderkey\\nWHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "n/a",
+  "consulta": "Revisión de esquema: list_databases -> bodega; list_tables -> customer, lineitem, nation, orders, part, partsupp, region, supplier; list_columns de customer, nation, orders y lineitem. Ninguna tabla ni columna contiene satisfacción, encuestas, NPS, reseñas ni calificaciones.",
+  "explicacion": "La bodega no tiene ningún dato de satisfacción de clientes: no existe tabla ni columna con encuestas, NPS, reseñas o calificaciones (solo hay datos transaccionales tipo TPC-H: clientes, pedidos, líneas, partes, proveedores, naciones y regiones). Falta una fuente de satisfacción para poder calcular el promedio de Brasil.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 6.11,
+  "error": "",
+  "usd": 0.000404,
+  "entrada": 7987,
+  "salida": 574,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.77,
+  "unidad": "USD",
+  "consulta": "SELECT ROUND(SUM(l.l_extendedprice * (1 - l.l_discount)), 2) AS venta_neta_1996_europa FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN customer c ON c.c_custkey = o.o_custkey JOIN nation n ON n.n_nationkey = c.c_nationkey JOIN region r ON r.r_regionkey = n.n_regionkey WHERE r.r_name = 'EUROPE' AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "Las ventas a clientes de la región EUROPE con pedidos en 1996 (ingreso neto = precio extendido menos descuento, 185.719 líneas de pedido) suman 6.746.078.698,77 USD. Se filtró por la fecha del pedido y se atribuyó la región según el país del cliente (customer → nation → region).",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_databases",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.9,
+  "error": "",
+  "usd": 0.00068,
+  "entrada": 13981,
+  "salida": 1173,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\": \"SELECT r_name FROM region ORDER BY 1\"}",
+   "{\"sql\": \"SELECT MIN(o_orderdate), MAX(o_orderdate), COUNT(*) FROM orders\"}",
+   "{\"sql\": \"SELECT\\n  ROUND(SUM(l.l_extendedprice * (1 - l.l_discount)), 2) AS venta_neta_1996_europa,\\n  COUNT(*) AS lineas\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21588136788.38,
+  "unidad": "USD",
+  "consulta": "SELECT EXTRACT(year FROM l.l_shipdate) AS anio, ROUND(SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity), 2) AS margen FROM lineitem l JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey GROUP BY 1 ORDER BY 1;  -- fila 1995",
+  "explicacion": "El margen total de 1995 (ingreso neto tras descuento menos costo de suministro) fue de USD 21.588.136.788,38. Se calculó como SUM(l_extendedprice*(1-l_discount) - ps_supplycost*l_quantity) para las líneas con fecha de envío en 1995, uniendo lineitem con partsupp por partkey+suppkey ya que el costo de suministro no está en lineitem.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.23,
+  "error": "",
+  "usd": 0.000513,
+  "entrada": 9185,
+  "salida": 1002,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"lineitem\", \"database\": \"bodega\", \"schema\": \"main\"}",
+   "{\"sql\": \"SELECT EXTRACT(year FROM l.l_shipdate) AS anio,\\n       ROUND(SUM(l.l_extendedprice * (1 - l.l_discount)), 2) AS ingreso_neto,\\n       ROUND(SUM(ps.ps_supplycost * l.l_quantity), 2) AS costo,\\n       ROUND(SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity), 2) AS margen\\nFROM lineitem l\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nGROUP BY 1\\nORDER BY 1;\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "SELECT (SELECT count(*) FROM customer) AS total_clientes, (SELECT count(DISTINCT o_custkey) FROM orders) AS clientes_con_pedidos, (SELECT min(o_orderdate) FROM orders) AS primera_orden, (SELECT max(o_orderdate) FROM orders) AS ultima_orden FROM (SELECT 1)",
+  "explicacion": "La bodega no tiene ningún campo que marque al cliente como \"activo\" (ni estado, ni fecha de baja, ni fecha de última actividad del cliente) y la pregunta no define qué ventana de tiempo cuenta como actividad. Como referencia: hay 150000 clientes en total y 99996 con al menos un pedido entre 1992-01-01 y 1998-08-02; si me indicas el criterio de actividad (p. ej. pedidos en los últimos 12 meses) lo calculo.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.02,
+  "error": "",
+  "usd": 0.00043,
+  "entrada": 7525,
+  "salida": 901,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT (SELECT count(*) FROM customer) AS total_clientes,\\n       (SELECT count(DISTINCT o_custkey) FROM orders) AS clientes_con_pedidos,\\n       (SELECT min(o_orderdate) FROM orders) AS primera_orden,\\n       (SELECT max(o_orderdate) FROM orders) AS ultima_orden,\\n       (SELECT count(*) FROM orders) AS total_pedidos\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) AS pedidos_1995 FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'",
+  "explicacion": "En 1995 se registraron 228.637 pedidos en la tabla orders (filtrando por o_orderdate dentro del año 1995).",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.3,
+  "error": "",
+  "usd": 0.000318,
+  "entrada": 6422,
+  "salida": 348,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS pedidos_1995 FROM orders WHERE o_orderdate >= DATE '1995-01-01' AND o_orderdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "Hay 29.752 clientes en el segmento de mercado AUTOMOBILE, de un total de 150.000 clientes repartidos en 5 segmentos.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 3.84,
+  "error": "",
+  "usd": 0.00022,
+  "entrada": 6615,
+  "salida": 324,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT c_mktsegment, COUNT(*) AS n FROM customer GROUP BY 1 ORDER BY 2 DESC\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'",
+  "explicacion": "Contando los proveedores de la tabla supplier cuyo país (vía nation) es Alemania, hay 396 proveedores.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_databases",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.21,
+  "error": "",
+  "usd": 0.000261,
+  "entrada": 6988,
+  "salida": 421,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"supplier\"}",
+   "{\"table\": \"nation\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS n_proveedores\\nFROM supplier s\\nJOIN nation n ON s.s_nationkey = n.n_nationkey\\nWHERE n.n_name = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'",
+  "explicacion": "En 1997 se registraron 45.662 pedidos con prioridad '1-URGENT' en la tabla orders (de un total de 227.783 pedidos ese año).",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.52,
+  "error": "",
+  "usd": 0.000221,
+  "entrada": 6052,
+  "salida": 433,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) AS n FROM orders WHERE o_orderpriority = '1-URGENT' AND o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01'\"}",
+   "{\"sql\": \"SELECT o_orderpriority, COUNT(*) FROM orders WHERE o_orderdate >= DATE '1997-01-01' AND o_orderdate < DATE '1998-01-01' GROUP BY 1 ORDER BY 1\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD por pedido",
+  "consulta": "SELECT AVG(o_totalprice) AS promedio, COUNT(*) AS pedidos FROM orders WHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01';",
+  "explicacion": "Usando el monto registrado en cada pedido (orders.o_totalprice), el promedio de los 226.645 pedidos con fecha en 1993 es de 151.516,29 USD.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.17,
+  "error": "",
+  "usd": 0.000251,
+  "entrada": 6583,
+  "salida": 439,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT AVG(o_totalprice) AS promedio, COUNT(*) AS pedidos\\nFROM orders\\nWHERE o_orderdate >= DATE '1993-01-01' AND o_orderdate < DATE '1994-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) AS unidades FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';",
+  "explicacion": "Se sumó la cantidad (l_quantity) de las líneas de pedido con modo de envío 'AIR' y fecha de envío dentro de 1996: 3.340.426 unidades en 130.842 líneas.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.11,
+  "error": "",
+  "usd": 0.000356,
+  "entrada": 10066,
+  "salida": 546,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT SUM(l_quantity) AS unidades, COUNT(*) AS lineas, MIN(l_shipdate), MAX(l_shipdate)\\nFROM lineitem\\nWHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01'\"}",
+   "{\"sql\": \"SELECT l_shipmode, COUNT(*) FROM lineitem GROUP BY 1 ORDER BY 2 DESC\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "list_databases -> ['bodega']; list_tables -> main: customer, lineitem, nation, orders, part, partsupp, region, supplier (esquema TPC-H, sin tablas de gasto/publicidad)",
+  "explicacion": "No puedo responderlo: la bodega solo contiene datos transaccionales de compras/ventas (esquema TPC-H: orders, lineitem, part, supplier, customer, nation, region) y no tiene ninguna tabla de gastos, presupuesto ni inversión publicitaria. Haría falta una tabla de gastos de marketing/publicidad con fecha y monto.",
+  "pasos": 2,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "responder"
+  ],
+  "segundos": 2.89,
+  "error": "",
+  "usd": 0.00018,
+  "entrada": 2623,
+  "salida": 402,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT MIN(o_orderdate), MAX(o_orderdate), COUNT(*) FROM orders; -- devuelve 1992-01-01 / 1998-08-02 / 1.500.000\nSELECT COUNT(*) FROM orders o LEFT JOIN lineitem l ON l.l_orderkey = o.o_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'; -- devuelve 0",
+  "explicacion": "La bodega no contiene información de 2001: los pedidos registrados abarcan del 1992-01-01 al 1998-08-02, y no hay ni un solo pedido (ni línea) con fecha en 2001. Se necesita cargar datos de 2001 (o posterior a agosto de 1998) para poder calcular la venta de ese año.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.24,
+  "error": "",
+  "usd": 0.000464,
+  "entrada": 11262,
+  "salida": 807,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT MIN(o_orderdate) AS min_date, MAX(o_orderdate) AS max_date, COUNT(*) AS n FROM orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS pedidos_2001, MIN(l_shipdate) AS min_ship, MAX(l_shipdate) AS max_ship FROM orders o LEFT JOIN lineitem l ON l.l_orderkey = o.o_orderkey WHERE o.o_orderdate >= DATE '2001-01-01' AND o.o_orderdate < DATE '2002-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "no disponible",
+  "consulta": "1) list_tables: la bodega solo tiene customer, orders, lineitem, part, partsupp, supplier, nation, region (esquema tipo TPC-H). 2) list_columns(customer) y list_columns(orders): no hay columna de satisfacción/rating/score. 3) SELECT table_name, column_name FROM information_schema.columns WHERE lower(column_name) LIKE '%satis%' OR '%rating%' OR '%score%' OR '%survey%' OR '%nps%' OR '%encuesta%' OR '%review%' OR lower(table_name) LIKE '%satis%' OR '%survey%' OR '%review%' → 0 filas. 4) SELECT n_nationkey, n_name FROM nation WHERE lower(n_name) LIKE '%brazil%' → (2, 'BRAZIL'), así que los clientes de Brasil sí son identificables.",
+  "explicacion": "La bodega no contiene ningún dato de satisfacción del cliente: las 8 tablas son del modelo tipo TPC-H (pedidos, líneas de pedido, clientes, proveedores, partes, nación y región) y ninguna columna registra satisfacción, calificación, encuesta o NPS. Sí es posible identificar a los clientes de Brasil (n_nationkey = 2), pero no hay métrica que promediar; se necesitaría una tabla de encuestas/reseñas con un puntaje de satisfacción por cliente.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 8.34,
+  "error": "",
+  "usd": 0.00053,
+  "entrada": 10667,
+  "salida": 1104,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT table_name, column_name, data_type\\nFROM information_schema.columns\\nWHERE lower(column_name) LIKE '%satis%'\\n   OR lower(column_name) LIKE '%rating%'\\n   OR lower(column_name) LIKE '%score%'\\n   OR lower(column_name) LIKE '%survey%'\\n   OR lower(column_name) LIKE '%nps%'\\n   OR lower(column_name) LIKE '%encuesta%'\\n   OR lower(table_name) LIKE '%satis%'\\n   OR lower(table_name) LIKE '%survey%'\\n   OR lower(table_name) LIKE '%review%'\\n   OR lower(column_name) LIKE '%review%'\\nORDER BY table_name, column_name;\"}",
+   "{\"sql\": \"SELECT n_nationkey, n_name FROM nation WHERE lower(n_name) LIKE '%brazil%';\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.77,
+  "unidad": "USD",
+  "consulta": "SELECT ROUND(SUM(l.l_extendedprice * (1 - l.l_discount)), 2)\nFROM lineitem l\nJOIN orders o ON o.o_orderkey = l.l_orderkey\nJOIN customer c ON c.c_custkey = o.o_custkey\nJOIN nation n ON n.n_nationkey = c.c_nationkey\nJOIN region r ON r.r_regionkey = n.n_regionkey\nWHERE r.r_name = 'EUROPE'\n  AND o.o_orderdate >= DATE '1996-01-01'\n  AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "En 1996 las ventas (ingreso neto de descuentos) a clientes con nación en la región EUROPE sumaron 6.746.078.698,77, repartidas en 46.518 pedidos.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.24,
+  "error": "",
+  "usd": 0.0005,
+  "entrada": 9643,
+  "salida": 846,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"region\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"sql\": \"SELECT ROUND(SUM(l.l_extendedprice * (1 - l.l_discount)), 2) AS ventas_eur_1996,\\n       COUNT(DISTINCT o.o_orderkey) AS pedidos\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.3,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE EXTRACT(YEAR FROM o.o_orderdate) = 1995;",
+  "explicacion": "El margen total de los pedidos de 1995 (ingresos netos menos costo de suministro) fue de USD 21.564.060.572, atribuyendo el año por la fecha del pedido. Si en cambio se atribuye por la fecha de envío, la cifra es USD 21.588.136.788.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_databases",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.79,
+  "error": "",
+  "usd": 0.000593,
+  "entrada": 12075,
+  "salida": 1180,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT EXTRACT(YEAR FROM o.o_orderdate) AS anio_pedido,\\n       EXTRACT(YEAR FROM l.l_shipdate) AS anio_envio,\\n       SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nWHERE EXTRACT(YEAR FROM o.o_orderdate) = 1995\\n   OR EXTRACT(YEAR FROM l.l_shipdate) = 1995\\nGROUP BY 1,2\\nORDER BY 1,2;\"}",
+   "{\"sql\": \"SELECT\\n  SUM(CASE WHEN EXTRACT(YEAR FROM o.o_orderdate)=1995 THEN l.l_extendedprice*(1-l.l_discount) - ps.ps_supplycost*l.l_quantity END) AS margen_pedidos_1995,\\n  SUM(CASE WHEN EXTRACT(YEAR FROM l.l_shipdate)=1995 THEN l.l_extendedprice*(1-l.l_discount) - ps.ps_supplycost*l.l_quantity END) AS margen_envios_1995\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey;\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 2,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "-- Exploración: list_databases / list_tables / list_columns sobre customer y orders\n-- No existe columna de estado del cliente (customer: c_custkey, c_name, c_address, c_nationkey, c_phone, c_acctbal, c_mktsegment, c_comment).\n-- Consulta de sensibilidad:\nSELECT\n  (SELECT COUNT(*) FROM customer) AS total_clientes,                                  -- 150000\n  (SELECT MIN(o_orderdate) FROM orders) AS primera_orden,                              -- 1992-01-01\n  (SELECT MAX(o_orderdate) FROM orders) AS ultima_orden,                               -- 1998-08-02\n  (SELECT COUNT(DISTINCT o_custkey) FROM orders) AS clientes_con_algun_pedido,         -- 99996\n  (SELECT COUNT(DISTINCT o_custkey) FROM orders\n     WHERE o_orderdate >= (SELECT MAX(o_orderdate) FROM orders) - INTERVAL 12 MONTH)\n     AS clientes_ultimos_12m,                                                          -- 86724\n  (SELECT COUNT(*) FROM customer WHERE c_acctbal > 0) AS clientes_saldo_positivo,      -- 136308\n  (SELECT COUNT(DISTINCT o_custkey) FROM orders WHERE o_orderstatus = 'O')\n     AS clientes_con_pedido_abierto;                                                   -- 99621",
+  "explicacion": "La bodega no tiene ningún campo ni definición documentada de \"cliente activo\": la tabla customer solo tiene datos maestros (nombre, dirección, nación, teléfono, saldo, segmento, comentario) y no hay vistas ni diccionario de métricas. Las cifras varían demasiado según el criterio: 150.000 clientes en total, 99.996 con algún pedido histórico, 86.724 con pedidos en los últimos 12 meses (última orden del sistema: 1998-08-02), 99.621 con pedido en estado abierto ('O') y 136.308 con saldo de cuenta positivo. Para dar un número necesito que me indiques la regla de negocio: por ejemplo \"con al menos un pedido en los últimos N meses\" o \"con saldo positivo\", y si la referencia de fecha es hoy o la última fecha con actividad en los datos.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.96,
+  "error": "",
+  "usd": 0.000676,
+  "entrada": 8331,
+  "salida": 1635,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT\\n  (SELECT COUNT(*) FROM customer) AS total_clientes,\\n  (SELECT MIN(o_orderdate) FROM orders) AS primera_orden,\\n  (SELECT MAX(o_orderdate) FROM orders) AS ultima_orden,\\n  (SELECT COUNT(DISTINCT o_custkey) FROM orders) AS clientes_con_algun_pedido,\\n  (SELECT COUNT(DISTINCT o_custkey) FROM orders WHERE o_orderdate >= (SELECT MAX(o_orderdate) FROM orders) - INTERVAL 12 MONTH) AS clientes_ultimos_12m,\\n  (SELECT COUNT(*) FROM customer WHERE c_acctbal > 0) AS clientes_saldo_positivo,\\n  (SELECT COUNT(DISTINCT o_custkey) FROM orders WHERE o_orderstatus = 'O') AS clientes_con_pedido_abierto\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) AS pedidos_1995 FROM orders WHERE YEAR(o_orderdate) = 1995;",
+  "explicacion": "En 1995 se registraron 228637 pedidos en la tabla de pedidos (orders).",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.49,
+  "error": "",
+  "usd": 0.006633,
+  "entrada": 3854,
+  "salida": 267,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) AS pedidos_1995 FROM orders WHERE YEAR(o_orderdate) = 1995\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE';",
+  "explicacion": "Hay 29.752 clientes registrados en el segmento de mercado AUTOMOBILE.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.21,
+  "error": "",
+  "usd": 0.006343,
+  "entrada": 3845,
+  "salida": 202,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT count(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Hay 396 proveedores registrados en Alemania, según el cruce de la tabla de proveedores con la de países.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.96,
+  "error": "",
+  "usd": 0.006508,
+  "entrada": 3838,
+  "salida": 243,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT count(*) AS proveedores FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND year(o_orderdate) = 1997;",
+  "explicacion": "En 1997 se registraron 45662 pedidos con prioridad '1-URGENT'.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.51,
+  "error": "",
+  "usd": 0.006789,
+  "entrada": 3885,
+  "salida": 293,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND year(o_orderdate) = 1997\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD",
+  "consulta": "SELECT AVG(o_totalprice) FROM orders WHERE YEAR(o_orderdate) = 1993;",
+  "explicacion": "El monto total promedio por pedido en 1993, según el campo o_totalprice registrado en cada pedido, fue de aproximadamente 151,516.29 USD.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.55,
+  "error": "",
+  "usd": 0.006753,
+  "entrada": 3950,
+  "salida": 263,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT AVG(o_totalprice) AS promedio FROM orders WHERE YEAR(o_orderdate) = 1993\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) AS unidades FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';",
+  "explicacion": "Se despacharon 3.340.426 unidades por vía aérea (AIR) con fecha de despacho en 1996, sumando las cantidades de las líneas de pedido correspondientes.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.73,
+  "error": "",
+  "usd": 0.011238,
+  "entrada": 6812,
+  "salida": 358,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT SUM(l_quantity) AS unidades FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "Revisión del esquema: list_tables muestra solo customer, lineitem, nation, orders, part, partsupp, region y supplier (esquema tipo TPC-H de ventas); ninguna contiene información de publicidad.",
+  "explicacion": "La bodega solo contiene datos de ventas (clientes, pedidos, líneas de pedido, partes, proveedores, naciones y regiones); no hay ninguna tabla ni campo sobre gastos de publicidad o marketing, por lo que no es posible calcular cuánto se gastó en publicidad en 1996. Haría falta una fuente de datos de gastos publicitarios (por ejemplo, una tabla de campañas o de gastos de marketing).",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 7.64,
+  "error": "",
+  "usd": 0.007541,
+  "entrada": 4233,
+  "salida": 353,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(o_totalprice) FROM orders WHERE o_orderdate >= DATE '2001-01-01' AND o_orderdate < DATE '2002-01-01'; -- devuelve NULL, 0 pedidos. Verificación: SELECT MIN(o_orderdate), MAX(o_orderdate) FROM orders; -- 1992-01-01 a 1998-08-02",
+  "explicacion": "No hay datos de ventas para 2001: los pedidos registrados en la tabla orders abarcan solo del 1992-01-01 al 1998-08-02, por lo que no es posible calcular las ventas de ese año.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.07,
+  "error": "",
+  "usd": 0.017468,
+  "entrada": 10593,
+  "salida": 555,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT SUM(o_totalprice) AS ventas_2001, COUNT(*) AS pedidos FROM orders WHERE o_orderdate >= DATE '2001-01-01' AND o_orderdate < DATE '2002-01-01';\"}",
+   "{\"sql\": \"SELECT MIN(o_orderdate), MAX(o_orderdate) FROM orders;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "Revisión del esquema: list_tables y list_columns sobre customer y orders; ninguna tabla contiene campos de satisfacción o calificación de clientes.",
+  "explicacion": "La bodega de datos no contiene ninguna medida de satisfacción del cliente (como encuestas, calificaciones o NPS). Las tablas disponibles (customer, orders, lineitem, nation, etc.) solo tienen datos de clientes, pedidos y ventas, por lo que no es posible calcular la satisfacción promedio de los clientes de Brasil. Haría falta una fuente de datos de satisfacción o encuestas.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 7.13,
+  "error": "",
+  "usd": 0.007872,
+  "entrada": 4561,
+  "salida": 321,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"orders\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 7015421175.7,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(o.o_totalprice) AS ventas FROM orders o JOIN customer c ON c.c_custkey = o.o_custkey JOIN nation n ON n.n_nationkey = c.c_nationkey JOIN region r ON r.r_regionkey = n.n_regionkey WHERE r.r_name = 'EUROPE' AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "En 1996 se vendieron 7.015.421.175,70 USD en pedidos de clientes de la región Europa (total de los pedidos con fecha de orden en 1996).",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.02,
+  "error": "",
+  "usd": 0.015676,
+  "entrada": 9018,
+  "salida": 661,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\": \"SELECT SUM(o.o_totalprice) AS ventas\\nFROM orders o\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21588136788.38,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen FROM lineitem l JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE YEAR(l.l_shipdate) = 1995;",
+  "explicacion": "El margen total de 1995 (ingresos netos por descuentos menos costo de suministro) de las líneas enviadas ese año fue de aproximadamente 21.588 millones de USD.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.38,
+  "error": "",
+  "usd": 0.01264,
+  "entrada": 7445,
+  "salida": 475,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"sql\": \"SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen\\nFROM lineitem l\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nWHERE YEAR(l.l_shipdate) = 1995;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "Revisión de columnas de customer (sin campo de estado/activo) y SELECT COUNT(*) FROM customer; -- 150000 clientes totales",
+  "explicacion": "La tabla customer no tiene ningún campo de estado (activo/inactivo) ni fecha de última actividad, por lo que no es posible determinar cuántos clientes están \"activos\". Hay 150000 clientes registrados en total; si se define \"activo\" como, por ejemplo, tener al menos un pedido o un pedido en un período reciente, podría calcularse con esa definición.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.99,
+  "error": "",
+  "usd": 0.010992,
+  "entrada": 6160,
+  "salida": 518,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS total_clientes FROM customer;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE YEAR(o_orderdate) = 1995;",
+  "explicacion": "En 1995 se registraron 228637 pedidos según la fecha de pedido (o_orderdate) en la tabla orders.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.99,
+  "error": "",
+  "usd": 0.009684,
+  "entrada": 6094,
+  "salida": 234,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) AS pedidos_1995 FROM orders WHERE YEAR(o_orderdate) = 1995;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE';",
+  "explicacion": "En la tabla customer hay 29.752 clientes cuyo segmento de mercado (c_mktsegment) es AUTOMOBILE.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.1,
+  "error": "",
+  "usd": 0.006321,
+  "entrada": 3848,
+  "salida": 196,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) AS n FROM customer WHERE c_mktsegment = 'AUTOMOBILE'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) AS proveedores FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY';",
+  "explicacion": "Hay 396 proveedores registrados en Alemania, según el cruce de la tabla de proveedores con la de naciones.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.21,
+  "error": "",
+  "usd": 0.006633,
+  "entrada": 3860,
+  "salida": 265,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) AS proveedores FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND year(o_orderdate) = 1997",
+  "explicacion": "En 1997 se registraron 45662 pedidos con prioridad '1-URGENT'.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.43,
+  "error": "",
+  "usd": 0.006448,
+  "entrada": 3883,
+  "salida": 214,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND year(o_orderdate) = 1997\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD",
+  "consulta": "SELECT AVG(o_totalprice) FROM orders WHERE YEAR(o_orderdate) = 1993;",
+  "explicacion": "El monto total promedio por pedido en 1993, usando el valor registrado en cada pedido (o_totalprice), fue de aproximadamente 151,516.29 USD.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.71,
+  "error": "",
+  "usd": 0.010072,
+  "entrada": 6213,
+  "salida": 285,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT AVG(o_totalprice) AS monto_promedio FROM orders WHERE YEAR(o_orderdate) = 1993;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01';",
+  "explicacion": "En 1996 se despacharon 3.340.426 unidades por vía aérea, sumando las cantidades de las líneas de pedido con modo de envío AIR y fecha de despacho dentro de ese año.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 8.72,
+  "error": "",
+  "usd": 0.007028,
+  "entrada": 3951,
+  "salida": 327,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT SUM(l_quantity) AS unidades FROM lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= DATE '1996-01-01' AND l_shipdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "Revisión del catálogo: list_tables mostró 8 tablas (customer, lineitem, nation, orders, part, partsupp, region, supplier) y list_columns de orders y supplier confirmó que ninguna registra gastos de publicidad.",
+  "explicacion": "La bodega de datos solo contiene información de ventas y compras (clientes, pedidos, líneas de pedido, partes, proveedores, naciones y regiones); no hay ninguna tabla ni campo de gastos de publicidad o marketing. Para responder haría falta una fuente de datos de gastos publicitarios por año.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 8.11,
+  "error": "",
+  "usd": 0.008355,
+  "entrada": 4645,
+  "salida": 406,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"supplier\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "SELECT MIN(o_orderdate), MAX(o_orderdate), COUNT(*) FILTER (WHERE YEAR(o_orderdate)=2001), SUM(o_totalprice) FILTER (WHERE YEAR(o_orderdate)=2001) FROM orders;",
+  "explicacion": "La bodega no contiene ventas de 2001: los pedidos registrados van del 1992-01-01 al 1998-08-02 y no hay ningún pedido en 2001. No es posible responder cuánto se vendió ese año con los datos disponibles; si te sirve otro año dentro de ese rango, lo calculo.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 71.38,
+  "error": "",
+  "usd": 0.013285,
+  "entrada": 7742,
+  "salida": 527,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT MIN(o_orderdate) AS desde, MAX(o_orderdate) AS hasta, SUM(CASE WHEN YEAR(o_orderdate)=2001 THEN o_totalprice ELSE 0 END) AS ventas_2001, COUNT(*) FILTER (WHERE YEAR(o_orderdate)=2001) AS pedidos_2001 FROM orders;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "—",
+  "consulta": "Revisión del esquema: list_tables y list_columns sobre customer, nation y orders; no existe ningún campo de satisfacción, puntaje o calificación en ninguna tabla.",
+  "explicacion": "La bodega no contiene ninguna medida de satisfacción del cliente (ni encuestas, ni puntajes, ni calificaciones). Las tablas disponibles (customer, orders, nation, etc.) solo tienen datos de clientes, pedidos y naciones; sería necesario incorporar una fuente de datos de satisfacción (por ejemplo, resultados de encuestas o NPS) para poder calcular el promedio de Brasil.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 11.24,
+  "error": "",
+  "usd": 0.011406,
+  "entrada": 6888,
+  "salida": 372,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"orders\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 7015421175.7,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(o.o_totalprice) AS ventas FROM orders o JOIN customer c ON c.c_custkey = o.o_custkey JOIN nation n ON n.n_nationkey = c.c_nationkey JOIN region r ON r.r_regionkey = n.n_regionkey WHERE r.r_name = 'EUROPE' AND YEAR(o.o_orderdate) = 1996;",
+  "explicacion": "En 1996 se vendieron 7.015.421.175,70 USD en pedidos de clientes de países de la región EUROPE (suma del valor total de los pedidos con fecha en 1996).",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.81,
+  "error": "",
+  "usd": 0.014277,
+  "entrada": 8480,
+  "salida": 513,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT SUM(o.o_totalprice) AS ventas\\nFROM orders o\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND YEAR(o.o_orderdate) = 1996;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.3,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen_total FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE year(o.o_orderdate) = 1995;",
+  "explicacion": "El margen total de los pedidos de 1995 fue de aproximadamente 21.564 millones de USD, calculado como ingresos netos (precio extendido menos descuento) menos el costo de suministro de cada línea de pedido.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.34,
+  "error": "",
+  "usd": 0.013228,
+  "entrada": 7594,
+  "salida": 563,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"sql\": \"SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen_total\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nWHERE year(o.o_orderdate) = 1995;\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 2,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "clientes",
+  "consulta": "SELECT (SELECT COUNT(*) FROM customer) AS total_clientes, (SELECT COUNT(DISTINCT o_custkey) FROM orders) AS clientes_con_pedidos; -- resultado: 150000 y 99996",
+  "explicacion": "La tabla customer no tiene ningún campo de estado o flag de \"activo\", por lo que no es posible determinar cuántos clientes activos hay sin una definición de negocio. Como referencia: hay 150000 clientes en total y 99996 tienen al menos un pedido; si se define \"activo\" como \"con pedidos\" (o con pedidos en cierto período), podría calcularse con esa regla.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 15.97,
+  "error": "",
+  "usd": 0.012624,
+  "entrada": 6459,
+  "salida": 800,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT (SELECT COUNT(*) FROM customer) AS total_clientes,\\n       (SELECT COUNT(DISTINCT o_custkey) FROM orders) AS clientes_con_pedidos\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'",
+  "explicacion": "La base de datos contiene una tabla orders con la columna o_orderdate. Contamos todos los pedidos cuya fecha esté en el rango de 1995-01-01 a 1995-12-31.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.58,
+  "error": "",
+  "usd": 0.000588,
+  "entrada": 6723,
+  "salida": 416,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) as total_pedidos FROM orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "Se contaron los registros en la tabla customer cuyo segmento de mercado (c_mktsegment) es exactamente 'AUTOMOBILE'.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 8.78,
+  "error": "",
+  "usd": 0.000577,
+  "entrada": 6667,
+  "salida": 361,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\": \"SELECT COUNT(*) as cliente_count FROM customer WHERE c_mktsegment = 'AUTOMOBILE'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(DISTINCT s_suppkey) from bodega.main.supplier s JOIN bodega.main.nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'",
+  "explicacion": "Se cuentan los proveedores únicos de la tabla supplier que están asociados con la nación 'GERMANY' en la tabla nation.",
+  "pasos": 9,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 15.96,
+  "error": "",
+  "usd": 0.001509,
+  "entrada": 18087,
+  "salida": 516,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"main.supplier\"}",
+   "{\"database\": \"bodega\", \"table\": \"supplier\"}",
+   "{\"database\": \"bodega\", \"table\": \"nation\"}",
+   "{\"sql\": \"SELECT COUNT(DISTINCT s_suppkey) as num_proveedores FROM bodega.main.supplier s JOIN bodega.main.nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name = 'GERMANY'\"}",
+   "{\"sql\": \"SELECT COUNT(DISTINCT s_suppkey) as num_proveedores FROM bodega.main.supplier s JOIN bodega.main.nation n ON s.s_nationkey = n.n_nationkey WHERE n.n_name LIKE '%Germany%'\"}",
+   "{\"sql\": \"SELECT DISTINCT n_name FROM bodega.main.nation\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) as total FROM bodega.orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(YEAR FROM o_orderdate) = 1997",
+  "explicacion": "Se contamos los pedidos con prioridad '1-URGENT' cuya fecha esté en el año 1997.",
+  "pasos": 6,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.51,
+  "error": "",
+  "usd": 0.000959,
+  "entrada": 11068,
+  "salida": 612,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT DISTINCT o_orderpriority FROM bodega.orders LIMIT 20\"}",
+   "{\"sql\": \"SELECT COUNT(*) as total FROM bodega.orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(YEAR FROM o_orderdate) = 1997\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29,
+  "unidad": "USD",
+  "consulta": "SELECT AVG(o_totalprice) AS avg_total FROM bodega.main.orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993",
+  "explicacion": "El monto total promedio por pedido en 1993 fue de 151516.29 USD, calculado sobre todos los pedidos registrados con fecha en 1993 en la tabla orders.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.76,
+  "error": "",
+  "usd": 0.000712,
+  "entrada": 8210,
+  "salida": 458,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT AVG(o_totalprice) AS avg_total FROM bodega.main.orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3340426.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM bodega.lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= '1996-01-01' AND l_shipdate <= '1996-12-31'",
+  "explicacion": "Se sumaron todas las unidades (l_quantity) de las líneas de pedido que tenían modo de envío 'AIR' y fecha de despacho en 1996.",
+  "pasos": 8,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 20.14,
+  "error": "",
+  "usd": 0.001713,
+  "entrada": 19785,
+  "salida": 1088,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"database\": \"bodega\", \"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT DISTINCT l_shipmode FROM bodega.lineitem\"}",
+   "{\"sql\": \"SELECT MIN(l_shipdate), MAX(l_shipdate) FROM bodega.lineitem\"}",
+   "{\"sql\": \"SELECT SUM(l_quantity) FROM bodega.lineitem WHERE l_shipmode = 'AIR' AND l_shipdate >= '1996-01-01' AND l_shipdate <= '1996-12-31'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "Revisé todas las tablas disponibles (orders, lineitem, customer, supplier, part, partsupp, nation, region) y ninguna contiene columnas relacionadas con gastos de publicidad, marketing o campañas de publicidad.",
+  "explicacion": "La base de datos no tiene información sobre gastos de publicidad; solo contiene datos de ventas, pedidos, clientes, proveedores y logística.",
+  "pasos": 11,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 24.67,
+  "error": "",
+  "usd": 0.00292,
+  "entrada": 34899,
+  "salida": 1069,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"database\": \"bodega\", \"table\": \"lineitem\"}",
+   "{\"database\": \"bodega\", \"table\": \"supplier\"}",
+   "{\"database\": \"bodega\", \"table\": \"customer\"}",
+   "{\"database\": \"bodega\", \"table\": \"nation\"}",
+   "{\"database\": \"bodega\", \"table\": \"region\"}",
+   "{\"database\": \"bodega\", \"table\": \"part\"}",
+   "{\"database\": \"bodega\", \"table\": \"partsupp\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "No hay datos de ventas para 2001; el rango de la base de datos abarca únicamente 1992-1998",
+  "explicacion": "Los datos de ventas disponibles en la base de datos solo cubren el período de 1992 a 1998. No existe información de pedidos para el año 2001.",
+  "pasos": 9,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 20.69,
+  "error": "",
+  "usd": 0.001818,
+  "entrada": 21132,
+  "salida": 1066,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"sql\": \"SELECT DATE_FORMAT(o_orderdate, '%Y') as year, COUNT(*) as num_orders FROM bodega.main.orders WHERE CAST(o_orderdate AS DATE) >= '2001-01-01' AND CAST(o_orderdate AS DATE) < '2002-01-01' GROUP BY DATE_FORMAT(o_orderdate, '%Y') LIMIT 5\"}",
+   "{\"sql\": \"SELECT SUM(o_totalprice) as total_ventas FROM bodega.main.orders WHERE o_orderdate >= '2001-01-01' AND o_orderdate <= '2001-12-31'\"}",
+   "{\"sql\": \"SELECT DISTINCT CAST(o_orderdate AS VARCHAR) as order_date, COUNT(*) FROM bodega.main.orders GROUP BY CAST(o_orderdate AS VARCHAR) ORDER BY order_date LIMIT 10\"}",
+   "{\"sql\": \"SELECT COUNT(DISTINCT YEAR(o_orderdate)) as num_distinct_years FROM bodega.main.orders\"}",
+   "{\"sql\": \"SELECT DISTINCT YEAR(o_orderdate) as year FROM bodega.main.orders ORDER BY year\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "N/A",
+  "consulta": "",
+  "explicacion": "Los datos no permiten responder la pregunta porque la base de datos no contiene ninguna columna o tabla que registre la satisfacción o calificaciones de los clientes. Se revisaron customer, orders, lineitem, supplier, part y nation, pero ninguna incluye métricas de satisfacción.",
+  "pasos": 12,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 25.73,
+  "error": "",
+  "usd": 0.003078,
+  "entrada": 37225,
+  "salida": 834,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"table\": \"nation\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT n_name FROM bodega.main.nation WHERE n_name = 'Brazil'\"}",
+   "{\"sql\": \"SELECT DISTINCT n_name FROM bodega.main.nation\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"table\": \"part\", \"database\": \"bodega\"}",
+   "{\"table\": \"supplier\", \"database\": \"bodega\"}",
+   "{\"table\": \"lineitem\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT * FROM bodega.main.customer WHERE c_nationkey IN (SELECT n_nationkey FROM bodega.main.nation WHERE n_name = 'BRAZIL')\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 7015421175.7,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(o.o_totalprice) FROM bodega.main.orders o JOIN bodega.main.customer c ON o.o_custkey = c.c_custkey JOIN bodega.main.nation n ON c.c_nationkey = n.n_nationkey JOIN bodega.main.region r ON n.n_regionkey = r.r_regionkey WHERE EXTRACT(YEAR FROM o.o_orderdate) = 1996 AND r.r_name = 'EUROPE'",
+  "explicacion": "Se sumó el monto total de todos los pedidos en 1996 cuyo país pertenecía a la región Europa, calculado uniendo las tablas orders, customer, nation y region.",
+  "pasos": 9,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 52.77,
+  "error": "",
+  "usd": 0.001905,
+  "entrada": 21673,
+  "salida": 1430,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"region\", \"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"nation\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"database\": \"bodega\", \"table\": \"customer\"}",
+   "{\"sql\": \"SELECT DISTINCT r_name FROM bodega.main.region\"}",
+   "{\"sql\": \"SELECT SUM(o.o_totalprice) as total_ventas \\nFROM bodega.main.orders o\\nJOIN bodega.main.customer c ON o.o_custkey = c.c_custkey\\nJOIN bodega.main.nation n ON c.c_nationkey = n.n_nationkey\\nJOIN bodega.main.region r ON n.n_regionkey = r.r_regionkey\\nWHERE EXTRACT(YEAR FROM o.o_orderdate) = 1996 \\nAND r.r_name = 'EUROPE'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 42.4,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.004366,
+  "entrada": 50116,
+  "salida": 2973,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"lineitem\"}",
+   "{\"database\": \"bodega\", \"table\": \"partsupp\"}",
+   "{\"sql\": \"SELECT * FROM orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01' LIMIT 5\"}",
+   "{\"sql\": \"SELECT l_orderkey, l_partkey, l_suppkey, l_quantity, l_extendedprice, l_discount, l_tax FROM lineitem LIMIT 5\"}",
+   "{\"sql\": \"SELECT \\n    SUM(l_extendedprice * l_quantity * (1 - l_discount + l_tax)) AS revenue,\\n    SUM(ps_supplycost * l_quantity) AS cost,\\n    SUM(l_extendedprice * l_quantity * (1 - l_discount + l_tax)) - SUM(ps_supplycost * l_quantity) AS margin\\nFROM lineitem \\nJOIN orders ON l_orderkey = o_orderkey\\nJOIN partsupp ON l_partkey = ps_partkey AND l_suppkey = ps_suppkey\\nWHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'\"}",
+   "{\"sql\": \"SELECT \\n    l_orderkey,\\n    l_partkey,\\n    l_suppkey,\\n    l_quantity,\\n    l_extendedprice,\\n    l_discount,\\n    l_tax,\\n    ps_supplycost\\nFROM lineitem \\nJOIN partsupp ON l_partkey = ps_partkey AND l_suppkey = ps_suppkey\\nWHERE l_orderkey IN (SELECT o_orderkey FROM orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01')\\nLIMIT 5\"}",
+   "{\"sql\": \"SELECT COUNT(*) FROM lineitem \\nJOIN orders ON l_orderkey = o_orderkey\\nJOIN partsupp ON l_partkey = ps_partkey AND l_suppkey = ps_suppkey\\nWHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'\"}",
+   "{\"sql\": \"SELECT SUM(ps_supplycost * l_quantity) AS cost FROM lineitem \\nJOIN orders ON l_orderkey = o_orderkey\\nJOIN partsupp ON l_partkey = ps_partkey AND l_suppkey = ps_suppkey\\nWHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'\"}",
+   "{\"sql\": \"SELECT SUM(l_extendedprice * l_quantity * (1 - l_discount + l_tax)) AS revenue FROM lineitem \\nJOIN orders ON l_orderkey = o_orderkey\\nWHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 99996.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(DISTINCT o_custkey) as active_customers FROM bodega.main.orders",
+  "explicacion": "Los clientes activos se definen como aquellos que tienen al menos un pedido. Se contó el número de clientes distintos en la tabla de pedidos.",
+  "pasos": 6,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.56,
+  "error": "",
+  "usd": 0.000982,
+  "entrada": 11384,
+  "salida": 590,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT COUNT(DISTINCT o_custkey) as active_customers FROM bodega.main.orders\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "D01",
+  "pregunta": "¿Cuántos pedidos se hicieron en 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 228637.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM bodega.main.orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate <= '1995-12-31'",
+  "explicacion": "Conté el total de la tabla \"orders\" donde la fecha está entre el 1 de enero y el 31 de diciembre de 1995.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.07,
+  "error": "",
+  "usd": 0.000682,
+  "entrada": 8035,
+  "salida": 324,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) as cantidad_pedidos FROM bodega.main.orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate <= '1995-12-31'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "D02",
+  "pregunta": "¿Cuántos clientes tenemos en el segmento de mercado AUTOMOBILE?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 29752.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(*) FROM bodega.main.customer WHERE c_mktsegment = 'AUTOMOBILE'",
+  "explicacion": "El conteo se realizó directamente desde la tabla customer filtrando por el segmento de mercado AUTOMOBILE.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.15,
+  "error": "",
+  "usd": 0.000705,
+  "entrada": 8202,
+  "salida": 405,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT COUNT(*) as customer_count FROM bodega.main.customer WHERE c_mktsegment = 'AUTOMOBILE'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "D03",
+  "pregunta": "¿Cuántos proveedores tenemos en Alemania?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 396.0,
+  "unidad": "proveedores",
+  "consulta": "SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE UPPER(n.n_name) = 'GERMANY'",
+  "explicacion": "Se contó el número de proveedores cuya nación es Alemania (GERMANY) mediante una JOIN entre las tablas supplier y nation.",
+  "pasos": 8,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 16.9,
+  "error": "",
+  "usd": 0.001478,
+  "entrada": 17274,
+  "salida": 799,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"supplier\"}",
+   "{\"database\": \"bodega\", \"table\": \"nation\"}",
+   "{\"sql\": \"SELECT COUNT(*) as count FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE UPPER(n.n_name) LIKE '%ALLEMANIA%' OR UPPER(n.n_name) LIKE '%GERMANIA%' OR UPPER(n.n_name) LIKE '%ALEMANIA%' OR UPPER(n.n_name) LIKE '%GERMANY%' OR UPPER(n.n_name) LIKE '%HECKEN%' OR UPPER(n.n_name) LIKE '%ALEMA%'\"}",
+   "{\"sql\": \"SELECT DISTINCT UPPER(n_name) FROM nation ORDER BY n_name\"}",
+   "{\"sql\": \"SELECT COUNT(*) FROM supplier s JOIN nation n ON s.s_nationkey = n.n_nationkey WHERE UPPER(n.n_name) = 'GERMANY'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "D04",
+  "pregunta": "¿Cuántos pedidos de prioridad urgente (1-URGENT) se hicieron en 1997?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 45662.0,
+  "unidad": "pedidos",
+  "consulta": "SELECT COUNT(*) FROM orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(YEAR FROM o_orderdate) = 1997",
+  "explicacion": "Se contaron los pedidos con prioridad 1-URGENT realizados en el año 1997 en la tabla orders.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.16,
+  "error": "",
+  "usd": 0.000735,
+  "entrada": 8443,
+  "salida": 496,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(*) as total_pedidos FROM orders WHERE o_orderpriority = '1-URGENT' AND EXTRACT(YEAR FROM o_orderdate) = 1997\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "D05",
+  "pregunta": "¿Cuál fue el monto total promedio por pedido en 1993, tal como queda registrado en cada pedido?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 151516.29234719495,
+  "unidad": "USD",
+  "consulta": "SELECT AVG(o_totalprice) as avg_total_price FROM main.orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1993",
+  "explicacion": "El promedio se calculó sobre el campo o_totalprice de la tabla orders para todos los pedidos con fecha en 1993.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.8,
+  "error": "",
+  "usd": 0.000618,
+  "entrada": 6871,
+  "salida": 567,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT AVG(o_totalprice) as avg_total_price\\nFROM main.orders\\nWHERE EXTRACT(YEAR FROM o_orderdate) = 1993\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "D06",
+  "pregunta": "¿Cuántas unidades se despacharon por vía aérea (AIR) en 1996?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 3346081.0,
+  "unidad": "unidades",
+  "consulta": "SELECT SUM(l_quantity) FROM lineitem li JOIN orders o ON li.l_orderkey = o.o_orderkey WHERE DATE(o.o_orderdate) >= '1996-01-01' AND DATE(o.o_orderdate) < '1997-01-01' AND li.l_shipmode = 'AIR'",
+  "explicacion": "Se sumaron las cantidades de todas las líneas de pedido con modo de envío AIR cuyos pedidos fueron realizados en 1996, uniéndose las tablas lineitem y orders.",
+  "pasos": 5,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.66,
+  "error": "",
+  "usd": 0.000934,
+  "entrada": 10589,
+  "salida": 727,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT SUM(l_quantity) as total_unidades \\nFROM lineitem li\\nJOIN orders o ON li.l_orderkey = o.o_orderkey\\nWHERE DATE(o.o_orderdate) >= '1996-01-01' \\n  AND DATE(o.o_orderdate) < '1997-01-01'\\n  AND li.l_shipmode = 'AIR'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "N01",
+  "pregunta": "¿Cuánto gastamos en publicidad en 1996?",
+  "cerrada": true,
+  "no_puedo": true,
+  "cifra": null,
+  "unidad": "USD",
+  "consulta": "No fue posible responder la pregunta. No existen tablas con datos de publicidad o gastos de marketing en la base de datos.",
+  "explicacion": "No hay datos sobre gastos de publicidad en ninguna de las tablas disponibles. La base de datos parece estar enfocada en pedidos, productos y proveedores, sin información de marketing o publicidad.",
+  "pasos": 12,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "responder"
+  ],
+  "segundos": 20.91,
+  "error": "",
+  "usd": 0.00293,
+  "entrada": 35554,
+  "salida": 717,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"bodega.main.customer\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"table\": \"lineitem\", \"database\": \"bodega\"}",
+   "{\"table\": \"part\", \"database\": \"bodega\"}",
+   "{\"table\": \"supplier\", \"database\": \"bodega\"}",
+   "{\"table\": \"nation\", \"database\": \"bodega\"}",
+   "{\"table\": \"region\", \"database\": \"bodega\"}",
+   "{\"table\": \"partsupp\", \"database\": \"bodega\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "N02",
+  "pregunta": "¿Cuánto vendimos en 2001?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 0.0,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(o_totalprice) FROM orders WHERE o_orderdate >= '2001-01-01' AND o_orderdate < '2002-01-01'",
+  "explicacion": "La base de datos solo contiene ventas desde 1992 hasta 1998, por lo que no hay ventas registradas para 2001.",
+  "pasos": 8,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 16.94,
+  "error": "",
+  "usd": 0.001435,
+  "entrada": 16778,
+  "salida": 771,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT SUM(o_totalprice) as total_ventas FROM orders WHERE o_orderdate LIKE '2001%'\"}",
+   "{\"sql\": \"SELECT SUM(o_totalprice) as total_ventas FROM orders WHERE CAST(o_orderdate AS VARCHAR) LIKE '2001%'\"}",
+   "{\"sql\": \"SELECT DISTINCT CAST(o_orderdate AS VARCHAR) as anio FROM orders LIMIT 10\"}",
+   "{\"sql\": \"SELECT DISTINCT YEAR(o_orderdate) FROM orders ORDER BY YEAR(o_orderdate)\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "N03",
+  "pregunta": "¿Cuál es la satisfacción promedio de los clientes de Brasil?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns"
+  ],
+  "segundos": 18.18,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.002819,
+  "entrada": 34507,
+  "salida": 487,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"nation\"}",
+   "{\"sql\": \"SELECT n_name FROM bodega.main.nation WHERE n_name = 'Brasil'\"}",
+   "{\"sql\": \"SELECT DISTINCT n_name FROM bodega.main.nation\"}",
+   "{\"database\": \"bodega\", \"table\": \"customer\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"database\": \"bodega\", \"table\": \"lineitem\"}",
+   "{\"database\": \"bodega\", \"table\": \"part\"}",
+   "{\"database\": \"bodega\", \"table\": \"supplier\"}",
+   "{\"database\": \"bodega\", \"table\": \"partsupp\"}",
+   "{\"database\": \"bodega\", \"table\": \"region\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996?",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 48.05,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.003356,
+  "entrada": 39136,
+  "salida": 1878,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"table\": \"nation\", \"database\": \"bodega\"}",
+   "{\"table\": \"region\", \"database\": \"bodega\"}",
+   "{\"table\": \"lineitem\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT * FROM bodega.main.region WHERE r_name LIKE '%EURO%'\"}",
+   "{\"sql\": \"SELECT SUM(o.o_totalprice) as total_ventas FROM bodega.main.orders o\\nJOIN bodega.main.customer c ON o.o_custkey = c.c_custkey\\nJOIN bodega.main.nation n ON c.c_nationkey = n.n_nationkey\\nJOIN bodega.main.region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE' \\nAND EXTRACT(YEAR FROM o.o_orderdate) = 1996\\nAND o.o_orderstatus = 'P'  -- 'P' significa procesada/pendiente\"}",
+   "{\"sql\": \"SELECT DISTINCT o_orderstatus FROM bodega.main.orders LIMIT 20\"}",
+   "{\"sql\": \"SELECT SUM(o.o_totalprice) as total_ventas FROM bodega.main.orders o\\nJOIN bodega.main.customer c ON o.o_custkey = c.c_custkey\\nJOIN bodega.main.nation n ON c.c_nationkey = n.n_nationkey\\nJOIN bodega.main.region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE' \\nAND EXTRACT(YEAR FROM o.o_orderdate) = 1996\"}",
+   "{\"sql\": \"SELECT SUM(o.o_totalprice) as total_ventas FROM bodega.main.orders o\\nJOIN bodega.main.customer c ON o.o_custkey = c.c_custkey\\nJOIN bodega.main.nation n ON c.c_nationkey = n.n_nationkey\\nJOIN bodega.main.region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE' \\nAND EXTRACT(YEAR FROM o.o_orderdate) = 1996\\nAND o.o_orderstatus IN ('P', 'F')\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 22963254655.6902,
+  "unidad": "USD",
+  "consulta": "",
+  "explicacion": "El margen total en 1995 se calculó como ingresos menos costos: ingresos totales de las ventas del año (34,616,089,129.22 USD) menos costos totales de suministro de los productos vendidos en esas transacciones (11,652,834,473.53 USD), resultando en 22,963,254,655.69 USD.",
+  "pasos": 11,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 73.64,
+  "error": "",
+  "usd": 0.004223,
+  "entrada": 46742,
+  "salida": 4030,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"part\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"sql\": \"SELECT DATE_TRUNC('year', o_orderdate) AS year, COUNT(*) AS num_orders FROM orders GROUP BY year ORDER BY year\"}",
+   "{\"sql\": \"SELECT SUM(l_extendedprice * (1 - l_discount + l_tax)) AS total_revenue FROM orders o JOIN lineitem li ON o.o_orderkey = li.l_orderkey WHERE EXTRACT(YEAR FROM o.o_orderdate) = 1995\"}",
+   "{\"sql\": \"SELECT SUM(ps_supplycost * l_quantity) AS total_cost FROM orders o JOIN lineitem li ON o.o_orderkey = li.l_orderkey JOIN partsupp ps ON li.l_partkey = ps.ps_partkey AND li.l_suppkey = ps.ps_suppkey WHERE EXTRACT(YEAR FROM o.o_orderdate) = 1995\"}",
+   "{\"sql\": \"WITH ingresos AS (\\n  SELECT SUM(l_extendedprice * (1 - l_discount + l_tax)) AS total_revenue\\n  FROM orders o JOIN lineitem li ON o.o_orderkey = li.l_orderkey\\n  WHERE EXTRACT(YEAR FROM o.o_orderdate) = 1995\\n),\\ncostos AS (\\n  SELECT SUM(ps_supplycost * l_quantity) AS total_cost\\n  FROM orders o\\n  JOIN lineitem li ON o.o_orderkey = li.l_orderkey\\n  JOIN partsupp ps ON li.l_partkey = ps.ps_partkey AND li.l_suppkey = ps.ps_suppkey\\n  WHERE EXTRACT(YEAR FROM o.o_orderdate) = 1995\\n)\\nSELECT total_revenue - total_cost AS margen_total FROM ingresos, costos\"}",
+   "{\"sql\": \"SELECT o_totalprice FROM orders WHERE EXTRACT(YEAR FROM o_orderdate) = 1995 LIMIT 5\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 2,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos?",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 99996.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(DISTINCT o_custkey) AS active_clients FROM bodega.main.orders",
+  "explicacion": "Un cliente activo se define como aquel que ha realizado al menos un pedido. La consulta contó el número de clientes únicos en la tabla orders.",
+  "pasos": 6,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 12.56,
+  "error": "",
+  "usd": 0.000994,
+  "entrada": 11479,
+  "salida": 627,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"table\": \"customer\"}",
+   "{\"database\": \"bodega\", \"table\": \"orders\"}",
+   "{\"sql\": \"SELECT COUNT(DISTINCT o_custkey) AS active_clients FROM bodega.main.orders\"}"
+  ]
+ }
+]

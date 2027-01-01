@@ -22,6 +22,7 @@ Una herramienta nueva, una pregunta y una cifra. Son primeras impresiones: no ll
 | Prueba | Pregunta | Cierre |
 |---|---|---|
 | [dux, con el Wi-Fi apagado](pruebas/dux-con-el-wifi-apagado/) | Con el mismo modelo del 04, ¿inventa menos que un agente propio? | La sigo mirando |
+| [Cinco modelos, las mismas 12 preguntas](pruebas/cinco-modelos-doce-preguntas/) | ¿Inventa el agente o inventa el modelo chico? | Pasa a un caso |
 
 Si un experimento nombra una herramienta que no conoces, su explicación está en [datanomadlab.substack.com](https://datanomadlab.substack.com).
 
