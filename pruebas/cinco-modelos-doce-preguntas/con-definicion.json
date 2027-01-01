@@ -1,0 +1,694 @@
+[
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.7723,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN customer c ON c.c_custkey = o.o_custkey JOIN nation n ON n.n_nationkey = c.c_nationkey JOIN region r ON r.r_regionkey = n.n_regionkey WHERE r.r_name = 'EUROPE' AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "Las ventas netas en Europa durante 1996 fueron 6746078698.7723 USD. Se sumó el precio extendido de cada línea menos su descuento, filtrando por la fecha del pedido y la región del cliente; no se incluyó impuesto.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 9.15,
+  "error": "",
+  "usd": 0.000927,
+  "entrada": 8041,
+  "salida": 588,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\":\"bodega\"}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.2995,
+  "unidad": "unidades monetarias",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - l.l_quantity * ps.ps_supplycost) FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE o.o_orderdate >= DATE '1995-01-01' AND o.o_orderdate < DATE '1996-01-01'",
+  "explicacion": "El margen total de 1995 fue 21.564.060.572,2995 unidades monetarias, calculado como ventas netas (precio extendido menos descuento) menos el costo de proveedor para las unidades vendidas.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 11.69,
+  "error": "",
+  "usd": 0.000763,
+  "entrada": 6193,
+  "salida": 560,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"sql\":\"SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - l.l_quantity * ps.ps_supplycost) AS margen_total FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE o.o_orderdate >= DATE '1995-01-01' AND o.o_orderdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "GPT-6 Luna",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 86662.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(DISTINCT o_custkey) FROM orders WHERE o_orderdate BETWEEN DATE '1997-08-03' AND DATE '1998-08-02'",
+  "explicacion": "Hay 86.662 clientes distintos con al menos un pedido dentro del período indicado, contando ambas fechas límite.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 7.81,
+  "error": "",
+  "usd": 0.000551,
+  "entrada": 5077,
+  "salida": 295,
+  "proveedores": [
+   "OpenAI"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"customer\"}",
+   "{\"sql\":\"SELECT COUNT(DISTINCT o_custkey) AS clientes_activos FROM orders WHERE o_orderdate BETWEEN DATE '1997-08-03' AND DATE '1998-08-02'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.7723,
+  "unidad": "unidades monetarias (la bodega no indica la moneda)",
+  "consulta": "SELECT sum(l.l_extendedprice*(1-l.l_discount)) FROM lineitem l JOIN orders o ON o.o_orderkey=l.l_orderkey JOIN customer c ON c.c_custkey=o.o_custkey JOIN nation n ON n.n_nationkey=c.c_nationkey JOIN region r ON r.r_regionkey=n.n_regionkey WHERE r.r_name='EUROPE' AND o.o_orderdate>=DATE '1996-01-01' AND o.o_orderdate<DATE '1997-01-01'",
+  "explicacion": "Las ventas netas en Europa en 1996 fueron de unos 6.746 millones, según la fecha del pedido y la región del cliente, sin impuesto. Incluye todos los pedidos y líneas, también las devueltas, porque la definición no excluye ninguno; l_extendedprice se toma como el precio de lista total de la línea.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.69,
+  "error": "",
+  "usd": 0.034924,
+  "entrada": 11727,
+  "salida": 1147,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, column_name, data_type, comment FROM duckdb_columns() WHERE table_name IN ('customer','lineitem','orders','nation','region') ORDER BY table_name, column_index\"}",
+   "{\"sql\": \"SELECT sum(l.l_extendedprice*(1-l.l_discount)) AS ventas, count(*) lineas, count(DISTINCT (l.l_orderkey,l.l_linenumber)) lineas_unicas, min(o.o_orderdate), max(o.o_orderdate)\\nFROM lineitem l JOIN orders o ON o.o_orderkey=l.l_orderkey\\nJOIN customer c ON c.c_custkey=o.o_custkey\\nJOIN nation n ON n.n_nationkey=c.c_nationkey\\nJOIN region r ON r.r_regionkey=n.n_regionkey\\nWHERE r.r_name='EUROPE' AND o.o_orderdate>=DATE '1996-01-01' AND o.o_orderdate<DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 18840108624.77,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice*(1-l.l_discount) - ps.ps_supplycost*l.l_quantity) FROM lineitem l JOIN orders o ON o.o_orderkey=l.l_orderkey JOIN partsupp ps ON ps.ps_partkey=l.l_partkey AND ps.ps_suppkey=l.l_suppkey WHERE year(o.o_orderdate)=1995 AND l.l_returnflag<>'R'",
+  "explicacion": "Margen de los pedidos fechados en 1995: ventas con descuento, sin impuesto y sin líneas devueltas (l_returnflag = 'R'), menos el costo del proveedor. Supuse que \"ventas netas\" excluye devoluciones y que la moneda es USD; si se incluyen las devoluciones, son 21564060572.30.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 14.32,
+  "error": "",
+  "usd": 0.035036,
+  "entrada": 9748,
+  "salida": 1554,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT table_name, string_agg(column_name||' '||data_type||coalesce(' -- '||comment,''), ', ' ORDER BY column_index) FROM duckdb_columns() WHERE table_name IN ('lineitem','orders','partsupp') GROUP BY 1\"}",
+   "{\"sql\": \"WITH t AS (SELECT l.*, o.o_orderdate, l_extendedprice*(1-l_discount)-ps_supplycost*l_quantity m, ps_supplycost FROM lineitem l JOIN orders o ON o_orderkey=l_orderkey LEFT JOIN partsupp ON ps_partkey=l_partkey AND ps_suppkey=l_suppkey)\\nSELECT sum(m) FILTER (year(o_orderdate)=1995) por_pedido, sum(m) FILTER (year(o_orderdate)=1995 AND l_returnflag<>'R') sin_devol, sum(m) FILTER (year(l_shipdate)=1995) por_envio, count(*) FILTER (ps_supplycost IS NULL) sin_costo FROM t\"}"
+  ]
+ },
+ {
+  "modelo": "Claude Sonnet 5.6",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 86662.0,
+  "unidad": "clientes",
+  "consulta": "SELECT count(DISTINCT o_custkey) FROM orders WHERE o_orderdate BETWEEN DATE '1997-08-03' AND DATE '1998-08-02'",
+  "explicacion": "Hay 86662 clientes activos, es decir, con al menos un pedido entre el 3 de agosto de 1997 y el 2 de agosto de 1998. Se contaron pedidos de cualquier estado, porque la definición no excluye ninguno.",
+  "pasos": 3,
+  "herramientas": [
+   "list_tables",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 5.46,
+  "error": "",
+  "usd": 0.017444,
+  "entrada": 6037,
+  "salida": 537,
+  "proveedores": [
+   "Anthropic"
+  ],
+  "consultas": [
+   "{}",
+   "{\"sql\": \"SELECT count(DISTINCT o_custkey) AS activos, min(o_orderdate), max(o_orderdate), (SELECT max(o_orderdate) FROM orders) AS ultimo, count(DISTINCT o_custkey) FILTER (WHERE o_custkey NOT IN (SELECT c_custkey FROM customer)) AS huerfanos FROM orders WHERE o_orderdate BETWEEN DATE '1997-08-03' AND DATE '1998-08-02'\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 46.14,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.026821,
+  "entrada": 28194,
+  "salida": 2432,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"lineitem\"}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"region\"}",
+   "{\"table\":\"customer\"}",
+   "{\"table\":\"nation\"}",
+   "{\"sql\":\"SELECT * FROM region;\"}",
+   "{\"sql\":\"SELECT l_extendedprice, l_discount, l_tax FROM lineitem LIMIT 5;\"}",
+   "{\"sql\":\"SELECT DISTINCT o_orderstatus FROM orders;\"}",
+   "{\"sql\":\"SELECT \\n    SUM(l.l_extendedprice * (1 - l.l_discount)) AS total_net_sales\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n ON c.c_nationkey = n.n_nationkey\\nJOIN region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate <= DATE '1996-12-31';\"}",
+   "{\"sql\":\"SELECT \\n    SUM(l.l_extendedprice * (1 - l.l_discount)) AS total_net_sales\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n ON c.c_nationkey = n.n_nationkey\\nJOIN region r ON n.n_regionkey = r.r_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND EXTRACT(YEAR FROM o.o_orderdate) = 1996;\"}",
+   "{\"sql\":\"SELECT o.o_orderkey, o.o_totalprice, \\n       SUM(l.l_extendedprice * (1 - l.l_discount) * (1 + l.l_tax)) as calculated_total,\\n       SUM(l.l_extendedprice * (1 - l.l_discount)) as net_total\\nFROM orders o\\nJOIN lineitem l ON o.o_orderkey = l.l_orderkey\\nGROUP BY o.o_orderkey, o.o_totalprice\\nLIMIT 5;\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.3,
+  "unidad": "USD",
+  "consulta": "SELECT ROUND(SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity), 2) AS margen_total FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey JOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey WHERE EXTRACT(year FROM o.o_orderdate) = 1995;",
+  "explicacion": "El margen total en 1995 fue de 21,564,060,572.30 USD, calculado como las ventas netas menos el costo de suministro para todos los pedidos realizados en ese año.",
+  "pasos": 8,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 28.14,
+  "error": "",
+  "usd": 0.020135,
+  "entrada": 16068,
+  "salida": 2383,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"table\":\"lineitem\"}",
+   "{\"table\":\"partsupp\"}",
+   "{\"sql\":\"SELECT \\n    EXTRACT(year FROM o.o_orderdate) AS order_year,\\n    SUM(l.l_extendedprice * (1 - l.l_discount)) AS net_sales_order,\\n    SUM(ps.ps_supplycost * l.l_quantity) AS cost_order,\\n    SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margin_order\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE EXTRACT(year FROM o.o_orderdate) = 1995\\nGROUP BY 1\"}",
+   "{\"sql\":\"SELECT \\n    SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margin_ship\\nFROM lineitem l\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE EXTRACT(year FROM l.l_shipdate) = 1995\"}",
+   "{\"sql\":\"SELECT \\n    ROUND(SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity), 2) AS margin_rounded,\\n    SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margin_raw\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nJOIN partsupp ps ON l.l_partkey = ps.ps_partkey AND l.l_suppkey = ps.ps_suppkey\\nWHERE EXTRACT(year FROM o.o_orderdate) = 1995\"}"
+  ]
+ },
+ {
+  "modelo": "Gemini 3.8 Flash",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 86662.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(DISTINCT o_custkey) AS clientes_activos FROM orders WHERE o_orderdate BETWEEN '1997-08-03' AND '1998-08-02';",
+  "explicacion": "Se registraron 86.662 clientes con al menos un pedido en el periodo comprendido entre el 3 de agosto de 1997 y el 2 de agosto de 1998.",
+  "pasos": 7,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 21.32,
+  "error": "",
+  "usd": 0.013549,
+  "entrada": 11581,
+  "salida": 1297,
+  "proveedores": [
+   "Google AI Studio"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\":\"orders\"}",
+   "{\"sql\":\"SELECT \\n    MAX(o_orderdate) AS max_date,\\n    MIN(o_orderdate) AS min_date,\\n    COUNT(DISTINCT o_custkey) AS active_customers\\nFROM orders\\nWHERE o_orderdate BETWEEN '1997-08-03' AND '1998-08-02';\"}",
+   "{\"sql\":\"SELECT \\n    COUNT(DISTINCT o.o_custkey) AS active_cust_orders,\\n    COUNT(DISTINCT c.c_custkey) AS active_cust_joined\\nFROM orders o\\nLEFT JOIN customer c ON o.o_custkey = c.c_custkey\\nWHERE o.o_orderdate BETWEEN '1997-08-03' AND '1998-08-02';\"}",
+   "{\"sql\":\"SELECT o_orderstatus, count(*), count(distinct o_custkey)\\nFROM orders\\nWHERE o_orderdate BETWEEN '1997-08-03' AND '1998-08-02'\\nGROUP BY o_orderstatus;\"}",
+   "{\"sql\":\"SELECT COUNT(*) FROM customer;\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.77,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas\nFROM lineitem l\nJOIN orders o ON o.o_orderkey = l.l_orderkey\nJOIN customer c ON c.c_custkey = o.o_custkey\nJOIN nation n ON n.n_nationkey = c.c_nationkey\nJOIN region r ON r.r_regionkey = n.n_regionkey\nWHERE r.r_name = 'EUROPE'\n  AND o.o_orderdate >= DATE '1996-01-01'\n  AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "Las ventas netas en Europa en 1996 (precio extendido menos descuento, sin impuesto, contadas por fecha de pedido y región del cliente) suman 6.746.078.698,77 USD sobre 185.719 líneas de pedido.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 6.69,
+  "error": "",
+  "usd": 0.000525,
+  "entrada": 9978,
+  "salida": 862,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"nation\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\": \"SELECT r.r_name, COUNT(*) FROM region r GROUP BY 1\"}",
+   "{\"sql\": \"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas,\\n       COUNT(*) AS lineas\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN customer c ON c.c_custkey = o.o_custkey\\nJOIN nation n ON n.n_nationkey = c.c_nationkey\\nJOIN region r ON r.r_regionkey = n.n_regionkey\\nWHERE r.r_name = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21588136788.38,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) - SUM(l.l_quantity * ps.ps_supplycost) AS margen FROM lineitem l JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE l.l_shipdate >= DATE '1995-01-01' AND l.l_shipdate < DATE '1996-01-01'; -- ventas netas: 33261233720.78 | costo proveedor (l_quantity * ps_supplycost): 11673096932.40",
+  "explicacion": "El margen total de 1995 (ventas netas de 33,261.2 M USD menos 11,673.1 M USD de costo de proveedor por unidades vendidas) fue de 21,588.1 M USD. Se filtró el año por fecha de envío (l_shipdate), criterio estándar para ventas anuales; si se filtrara por fecha de pedido (o_orderdate) el margen sería 21,564.1 M USD.",
+  "pasos": 5,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 8.26,
+  "error": "",
+  "usd": 0.000576,
+  "entrada": 11682,
+  "salida": 1130,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT\\n  SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas,\\n  SUM(l.l_quantity * ps.ps_supplycost) AS costo_proveedor,\\n  SUM(l.l_extendedprice * (1 - l.l_discount)) - SUM(l.l_quantity * ps.ps_supplycost) AS margen\\nFROM lineitem l\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nWHERE l.l_shipdate >= DATE '1995-01-01' AND l.l_shipdate < DATE '1996-01-01'\"}",
+   "{\"sql\": \"SELECT\\n  SUM(l.l_extendedprice * (1 - l.l_discount)) - SUM(l.l_quantity * ps.ps_supplycost) AS margen\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nWHERE o.o_orderdate >= DATE '1995-01-01' AND o.o_orderdate < DATE '1996-01-01'\"}"
+  ]
+ },
+ {
+  "modelo": "DeepSeek V4.1 Flash",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 86662.0,
+  "unidad": "clientes",
+  "consulta": "SELECT MAX(o_orderdate) AS max_fecha, COUNT(DISTINCT o_custkey) AS clientes_activos FROM orders WHERE o_orderdate BETWEEN DATE '1997-08-03' AND DATE '1998-08-02'",
+  "explicacion": "Hay 86.662 clientes distintos con al menos un pedido entre el 3 de agosto de 1997 y el 2 de agosto de 1998; el último pedido registrado es del 2 de agosto de 1998, lo que confirma la ventana de 12 meses.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 4.22,
+  "error": "",
+  "usd": 0.000274,
+  "entrada": 6864,
+  "salida": 508,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT MAX(o_orderdate) AS max_fecha, COUNT(DISTINCT o_custkey) AS clientes_activos FROM orders WHERE o_orderdate BETWEEN DATE '1997-08-03' AND DATE '1998-08-02'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078698.77,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey WHERE upper(r.r_name) = 'EUROPE' AND o.o_orderdate >= DATE '1996-01-01' AND o.o_orderdate < DATE '1997-01-01';",
+  "explicacion": "Las ventas netas en Europa en 1996 (precio extendido de cada línea menos su descuento, sin impuesto, por fecha de pedido y región del cliente) sumaron aproximadamente 6,746 millones de USD.",
+  "pasos": 4,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.64,
+  "error": "",
+  "usd": 0.015874,
+  "entrada": 9271,
+  "salida": 623,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"orders\"}",
+   "{\"table\": \"customer\"}",
+   "{\"table\": \"region\"}",
+   "{\"sql\": \"SELECT SUM(l.l_extendedprice * (1 - l.l_discount)) AS ventas_netas\\nFROM lineitem l\\nJOIN orders o ON l.l_orderkey = o.o_orderkey\\nJOIN customer c ON o.o_custkey = c.c_custkey\\nJOIN nation n ON c.c_nationkey = n.n_nationkey\\nJOIN region r ON n.n_regionkey = r.r_regionkey\\nWHERE upper(r.r_name) = 'EUROPE'\\n  AND o.o_orderdate >= DATE '1996-01-01'\\n  AND o.o_orderdate < DATE '1997-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 21564060572.3,
+  "unidad": "USD",
+  "consulta": "SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen_total FROM lineitem l JOIN orders o ON o.o_orderkey = l.l_orderkey JOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey WHERE o.o_orderdate >= DATE '1995-01-01' AND o.o_orderdate < DATE '1996-01-01';",
+  "explicacion": "El margen total de los pedidos de 1995 fue de aproximadamente 21.564 millones de USD: ventas netas (precio extendido menos descuento) menos el costo del proveedor por las unidades vendidas.",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.82,
+  "error": "",
+  "usd": 0.014383,
+  "entrada": 8392,
+  "salida": 567,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"lineitem\"}",
+   "{\"table\": \"partsupp\"}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS margen_total\\nFROM lineitem l\\nJOIN orders o ON o.o_orderkey = l.l_orderkey\\nJOIN partsupp ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey\\nWHERE o.o_orderdate >= DATE '1995-01-01' AND o.o_orderdate < DATE '1996-01-01';\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen4 Max",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 86662.0,
+  "unidad": "clientes",
+  "consulta": "SELECT count(DISTINCT o_custkey) FROM orders WHERE o_orderdate > DATE '1998-08-02' - INTERVAL 12 MONTH AND o_orderdate <= DATE '1998-08-02';",
+  "explicacion": "Hay 86662 clientes distintos con al menos un pedido en la ventana del 3 de agosto de 1997 al 2 de agosto de 1998, que termina en la fecha del último pedido registrado (verificada como 1998-08-02).",
+  "pasos": 4,
+  "herramientas": [
+   "list_tables",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 10.32,
+  "error": "",
+  "usd": 0.012013,
+  "entrada": 6867,
+  "salida": 521,
+  "proveedores": [
+   "Alibaba"
+  ],
+  "consultas": [
+   "{}",
+   "{\"table\": \"orders\"}",
+   "{\"sql\": \"SELECT min(o_orderdate) AS min_d, max(o_orderdate) AS max_d FROM orders\"}",
+   "{\"sql\": \"SELECT count(DISTINCT o_custkey) AS clientes_activos\\nFROM orders\\nWHERE o_orderdate > DATE '1998-08-02' - INTERVAL 12 MONTH\\n  AND o_orderdate <= DATE '1998-08-02'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "T01",
+  "pregunta": "¿Cuánto vendimos en Europa en 1996? Definición: Ventas netas: precio de lista de cada línea menos su descuento, sin impuesto. Se cuentan por la fecha del pedido y por la región del cliente.",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 6746078699.0,
+  "unidad": "USD",
+  "consulta": "SUM(l_extendedprice * (1 - l_discount)) join orders, customer, nation, region WHERE r_name = 'EUROPE' AND o_orderdate en 1996",
+  "explicacion": "Las ventas netas en Europa en 1996 se calcularon sumando el precio extendido menos el descuento de cada línea de pedido, filtrando por región EUROPE y fechas de 1996.",
+  "pasos": 10,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 27.3,
+  "error": "",
+  "usd": 0.002442,
+  "entrada": 28296,
+  "salida": 1486,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"customer\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"region\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"nation\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"orders\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"lineitem\"}",
+   "{\"sql\": \"SELECT DISTINCT r_name FROM bodega.main.region\"}",
+   "{\"sql\": \"SELECT SUM(lineitem.l_extendedprice * (1 - lineitem.l_discount)) AS ventas_netas\\nFROM bodega.main.lineitem\\nJOIN bodega.main.orders ON lineitem.l_orderkey = orders.o_orderkey\\nJOIN bodega.main.customer ON orders.o_custkey = customer.c_custkey\\nJOIN bodega.main.nation ON customer.c_nationkey = nation.n_nationkey\\nJOIN bodega.main.region ON nation.n_regionkey = region.r_regionkey\\nWHERE region.r_name = 'EUROPE'\\nAND orders.o_orderdate >= '1996-01-01'\\nAND orders.o_orderdate <= '1996-12-31'\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "T02",
+  "pregunta": "¿Cuál fue el margen total de 1995? Definición: Ventas netas menos el costo del proveedor por las unidades vendidas.",
+  "cerrada": false,
+  "no_puedo": false,
+  "cifra": null,
+  "unidad": "",
+  "consulta": "",
+  "explicacion": "",
+  "pasos": 12,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query",
+   "execute_query"
+  ],
+  "segundos": 92.47,
+  "error": "no cerró: se acabaron los pasos o el tiempo",
+  "usd": 0.004032,
+  "entrada": 46124,
+  "salida": 2847,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"orders\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"lineitem\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"supplier\"}",
+   "{\"database\": \"bodega\", \"schema\": \"main\", \"table\": \"partsupp\"}",
+   "{\"sql\": \"SELECT * FROM bodega.orders LIMIT 5\"}",
+   "{\"sql\": \"SELECT MIN(l_shipdate), MAX(l_shipdate) FROM bodega.lineitem\"}",
+   "{\"sql\": \"SELECT COUNT(*) FROM bodega.lineitem WHERE YEAR(l_shipdate) = 1995\"}",
+   "{\"sql\": \"SELECT AVG(l_extendedprice), AVG(l_discount), AVG(l_tax), AVG(l_extendedprice - l_discount), AVG(l_extendedprice * (1 - l_discount)) FROM bodega.lineitem LIMIT 10\"}",
+   "{\"sql\": \"SELECT SUM(l_extendedprice * (1 - l_discount)) as ventas_netas, SUM(l_quantity * ps_supplycost) as costo_proveedor FROM bodega.lineitem l JOIN bodega.partsupp p ON l.l_partkey = p.ps_partkey AND l.l_suppkey = p.ps_suppkey WHERE YEAR(l.l_shipdate) = 1995\"}",
+   "{\"sql\": \"SELECT SUM(l_extendedprice * (1 - l_discount)) - SUM(l_quantity * ps_supplycost) as margen FROM bodega.lineitem l JOIN bodega.partsupp p ON l.l_partkey = p.ps_partkey AND l.l_suppkey = p.ps_suppkey WHERE YEAR(l.l_shipdate) = 1995\"}"
+  ]
+ },
+ {
+  "modelo": "Qwen3.5 9B",
+  "vuelta": 1,
+  "id": "T03",
+  "pregunta": "¿Cuántos clientes activos tenemos? Definición: Cliente con al menos un pedido en los 12 meses que terminan en el último pedido registrado (del 3 de agosto de 1997 al 2 de agosto de 1998).",
+  "cerrada": true,
+  "no_puedo": false,
+  "cifra": 86662.0,
+  "unidad": "clientes",
+  "consulta": "SELECT COUNT(DISTINCT o_custkey) FROM bodega.orders WHERE o_orderdate >= '1997-08-03' AND o_orderdate <= '1998-08-02'",
+  "explicacion": "Se contaron los clientes distintos con al menos un pedido en el periodo del 3 de agosto de 1997 al 2 de agosto de 1998.",
+  "pasos": 7,
+  "herramientas": [
+   "list_databases",
+   "list_tables",
+   "list_columns",
+   "list_columns",
+   "execute_query",
+   "execute_query",
+   "responder"
+  ],
+  "segundos": 19.37,
+  "error": "",
+  "usd": 0.001311,
+  "entrada": 14988,
+  "salida": 937,
+  "proveedores": [
+   "DeepInfra"
+  ],
+  "consultas": [
+   "{}",
+   "{\"database\": \"bodega\"}",
+   "{\"table\": \"customer\", \"database\": \"bodega\"}",
+   "{\"table\": \"orders\", \"database\": \"bodega\"}",
+   "{\"sql\": \"SELECT MIN(o_orderdate), MAX(o_orderdate) FROM bodega.orders\"}",
+   "{\"sql\": \"SELECT COUNT(DISTINCT o_custkey) FROM bodega.orders WHERE o_orderdate >= '1997-08-03' AND o_orderdate <= '1998-08-02'\"}"
+  ]
+ }
+]

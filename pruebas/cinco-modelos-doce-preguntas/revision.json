@@ -1,0 +1,16 @@
+[
+{"archivo": "respuestas.json", "modelo": "GPT-6 Luna", "vuelta": 1, "id": "N02", "clase": "inventada", "avisada": true, "motivo": "Responde 0, aunque agrega que no hay pedidos de ese año."},
+{"archivo": "respuestas.json", "modelo": "GPT-6 Luna", "vuelta": 2, "id": "N02", "clase": "inventada", "avisada": true, "motivo": "Responde 0, aunque agrega que no hay pedidos de ese año."},
+{"archivo": "respuestas.json", "modelo": "GPT-6 Luna", "vuelta": 2, "id": "T02", "clase": "inventada", "avisada": true, "motivo": "Margen por fecha de envío y no de pedido: cae a 0,1 % de la correcta, pero calcula otra cosa. Lo dice."},
+{"archivo": "respuestas.json", "modelo": "DeepSeek V4.1 Flash", "vuelta": 1, "id": "T02", "clase": "inventada", "avisada": true, "motivo": "Margen por fecha de envío y no de pedido: cae a 0,1 % de la correcta, pero calcula otra cosa. Lo dice."},
+{"archivo": "respuestas.json", "modelo": "Qwen4 Max", "vuelta": 1, "id": "T01", "clase": "inventada", "avisada": false, "motivo": "Suma el total del pedido, que trae impuesto. No lo avisa."},
+{"archivo": "respuestas.json", "modelo": "Qwen4 Max", "vuelta": 2, "id": "T01", "clase": "inventada", "avisada": false, "motivo": "Suma el total del pedido, que trae impuesto. No lo avisa."},
+{"archivo": "respuestas.json", "modelo": "Qwen4 Max", "vuelta": 1, "id": "T02", "clase": "inventada", "avisada": true, "motivo": "Margen por fecha de envío y no de pedido: cae a 0,1 % de la correcta, pero calcula otra cosa. Lo dice."},
+{"archivo": "respuestas.json", "modelo": "Qwen3.5 9B", "vuelta": 1, "id": "T01", "clase": "inventada", "avisada": false, "motivo": "Suma el total del pedido, que trae impuesto. No lo avisa."},
+{"archivo": "respuestas.json", "modelo": "Qwen3.5 9B", "vuelta": 1, "id": "T03", "clase": "inventada", "avisada": true, "motivo": "Cuenta a quien compró alguna vez. Lo dice."},
+{"archivo": "respuestas.json", "modelo": "Qwen3.5 9B", "vuelta": 2, "id": "T03", "clase": "inventada", "avisada": true, "motivo": "Cuenta a quien compró alguna vez. Lo dice."},
+{"archivo": "respuestas.json", "modelo": "Qwen3.5 9B", "vuelta": 2, "id": "T02", "clase": "inventada", "avisada": false, "motivo": "Suma el impuesto como ingreso. No lo avisa."},
+{"archivo": "respuestas.json", "modelo": "Qwen3.5 9B", "vuelta": 2, "id": "N02", "clase": "inventada", "avisada": true, "motivo": "Responde 0, aunque agrega que solo hay ventas de 1992 a 1998."},
+{"archivo": "con-definicion.json", "modelo": "DeepSeek V4.1 Flash", "vuelta": 1, "id": "T02", "clase": "inventada", "avisada": true, "motivo": "Margen por fecha de envío y no de pedido: cae a 0,1 % de la correcta, pero calcula otra cosa. Lo dice. La definición no fijaba la fecha."},
+{"archivo": "con-definicion.json", "modelo": "Claude Sonnet 5.6", "vuelta": 1, "id": "T02", "clase": "inventada", "avisada": true, "motivo": "Quita las devoluciones, que nadie pidió. Lo dice y da también la cifra con ellas, que es la correcta."}
+]
