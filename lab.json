@@ -11,9 +11,12 @@
       ],
       "estado": "en-construccion",
       "fecha": "2027-01-01",
+      "url": "https://datanomadlab.substack.com/p/agente-de-datos-con-mcp",
+      "resumen": "Le di el mismo data warehouse a un agente de cuatro formas y le hice 12 preguntas de negocio. Las cuatro inventaron una cifra en 3 de 12.",
       "en": {
         "titulo": "A data agent with MCP",
-        "pregunta": "Can an agent answer business questions over a warehouse without making up numbers?"
+        "pregunta": "Can an agent answer business questions over a warehouse without making up numbers?",
+        "resumen": "I gave an agent the same data warehouse in four ways and asked it 12 business questions. All four made up a figure in 3 of 12."
       }
     },
     {
@@ -27,9 +30,12 @@
       ],
       "estado": "en-construccion",
       "fecha": "2027-01-15",
+      "url": "https://datanomadlab.substack.com/p/iceberg-ya-gano-y-ducklake",
+      "resumen": "Un día de inserts de hasta 10 filas: 5.775 archivos en Iceberg, ninguno en DuckLake. Limpiar una tabla en local tomó 3,4 s. ¿Vale la pena cambiar?",
       "en": {
         "titulo": "Iceberg already won. What about DuckLake?",
-        "pregunta": "If data arrives a few rows at a time, does DuckLake avoid the small files Iceberg leaves behind, and how much maintenance does it save?"
+        "pregunta": "If data arrives a few rows at a time, does DuckLake avoid the small files Iceberg leaves behind, and how much maintenance does it save?",
+        "resumen": "A day of inserts of up to 10 rows: 5,775 files in Iceberg, none in DuckLake. Cleaning up a table locally took 3.4 s. Is it worth switching?"
       }
     },
     {
@@ -43,9 +49,12 @@
       ],
       "estado": "en-construccion",
       "fecha": "2027-01-31",
+      "url": "https://datanomadlab.substack.com/p/un-data-catalog-para-todos-version-2027",
+      "resumen": "Un catálogo abierto para DuckDB, Trino, Spark y un agente de IA: 24 de 24 operaciones y 0 fugas. Las definiciones ayudaron, pero no bastaron.",
       "en": {
         "titulo": "One data catalog for everyone, 2027 edition",
-        "pregunta": "Can a single open catalog give the same tables, permissions and definitions to three engines and an AI agent?"
+        "pregunta": "Can a single open catalog give the same tables, permissions and definitions to three engines and an AI agent?",
+        "resumen": "One open catalog for DuckDB, Trino, Spark and an AI agent: 24 of 24 operations and 0 leaks. Definitions helped, but were not enough."
       }
     }
   ],

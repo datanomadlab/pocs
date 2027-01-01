@@ -4,14 +4,14 @@ Cada carpeta numerada es un experimento: una herramienta de datos o IA puesta a 
 
 ## Experimentos
 
-| # | Experimento | Pregunta | Estado | Veredicto |
+| # | Experimento | Pregunta | Publicación | Veredicto |
 |---|---|---|---|---|
-| 01 | [Lakehouse de bolsillo](01-lakehouse-de-bolsillo/) | ¿Cuánto se ahorra si saco la analítica de BigQuery y la llevo a Iceberg y DuckDB sobre un bucket? | Publicado | Depende |
-| 02 | [Stream a pantallas en vivo](02-stream-a-pantallas-en-vivo/) | ¿Herramientas listas o consumidor propio para llevar 10.000 eventos por segundo a pantallas en vivo? | Publicado | Depende |
-| 03 | [Pipeline de USD 5 al mes](03-pipeline-de-usd-5-al-mes/) | ¿Se puede operar un ELT serio para una pyme por menos de USD 5 al mes, sin herramientas de pago? | Publicado | No todavía |
-| 04 | [Agente de datos con MCP](04-agente-de-datos-con-mcp/) | ¿Puede un agente responder preguntas de negocio sobre un warehouse sin inventar cifras? | En construcción | No todavía |
-| 05 | [Iceberg ya ganó, ¿y DuckLake?](05-iceberg-ya-gano-y-ducklake/) | Si los datos llegan de a pocas filas, ¿DuckLake evita los archivos chicos que deja Iceberg, y cuánto mantenimiento ahorra? | En construcción | Depende |
-| 06 | [Un data catalog para todos, versión 2027](06-un-data-catalog-para-todos-version-2027/) | ¿Puede un solo catálogo abierto darles las mismas tablas, los mismos permisos y las mismas definiciones a tres motores y a un agente de IA? | En construcción | Depende |
+| 01 | [Lakehouse de bolsillo](01-lakehouse-de-bolsillo/) | ¿Cuánto se ahorra si saco la analítica de BigQuery y la llevo a Iceberg y DuckDB sobre un bucket? | 19 nov 2026 | Depende |
+| 02 | [Stream a pantallas en vivo](02-stream-a-pantallas-en-vivo/) | ¿Herramientas listas o consumidor propio para llevar 10.000 eventos por segundo a pantallas en vivo? | 1 dic 2026 | Depende |
+| 03 | [Pipeline de USD 5 al mes](03-pipeline-de-usd-5-al-mes/) | ¿Se puede operar un ELT serio para una pyme por menos de USD 5 al mes, sin herramientas de pago? | 15 dic 2026 | No todavía |
+| 04 | [Agente de datos con MCP](04-agente-de-datos-con-mcp/) | ¿Puede un agente responder preguntas de negocio sobre un warehouse sin inventar cifras? | 1 ene 2027 | No todavía |
+| 05 | [Iceberg ya ganó, ¿y DuckLake?](05-iceberg-ya-gano-y-ducklake/) | Si los datos llegan de a pocas filas, ¿DuckLake evita los archivos chicos que deja Iceberg, y cuánto mantenimiento ahorra? | 15 ene 2027 | Depende |
+| 06 | [Un data catalog para todos, versión 2027](06-un-data-catalog-para-todos-version-2027/) | ¿Puede un solo catálogo abierto darles las mismas tablas, los mismos permisos y las mismas definiciones a tres motores y a un agente de IA? | 31 ene 2027 | Depende |
 
 Los veredictos posibles son tres: **Lo usaría**, **Depende** y **No todavía**.
 
