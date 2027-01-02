@@ -1,0 +1,179 @@
+{
+ "nota": "Anotado mirando cada foto, antes de medir. null: el recibo no lo trae. Los números son la posición en la partición test de CORD v2.",
+ "recibos": {
+  "004": {
+   "total": 174600,
+   "subtotal": 194000,
+   "impuesto": null,
+   "pagado": 200000,
+   "vuelto": 25400,
+   "nombres": [
+    "ICE BLACKCOFFE",
+    "AVOCADO COFFEE",
+    "CHIKEN KATSU FF"
+   ],
+   "precios": [
+    82000,
+    61000,
+    51000
+   ]
+  },
+  "006": {
+   "total": 46000,
+   "subtotal": null,
+   "impuesto": null,
+   "pagado": 50000,
+   "vuelto": 4000,
+   "nombres": [
+    "EGG TART",
+    "CHOCO CUSTARD PASTRY",
+    "REDBEAN BREAD"
+   ],
+   "precios": [
+    13000,
+    24000,
+    9000
+   ]
+  },
+  "013": {
+   "total": 51300,
+   "subtotal": 46636,
+   "impuesto": 4664,
+   "pagado": 52000,
+   "vuelto": 700,
+   "nombres": [
+    "BASO KUAH",
+    "A.MINERAL GELAS"
+   ],
+   "precios": [
+    43636,
+    3000
+   ]
+  },
+  "014": {
+   "total": 281435,
+   "subtotal": 238000,
+   "impuesto": 25585,
+   "pagado": 200000,
+   "vuelto": 18565,
+   "nombres": [
+    "RedVelvet Cheese Slc",
+    "Chicken Baked Rice",
+    "Fish n Chips",
+    "Mushroom Soup",
+    "Chamomile",
+    "Iced Tea"
+   ],
+   "precios": [
+    38000,
+    55000,
+    65000,
+    35000,
+    25000,
+    20000
+   ]
+  },
+  "015": {
+   "total": 63000,
+   "subtotal": null,
+   "impuesto": null,
+   "pagado": 70000,
+   "vuelto": 7000,
+   "nombres": [
+    "Lemon Tea (L)",
+    "Caramel Small"
+   ],
+   "precios": [
+    25000,
+    38000
+   ]
+  },
+  "016": {
+   "total": 70000,
+   "subtotal": 63636,
+   "impuesto": 6364,
+   "pagado": 100000,
+   "vuelto": 30000,
+   "nombres": [
+    "[LG] BLACK SAKURA",
+    "LONGAN",
+    "ROASTED ALMOND",
+    "MANGGO",
+    "MINERAL WATER (bundling) 5k"
+   ],
+   "precios": [
+    59091,
+    0,
+    0,
+    0,
+    4545
+   ]
+  },
+  "019": {
+   "total": 176000,
+   "subtotal": 160000,
+   "impuesto": 16000,
+   "pagado": null,
+   "vuelto": null,
+   "nombres": [
+    "AMBUSH DBL CHS",
+    "AMBUSH CHS BUR"
+   ],
+   "precios": [
+    60000,
+    100000
+   ]
+  },
+  "020": {
+   "total": 377859,
+   "subtotal": 325600,
+   "impuesto": 34351,
+   "pagado": null,
+   "vuelto": null,
+   "nombres": [
+    "cashew nuts chkn",
+    "garlic pepper beef",
+    "red curry beef",
+    "phad thai",
+    "steamed rice"
+   ],
+   "precios": [
+    64500,
+    79500,
+    69500,
+    64500,
+    47600
+   ]
+  },
+  "021": {
+   "total": 38000,
+   "subtotal": null,
+   "impuesto": null,
+   "pagado": 50000,
+   "vuelto": 12000,
+   "nombres": [
+    "NASI GOR SFD TLR",
+    "ES TEH TAWAR"
+   ],
+   "precios": [
+    35000,
+    3000
+   ]
+  },
+  "022": {
+   "total": 40000,
+   "subtotal": null,
+   "impuesto": null,
+   "pagado": 100000,
+   "vuelto": 60000,
+   "nombres": [
+    "[MD] SOFT STEAMED CHEESEC",
+    "[MD] SOFT STEAMED CHOCOCA"
+   ],
+   "precios": [
+    20000,
+    20000
+   ]
+  }
+ }
+}
